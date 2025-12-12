@@ -20,4 +20,7 @@ Thumbs.db
 
 # Archivos temporales
 *.tmp
-.cache/
+
+# Python
+__pycache__/
+*.pyc
