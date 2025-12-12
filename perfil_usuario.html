@@ -296,11 +296,17 @@
         // Cargar datos del usuario
         async function loadUserProfile() {
             const urlParams = new URLSearchParams(window.location.search);
-            const userId = urlParams.get('id');
+            let userId = urlParams.get('user') || urlParams.get('id'); // Support both params
 
+            // If no userId in URL, show current user's own profile
             if (!userId) {
-                window.location.href = 'index.html';
-                return;
+                const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                if (!currentUser) {
+                    alert('Debes iniciar sesión primero');
+                    window.location.href = 'index.html';
+                    return;
+                }
+                userId = currentUser.id;
             }
 
             // Intentar obtener desde Firebase

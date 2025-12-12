@@ -276,11 +276,17 @@
                 </div>
                 <input type="file" id="dashboard-avatar-input" class="hidden" accept="image/*">
                 <div>
-                    <h2 class="text-3xl font-bold">¡Hola, <span id="user-name-display" class="text-accent"></span>! 👋</h2>
+                    <h2 class="text-3xl font-bold flex items-center gap-3">
+                        ¡Hola, <span id="user-name-display" class="text-accent"></span>! 👋
+                        <span id="user-rank-badge" class="text-xs px-3 py-1 rounded-full bg-accent/20 text-accent border border-accent/30"></span>
+                    </h2>
                     <p class="text-gray-400">¿Qué aprenderemos hoy?</p>
                 </div>
             </div>
             <div class="flex gap-4">
+                <button onclick="window.location.href='perfil_usuario.html'" class="btn-secondary">
+                    <i data-lucide="user"></i> Mi Perfil
+                </button>
                 <button onclick="window.location.href='logros.html'" class="btn-secondary text-yellow-500 border-yellow-500/30 hover:bg-yellow-500/10">
                     <i data-lucide="trophy"></i> Trofeos
                 </button>
@@ -338,6 +344,7 @@
     </div>
 
     <!-- JS LOGIC -->
+    <script type="module">
         lucide.createIcons();
         import { 
             listenToUsers, 
@@ -427,7 +434,69 @@
         function renderUserProfile(user) {
             document.getElementById('user-name-display').textContent = user.name;
             const avatarImg = document.getElementById('user-avatar-display');
-            if (avatarImg) avatarImg.src = user.avatar || 'assets/default_avatar.png'; // Fallback
+            if (avatarImg) avatarImg.src = user.avatar || 'assets/default_avatar.png';
+            
+            // Show rank badge
+            const rankBadge = document.getElementById('user-rank-badge');
+            if (rankBadge && user.rank) {
+                rankBadge.textContent = user.rank;
+            }
+        }
+
+        function renderCourses() {
+            const container = document.getElementById('courses-container');
+            if (!container) return;
+            
+            const courses = [
+                { name: 'Desarrollo Web', icon: 'code', color: 'blue', url: 'web_course.html' },
+                { name: 'Python', icon: 'terminal', color: 'yellow', url: 'python_course.html' },
+                { name: 'Ruby', icon: 'gem', color: 'red', url: 'ruby_course.html' },
+                { name: 'Bases de Datos', icon: 'database', color: 'green', url: 'database_course.html' }
+            ];
+            
+            container.innerHTML = courses.map(course => `
+                <a href="${course.url}" class="course-card group">
+                    <div class="text-4xl mb-4">
+                        <i data-lucide="${course.icon}" class="text-${course.color}-400"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-white">${course.name}</h3>
+                    <p class="text-sm text-gray-400">Explora y aprende</p>
+                    <div class="mt-4 flex items-center gap-2 text-${course.color}-400 text-sm">
+                        <span>Comenzar</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        function renderClassmates(users) {
+            const grid = document.getElementById('classmates-grid');
+            if (!grid) return;
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const otherUsers = users.filter(u => u.id !== currentUser?.id);
+            
+            if (otherUsers.length === 0) {
+                grid.innerHTML = '<p class="text-gray-500 text-sm">No hay compañeros online en este momento.</p>';
+                return;
+            }
+            
+            grid.innerHTML = otherUsers.map(user => `
+                <div onclick="window.location.href='perfil_usuario.html?user=${encodeURIComponent(user.id)}'" 
+                     class="flex items-center gap-3 bg-background/50 border border-border rounded-lg p-3 hover:border-accent transition-colors cursor-pointer">
+                    <img src="${user.avatar || 'https://ui-avatars.com/api/?name=' + user.name}" 
+                         class="w-10 h-10 rounded-full object-cover border-2 ${user.isOnline ? 'border-green-400' : 'border-gray-600'}">
+                    <div class="flex-1">
+                        <p class="font-semibold text-sm text-white">${user.name}</p>
+                        <p class="text-xs text-gray-400">${user.rank || 'Estudiante'}</p>
+                    </div>
+                    ${user.isOnline ? '<div class="w-2 h-2 bg-green-400 rounded-full"></div>' : ''}
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
         }
 
         // --- REAL-TIME UPDATES ---

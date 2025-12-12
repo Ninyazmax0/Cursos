@@ -231,15 +231,12 @@ window.getUserFromFirestore = getUserFromFirestore;
 window.getAllUsersFromFirestore = getAllUsersFromFirestore;
 window.listenToUsers = listenToUsers;
 window.updateCourseProgress = updateCourseProgress;
-window.migrateFromLocalStorage = migrateFromLocalStorage;
 window.deleteUserFromFirestore = deleteUserFromFirestore;
 
 export {
     syncUserToFirestore,
     getUserFromFirestore,
     getAllUsersFromFirestore,
-    listenToUsers,
-    updateCourseProgress,
     listenToUsers,
     updateCourseProgress,
     deleteUserFromFirestore,

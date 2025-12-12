@@ -418,6 +418,14 @@
             window.location.href = 'menu_inicio.html';
         }
 
+        // --- AUTO-INITIALIZE FOUNDER PROFILES ---
+        // This ensures Steven and Amelia are always in the database
+        initializePredefinedProfiles().then(() => {
+            console.log('✅ Perfiles de fundadores verificados');
+        }).catch(err => {
+            console.warn('⚠️ No se pudieron inicializar perfiles predefinidos:', err);
+        });
+
         // --- TOGGLE MODE ---
         toggleBtn.addEventListener('click', () => {
             isLoginMode = !isLoginMode;
@@ -636,110 +644,8 @@
         });
     </script>
 
-    <!-- Loading Overlay -->
-    <div id="loading-overlay" class="fixed inset-0 bg-gray-900 bg-opacity-90 z-50 hidden items-center justify-center flex-col transition-opacity duration-300">
-        <div class="relative w-24 h-24 mb-4">
-            <div class="absolute inset-0 border-4 border-t-blue-500 border-r-transparent border-b-purple-500 border-l-transparent rounded-full animate-spin"></div>
-            <div class="absolute inset-2 border-4 border-t-transparent border-r-blue-400 border-b-transparent border-l-purple-400 rounded-full animate-spin-reverse"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-                <i data-lucide="loader-2" class="w-8 h-8 text-white animate-pulse"></i>
-            </div>
-        </div>
-        <p id="loading-message" class="text-xl font-bold text-white tracking-wider animate-pulse">CARGANDO SISTEMAS...</p>
-    </div>
 
-    <script type="module">
-        import { syncUserToFirestore, getUserFromFirestore, showLoading, hideLoading, checkConnection } from './assets/js/firebase-config.js';
-        import { cleanupOldLocalStorage } from './assets/js/data-cleanup.js';
-        
-        // Ejecutar limpieza inicial por si acaso
-        // cleanupOldLocalStorage(); 
 
-        document.addEventListener('DOMContentLoaded', async () => {
-            // Inicializar iconos
-            lucide.createIcons();
-            
-            // Verificar sesión existente (pero validando online)
-            // No confiamos en localStorage, pero si Firebase Auth persistencia está activa, lo detectará el onAuthStateChanged
-            // Aquí simulamos un chequeo rápido si tuviéramos Auth real implementado completamente.
-            // Como usamos un sistema híbrido custom, verificamos si hay internet.
-            
-            if (!checkConnection()) return;
 
-            // Manejo de Tabs Login/Registro
-            const loginTab = document.getElementById('login-tab');
-            const registerTab = document.getElementById('register-tab');
-            const loginForm = document.getElementById('login-form');
-            const registerForm = document.getElementById('register-form');
-
-            loginTab.addEventListener('click', () => {
-                loginTab.classList.add('text-blue-400', 'border-b-2', 'border-blue-400');
-                loginTab.classList.remove('text-gray-400');
-                registerTab.classList.remove('text-blue-400', 'border-b-2', 'border-blue-400');
-                registerTab.classList.add('text-gray-400');
-                loginForm.classList.remove('hidden');
-                registerForm.classList.add('hidden');
-            });
-
-            registerTab.addEventListener('click', () => {
-                registerTab.classList.add('text-blue-400', 'border-b-2', 'border-blue-400');
-                registerTab.classList.remove('text-gray-400');
-                loginTab.classList.remove('text-blue-400', 'border-b-2', 'border-blue-400');
-                loginTab.classList.add('text-gray-400');
-                registerForm.classList.remove('hidden');
-                loginForm.classList.add('hidden');
-            });
-
-            // LOGICA DE LOGIN ESTRICTA
-            const handleLogin = async (e) => {
-                e.preventDefault();
-                if (!checkConnection()) return;
-                
-                showLoading('Autenticando...');
-                
-                const userIdInput = document.getElementById('login-username').value.trim();
-                const passwordInput = document.getElementById('login-password').value.trim();
-                
-                // Generar ID consistente basado en nombre (como se hacía antes, pero validando en DB)
-                // OJO: Si el sistema antes usaba ID = nombre normalizado, seguimos esa lógica para compatibilidad
-                // pero validando que exista en DB.
-                const userId = userIdInput.toLowerCase().replace(/\s+/g, '-');
-                
-                try {
-                    const user = await getUserFromFirestore(userId);
-                    
-                    if (user) {
-                        // Verificar contraseña
-                        if (user.password === passwordInput) {
-                            // Login Exitoso
-                            // Guardamos sesión "temporal" para que menu_inicio sepa quién es, 
-                            // pero la validación real de datos vendrá de Firebase en el dashboard.
-                            localStorage.setItem('currentUser', JSON.stringify(user)); 
-                            
-                            showLoading('Ingresando al Sistema...');
-                            setTimeout(() => {
-                                window.location.href = 'menu_inicio.html';
-                            }, 1000); // Pequeño delay para efecto visual
-                        } else {
-                            alert('❌ Contraseña incorrecta');
-                            hideLoading();
-                        }
-                    } else {
-                        alert('❌ Usuario no encontrado. Por favor regístrate.');
-                        hideLoading();
-                    }
-                } catch (error) {
-                    console.error('Login Error:', error);
-                    alert('❌ Error de conexión al intentar ingresar.');
-                    hideLoading();
-                }
-            };
-            
-            document.getElementById('login-form-submit').addEventListener('submit', handleLogin);
-
-            // LOGICA DE REGISTRO ESTRICTA
-            // ... (Implementaremos en el siguiente paso o en el mismo bloque si cabe)
-        });
-    </script>
 </body>
 </html>

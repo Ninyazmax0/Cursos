@@ -8,37 +8,51 @@ import { collection, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebas
 
 // Datos predefinidos para Steven
 const STEVEN_PROFILE = {
+    id: 'steven',
     name: 'Steven',
+    password: 'admin123',
     email: 'steven@statuscode418.dev',
-    avatar: 'https://ui-avatars.com/api/?name=Steven&background=0D8ABC&color=fff&size=200',
+    avatar: 'https://i.ibb.co/9HGqpf0B/Captura-de-pantalla-2025-06-21-205156.png',
     bio: 'Frontend perfectionist. Si hay un píxel fuera de lugar, no duermo hasta arreglarlo. Fundador de Status Code 418. 💙',
     tags: ['Frontend', 'UX/UI', 'Design', 'Perfectionist', 'Coffee'],
     socialLinks: { github: '', instagram: '', twitter: '', linkedin: '', website: '' },
     isAdmin: true,
-    rank: 'Owner', // Rango explícito
+    isOnline: false,
+    rank: 'Owner',
+    xp: 9999,
+    achievements: [],
     registeredAt: new Date().toISOString(),
+    createdAt: new Date().toISOString(),
     // Desbloquear todo
-    webProgress: { unlockedLevel: 21, completedLevels: Array.from({ length: 20 }, (_, i) => i) },
-    pythonProgress: { unlockedLevel: 21, completedLevels: Array.from({ length: 20 }, (_, i) => i) },
-    rubyProgress: { unlockedLevel: 21, completedLevels: Array.from({ length: 20 }, (_, i) => i) },
-    databaseProgress: { unlockedLevel: 21, completedLevels: Array.from({ length: 20 }, (_, i) => i) }
+    webProgress: { unlockedLevel: 99, completedLevels: Array.from({ length: 20 }, (_, i) => i), quizScores: {} },
+    pythonProgress: { unlockedLevel: 99, completedLevels: Array.from({ length: 20 }, (_, i) => i), quizScores: {} },
+    rubyProgress: { unlockedLevel: 99, completedLevels: Array.from({ length: 20 }, (_, i) => i), quizScores: {} },
+    databaseProgress: { unlockedLevel: 99, completedLevels: Array.from({ length: 20 }, (_, i) => i), quizScores: {} },
+    quizHistory: []
 };
 
 const AMELIA_PROFILE = {
+    id: 'amelia',
     name: 'Amelia',
+    password: 'admin123',
     email: 'amelia@statuscode418.dev',
     avatar: 'https://cdn.myanimelist.net/images/characters/8/239523.jpg',
     bio: 'Backend wizard. Drama queen con 5 copias de seguridad de tus copias de seguridad. Coffee addict. Co-fundadora de Status Code 418. 💜',
     tags: ['Backend', 'Firebase', 'Architecture', 'Coffee', 'TypeScript'],
     socialLinks: { github: '', instagram: '', twitter: '', linkedin: '', website: '' },
     isAdmin: true,
-    rank: 'Co-Owner', // Rango explícito
+    isOnline: false,
+    rank: 'Co-Owner',
+    xp: 9999,
+    achievements: [],
     registeredAt: new Date().toISOString(),
+    createdAt: new Date().toISOString(),
     // Desbloquear todo
-    webProgress: { unlockedLevel: 21, completedLevels: Array.from({ length: 20 }, (_, i) => i) },
-    pythonProgress: { unlockedLevel: 21, completedLevels: Array.from({ length: 20 }, (_, i) => i) },
-    rubyProgress: { unlockedLevel: 21, completedLevels: Array.from({ length: 20 }, (_, i) => i) },
-    databaseProgress: { unlockedLevel: 21, completedLevels: Array.from({ length: 20 }, (_, i) => i) }
+    webProgress: { unlockedLevel: 99, completedLevels: Array.from({ length: 20 }, (_, i) => i), quizScores: {} },
+    pythonProgress: { unlockedLevel: 99, completedLevels: Array.from({ length: 20 }, (_, i) => i), quizScores: {} },
+    rubyProgress: { unlockedLevel: 99, completedLevels: Array.from({ length: 20 }, (_, i) => i), quizScores: {} },
+    databaseProgress: { unlockedLevel: 99, completedLevels: Array.from({ length: 20 }, (_, i) => i), quizScores: {} },
+    quizHistory: []
 };
 
 // === FUNCIONES EXPORTADAS ===

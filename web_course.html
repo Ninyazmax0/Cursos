@@ -2886,7 +2886,57 @@ function showRecords() {
 }
 
 // Inicialización
+async function init() {
+    // Sincronizar estado inicial desde Firebase si es posible
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    if (currentUser.id && window.getUserFromFirestore) {
+        try {
+            console.log("Cargando progreso desde Firestore...");
+            const freshUser = await window.getUserFromFirestore(currentUser.id);
+            if (freshUser) {
+                // Actualizar currentUser global
+                localStorage.setItem('currentUser', JSON.stringify(freshUser));
+                
+                // Actualizar progreso específico del curso si existe
+                if (freshUser.webProgress) {
+                    localStorage.setItem('webCourseProgress', JSON.stringify(freshUser.webProgress));
+                    // Sync Evaluations from Firestore to Local
+                    if (freshUser.webProgress.codeEvaluations) {
+                        localStorage.setItem('codeEvaluations', JSON.stringify(freshUser.webProgress.codeEvaluations));
+                    }
+                    console.log("Progreso actualizado desde Firestore:", freshUser.webProgress);
+                }
+            }
+        } catch (e) {
+            console.error("Error cargando datos de Firestore:", e);
+        }
+    }
 
+    loadProgress();
+    loadEvaluations();
+
+    // Procesar retorno desde un desafío (challengeX.html?completed=X)
+    const urlParams = new URLSearchParams(window.location.search);
+    const completedLevel = urlParams.get('completed'); 
+    
+    if (completedLevel) {
+        const result = JSON.parse(localStorage.getItem('challengeResult'));
+        // Verificamos que el resultado corresponda al nivel que intentamos completar
+        if (result && result.level == completedLevel) {
+            // El nivel en el resultado y urlParams es "humano" (1-based), pero nuestra lógica interna usa 0-based a veces.
+            // Para simplificar, asumimos que result.level es el número de nivel (ej: 6).
+            // Convertimos a índice para usar en funciones internas si es necesario.
+            const levelIndex = parseInt(completedLevel) - 1;
+            
+            processChallengeResult(result, levelIndex);
+            
+            // Limpiar URL
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    }
+
+    renderLevelGrid();
+}
 
 function processChallengeResult(result, levelIndex) {
     const analysis = result.analysis;
