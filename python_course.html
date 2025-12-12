@@ -4455,6 +4455,126 @@ function showResults() {
     document.getElementById('chat-toggle-btn').style.display = 'block';
 }
 
+// Render Level Selection Grid
+function renderLevelSelection() {
+    const levelGrid = document.getElementById('level-grid');
+    if (!levelGrid) return;
+    
+    levelGrid.innerHTML = '';
+    levelGrid.style.display = 'grid';
+    levelGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(80px, 1fr))';
+    levelGrid.style.gap = '32px 16px';
+    levelGrid.style.width = '100%';
+    levelGrid.style.maxWidth = '60rem';
+    levelGrid.style.margin = '0 auto';
+    
+    courseData.forEach((level, index) => {
+        const isUnlocked = index < userProgress.unlockedLevel;
+        const isCompleted = userProgress.completedLevels.includes(index);
+        
+        const levelNode = document.createElement('div');
+        levelNode.className = `level-node ${isCompleted ? 'completed' : isUnlocked ? 'unlocked' : 'locked'}`;
+        levelNode.style.display = 'flex';
+        levelNode.style.flexDirection = 'column';
+        levelNode.style.alignItems = 'center';
+        levelNode.style.position = 'relative';
+        levelNode.style.cursor = isUnlocked ? 'pointer' : 'not-allowed';
+        
+        const iconWrapper = document.createElement('div');
+        iconWrapper.className = 'level-icon-wrapper';
+        iconWrapper.style.width = '64px';
+        iconWrapper.style.height = '64px';
+        iconWrapper.style.borderRadius = '50%';
+        iconWrapper.style.display = 'flex';
+        iconWrapper.style.alignItems = 'center';
+        iconWrapper.style.justifyContent = 'center';
+        iconWrapper.style.border = '3px solid';
+        iconWrapper.style.transition = 'all 0.3s ease';
+        
+        const icon = document.createElement('i');
+        if (isCompleted) {
+            icon.setAttribute('data-lucide', 'check-circle');
+            iconWrapper.style.borderColor = 'var(--green)';
+            iconWrapper.style.backgroundColor = 'var(--green)';
+            iconWrapper.style.color = 'var(--card-background)';
+        } else if (isUnlocked) {
+            icon.setAttribute('data-lucide', 'circle');
+            iconWrapper.style.borderColor = 'var(--accent)';
+            iconWrapper.style.color = 'var(--accent)';
+        } else {
+            icon.setAttribute('data-lucide', 'lock');
+            iconWrapper.style.borderColor = 'var(--border)';
+            iconWrapper.style.color = 'var(--border)';
+            iconWrapper.style.backgroundColor = 'transparent';
+        }
+        icon.className = 'w-8 h-8';
+        
+        iconWrapper.appendChild(icon);
+        
+        const levelNumber = document.createElement('div');
+        levelNumber.className = 'level-number';
+        levelNumber.textContent = `Nivel ${index + 1}`;
+        levelNumber.style.marginTop = '8px';
+        levelNumber.style.fontWeight = '600';
+        levelNumber.style.fontSize = '0.9rem';
+        
+        levelNode.appendChild(iconWrapper);
+        levelNode.appendChild(levelNumber);
+        
+        if (isUnlocked) {
+            levelNode.addEventListener('click', () => startLevel(index));
+        }
+        
+        levelGrid.appendChild(levelNode);
+    });
+    
+    // Render practice levels grid
+    const practiceLevelGrid = document.getElementById('practice-level-grid');
+    if (practiceLevelGrid) {
+        practiceLevelGrid.innerHTML = '';
+        practiceData.forEach((practice, index) => {
+            const practiceNode = document.createElement('div');
+            practiceNode.className = 'level-node unlocked';
+            practiceNode.style.display = 'flex';
+            practiceNode.style.flexDirection = 'column';
+            practiceNode.style.alignItems = 'center';
+            practiceNode.style.cursor = 'pointer';
+            
+            const iconWrapper = document.createElement('div');
+            iconWrapper.className = 'level-icon-wrapper';
+            iconWrapper.style.width = '64px';
+            iconWrapper.style.height = '64px';
+            iconWrapper.style.borderRadius = '50%';
+            iconWrapper.style.display = 'flex';
+            iconWrapper.style.alignItems = 'center';
+            iconWrapper.style.justifyContent = 'center';
+            iconWrapper.style.border = '3px solid var(--yellow)';
+            iconWrapper.style.color = 'var(--yellow)';
+            
+            const icon = document.createElement('i');
+            icon.setAttribute('data-lucide', 'code-2');
+            icon.className = 'w-8 h-8';
+            iconWrapper.appendChild(icon);
+            
+            const practiceNumber = document.createElement('div');
+            practiceNumber.className = 'level-number';
+            practiceNumber.textContent = `Práctica ${index + 1}`;
+            practiceNumber.style.marginTop = '8px';
+            practiceNumber.style.fontWeight = '600';
+            practiceNumber.style.fontSize = '0.9rem';
+            
+            practiceNode.appendChild(iconWrapper);
+            practiceNode.appendChild(practiceNumber);
+            
+            practiceNode.addEventListener('click', () => startPractice(index));
+            
+            practiceLevelGrid.appendChild(practiceNode);
+        });
+    }
+    
+    lucide.createIcons();
+}
+
 // Event Listeners
 document.getElementById('next-btn').addEventListener('click', () => { 
     if (currentLessonStep < courseData[currentLevel].lesson.length - 1) { 
