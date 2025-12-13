@@ -3363,7 +3363,7 @@ class Biblioteca:
 bib = Biblioteca()
 print(bib.agregar_libro(Libro("001", "1984")))
 print(bib.agregar_libro(Libro("002", "El Principito")))
-print("Disponibles:", bib.listar_disponibles())\`, 'console-nivel-15');</script><p><strong>🎮 Desafío python_challenge3:</strong> Implementa sistema completo con persistencia JSON.</p>` }
+print("Disponibles:", bib.listar_disponibles())\`, 'console-nivel-15');<\/script><p><strong>🎮 Desafío python_challenge3:</strong> Implementa sistema completo con persistencia JSON.</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué es composición en POO?", options: ["Herencia múltiple", "Una clase contiene objetos de otras", "Copiar clases", "Eliminar objetos"], answer: "Una clase contiene objetos de otras" },
@@ -3422,7 +3422,7 @@ for archivo in archivos:
     for categoria, extensiones in categorias.items():
         if ext in extensiones:
             print(f"📁 {archivo} → {categoria}/")
-            break\`, 'console-nivel-16');</script><p><strong>Caso real:</strong> Organizar automáticamente carpeta de Descargas.</p>` }
+            break\`, 'console-nivel-16');<\/script><p><strong>Caso real:</strong> Organizar automáticamente carpeta de Descargas.</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué módulo mueve archivos?", options: ["os", "shutil", "move", "file"], answer: "shutil" },
@@ -3478,7 +3478,7 @@ print(f"\\nSi naciste el 01/01/2000, tienes {edad} años")
 # Días hasta fin de año
 fin_año = datetime(ahora.year, 12, 31)
 dias = (fin_año - ahora).days
-print(f"Días hasta fin de año: {dias}")\`, 'console-nivel-17');</script><p><strong>Caso real:</strong> Sistemas de reservas, recordatorios, análisis temporal.</p>` }
+print(f"Días hasta fin de año: {dias}")\`, 'console-nivel-17');<\/script><p><strong>Caso real:</strong> Sistemas de reservas, recordatorios, análisis temporal.</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué módulo maneja fechas?", options: ["time", "datetime", "date", "calendar"], answer: "datetime" },
@@ -3547,7 +3547,7 @@ if respuesta['status_code'] == 200:
     print(f"🌡️ Clima en {datos['ciudad']}:")
     print(f"   Temperatura: {datos['temperatura']}°C")
     print(f"   Condición: {datos['descripcion']}")
-    print(f"   Humedad: {datos['humedad']}%")\`, 'console-nivel-18');</script><p><strong>Caso real:</strong> Integración con servicios externos (clima, mapas, redes sociales, pagos).</p>` }
+    print(f"   Humedad: {datos['humedad']}%")\`, 'console-nivel-18');<\/script><p><strong>Caso real:</strong> Integración con servicios externos (clima, mapas, redes sociales, pagos).</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué es una API REST?", options: ["Base de datos", "Interfaz para comunicación HTTP", "Lenguaje de programación", "Framework"], answer: "Interfaz para comunicación HTTP" },
@@ -3625,7 +3625,7 @@ descripciones = re.findall(r'<p>(.*?)</p>', html_ejemplo)
 print("📰 Noticias extraídas:")
 for i, (titulo, desc) in enumerate(zip(titulos, descripciones), 1):
     print(f"\\n{i}. {titulo}")
-    print(f"   {desc}")\`, 'console-nivel-19');</script><p><strong>Caso real:</strong> Monitoreo de precios, agregadores de noticias, análisis de competencia.</p>` }
+    print(f"   {desc}")\`, 'console-nivel-19');<\/script><p><strong>Caso real:</strong> Monitoreo de precios, agregadores de noticias, análisis de competencia.</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué es web scraping?", options: ["Crear sitios web", "Extraer datos de sitios web", "Diseñar páginas", "Hostear sitios"], answer: "Extraer datos de sitios web" },
@@ -3720,7 +3720,7 @@ gestor.tareas[0].completar()
 
 print(f"\\n✅ Tareas pendientes: {gestor.pendientes()}")
 print("\\n📋 Estado actualizado:")
-print(gestor.listar())\`, 'console-nivel-20');</script><p><strong>🎮 Desafío Final python_challenge4:</strong> Crea tu propio proyecto integrando POO, archivos, fechas y APIs.</p>` },
+print(gestor.listar())\`, 'console-nivel-20');<\/script><p><strong>🎮 Desafío Final python_challenge4:</strong> Crea tu propio proyecto integrando POO, archivos, fechas y APIs.</p>` },
             { title: "¡Felicidades!", content: `<h3>🎉 ¡Completaste el Curso de Python!</h3><p>Ahora dominas:</p><ul><li>✅ Fundamentos de Python</li><li>✅ Estructuras de datos</li><li>✅ Programación Orientada a Objetos</li><li>✅ Manejo de archivos</li><li>✅ Automatizaciones</li><li>✅ APIs y Web Scraping</li><li>✅ Proyectos reales</li></ul><p><strong>Próximos pasos:</strong></p><ul><li>Practica con proyectos personales</li><li>Explora frameworks (Django, Flask, FastAPI)</li><li>Aprende Data Science (pandas, numpy, matplotlib)</li><li>Contribuye a proyectos open source</li></ul><p><strong>¡Sigue programando! 🚀</strong></p>` }
         ],
         quiz: [
@@ -3732,6 +3732,8 @@ print(gestor.listar())\`, 'console-nivel-20');</script><p><strong>🎮 Desafío 
         ]
     }
 ];
+
+console.log("✅ courseData loaded successfully", courseData.length);
 
 
 
@@ -3887,47 +3889,120 @@ function showPanel(panelName) {
 
 function renderLevelSelection() {
     const levelGrid = document.getElementById('level-grid');
+    if (!levelGrid) return;
+    
     levelGrid.innerHTML = '';
-
-    for (let i = 1; i <= courseData.length; i++) {
-        const levelIndex = i - 1;
-        const node = document.createElement('div');
-        const isCompleted = userProgress.completedLevels.includes(levelIndex);
-        const isUnlocked = levelIndex === 0 || userProgress.completedLevels.includes(levelIndex - 1);
-
-        let status = 'locked', icon = 'lock';
-        if (isCompleted) {
-            status = 'completed';
-            icon = 'check';
-        } else if (isUnlocked) {
-            status = 'unlocked';
-            icon = 'play';
-        }
-
-        node.className = `level-node ${status}`;
-        node.innerHTML = `
-            <div class="level-icon-wrapper">
-                <i data-lucide="${icon}" class="w-8 h-8"></i>
-            </div>
-            <span class="level-number">Nivel ${i}</span>
-        `;
-
-        if (isUnlocked) {
-            node.onclick = () => startLevel(levelIndex);
-        }
-
-        levelGrid.appendChild(node);
+    
+    // Asegurarse de que userProgress tiene las propiedades necesarias
+    if (!userProgress.completedLevels) {
+        userProgress.completedLevels = [];
     }
-
-    // Mostrar botón de práctica
-    const practiceBtn = document.getElementById('practice-btn');
-    const completedCount = userProgress.completedLevels.length;
-    if (completedCount >= 5) {
-        practiceBtn.classList.remove('hidden');
-        practiceBtn.textContent = 'Práctica 1';
-        practiceBtn.onclick = () => startPractice(0);
-    } else {
-        practiceBtn.classList.add('hidden');
+    
+    courseData.forEach((level, index) => {
+        // Un nivel está desbloqueado si:
+        // 1. Es el nivel 1 (índice 0) O
+        // 2. El nivel anterior está completado
+        const isUnlocked = index === 0 || userProgress.completedLevels.includes(index - 1);
+        const isCompleted = userProgress.completedLevels.includes(index);
+        
+        const levelNode = document.createElement('div');
+        levelNode.className = `level-node ${isCompleted ? 'completed' : isUnlocked ? 'unlocked' : 'locked'}`;
+        levelNode.style.display = 'flex';
+        levelNode.style.flexDirection = 'column';
+        levelNode.style.alignItems = 'center';
+        levelNode.style.position = 'relative';
+        levelNode.style.cursor = isUnlocked ? 'pointer' : 'not-allowed';
+        
+        const iconWrapper = document.createElement('div');
+        iconWrapper.className = 'level-icon-wrapper';
+        iconWrapper.style.width = '64px';
+        iconWrapper.style.height = '64px';
+        iconWrapper.style.borderRadius = '50%';
+        iconWrapper.style.display = 'flex';
+        iconWrapper.style.alignItems = 'center';
+        iconWrapper.style.justifyContent = 'center';
+        iconWrapper.style.border = '3px solid';
+        iconWrapper.style.transition = 'all 0.3s ease';
+        
+        const icon = document.createElement('i');
+        if (isCompleted) {
+            icon.setAttribute('data-lucide', 'check-circle');
+            iconWrapper.style.borderColor = 'var(--green)';
+            iconWrapper.style.backgroundColor = 'var(--green)';
+            iconWrapper.style.color = 'var(--card-background)';
+        } else if (isUnlocked) {
+            icon.setAttribute('data-lucide', 'circle');
+            iconWrapper.style.borderColor = 'var(--accent)';
+            iconWrapper.style.color = 'var(--accent)';
+        } else {
+            icon.setAttribute('data-lucide', 'lock');
+            iconWrapper.style.borderColor = 'var(--border)';
+            iconWrapper.style.color = 'var(--border)';
+            iconWrapper.style.backgroundColor = 'transparent';
+        }
+        icon.className = 'w-8 h-8';
+        
+        iconWrapper.appendChild(icon);
+        
+        const levelNumber = document.createElement('div');
+        levelNumber.className = 'level-number';
+        levelNumber.textContent = `Nivel ${index + 1}`;
+        levelNumber.style.marginTop = '8px';
+        levelNumber.style.fontWeight = '600';
+        levelNumber.style.fontSize = '0.9rem';
+        
+        levelNode.appendChild(iconWrapper);
+        levelNode.appendChild(levelNumber);
+        
+        if (isUnlocked) {
+            levelNode.addEventListener('click', () => startLevel(index));
+        }
+        
+        levelGrid.appendChild(levelNode);
+    });
+    
+    // Render practice levels grid
+    const practiceLevelGrid = document.getElementById('practice-level-grid');
+    if (practiceLevelGrid) {
+        practiceLevelGrid.innerHTML = '';
+        practiceData.forEach((practice, index) => {
+            const practiceNode = document.createElement('div');
+            practiceNode.className = 'level-node unlocked';
+            practiceNode.style.display = 'flex';
+            practiceNode.style.flexDirection = 'column';
+            practiceNode.style.alignItems = 'center';
+            practiceNode.style.cursor = 'pointer';
+            
+            const iconWrapper = document.createElement('div');
+            iconWrapper.className = 'level-icon-wrapper';
+            iconWrapper.style.width = '64px';
+            iconWrapper.style.height = '64px';
+            iconWrapper.style.borderRadius = '50%';
+            iconWrapper.style.display = 'flex';
+            iconWrapper.style.alignItems = 'center';
+            iconWrapper.style.justifyContent = 'center';
+            iconWrapper.style.border = '3px solid var(--yellow)';
+            iconWrapper.style.color = 'var(--yellow)';
+            
+            const icon = document.createElement('i');
+            icon.setAttribute('data-lucide', 'code-2');
+            icon.className = 'w-8 h-8';
+            iconWrapper.appendChild(icon);
+            
+            const practiceNumber = document.createElement('div');
+            practiceNumber.className = 'level-number';
+            practiceNumber.textContent = `Práctica ${index + 1}`;
+            practiceNumber.style.marginTop = '8px';
+            practiceNumber.style.fontWeight = '600';
+            practiceNumber.style.fontSize = '0.9rem';
+            
+            practiceNode.appendChild(iconWrapper);
+            practiceNode.appendChild(practiceNumber);
+            
+            practiceNode.addEventListener('click', () => startPractice(index));
+            
+            practiceLevelGrid.appendChild(practiceNode);
+        });
     }
     
     lucide.createIcons();
@@ -5270,15 +5345,8 @@ function clearConsole(containerId) {
 }
 
 // Función helper para agregar consola a lecciones
-function addInteractiveConsoleToLesson(code) {
-    const consoleId = `interactive-console-${Date.now()}`;
-    return `
-        <div id="${consoleId}"></div>
-        <script>
-            createInteractiveConsole(\`${code.replace(/`/g, '\\`')}\`, '${consoleId}');
-        <\/script>
-    `;
-}
+// Function removed to prevent syntax errors
+// function addInteractiveConsoleToLesson(code) { ... }
 
 </script>
 
