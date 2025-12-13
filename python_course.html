@@ -12,7 +12,7 @@
     <!-- Firebase Modules -->
     <script type="module" src="assets/js/firebase-config.js"></script>
     <script type="module" src="assets/js/firebase-storage.js"></script>
-<link rel="stylesheet" href="assets/prism-tokyo.css">
+
     <script src="assets/js/course_system.js"></script>
     <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
     <!-- Monaco Editor Loader -->
@@ -1480,13 +1480,7 @@
                 <div id="lesson-progress" class="progress-bar-fill h-2.5 rounded-full" style="width: 10%;"></div>
             </div>
             <div id="lesson-content" class="flex-grow prose prose-invert max-w-none prose-p:text-lg prose-headings:text-white prose-strong:text-white overflow-y-auto"></div>
-            <script>
-              // Re-highlight when lesson content changes
-              const observer = new MutationObserver(() => {
-                requestAnimationFrame(() => Prism.highlightAll());
-              });
-              observer.observe(document, { subtree: true, childList: true });
-            </script>
+
             <footer class="flex justify-between items-center mt-6">
                 <button id="prev-btn" class="btn-primary" disabled>Anterior</button>
                 <span id="lesson-step" class="font-mono">1 / 10</span>
@@ -1914,16 +1908,13 @@ print(f"Hola {nombre}, tienes {edad} años")</code></pre></div>`
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Prueba el Código</h3>
-                <div id="console-nivel-1"></div>
-                <script>
-                    createInteractiveConsole(\`nombre = input("¿Cómo te llamas? ")
-edad = int(input("¿Cuántos años tienes? "))
+                <div id="console-nivel-1" data-code="nombre = input(&quot;¿Cómo te llamas? &quot;)
+edad = int(input(&quot;¿Cuántos años tienes? &quot;))
 
-print(f"\\nHola {nombre}!")
+print(&quot;\\nHola {}!&quot;.format(nombre))
 año_nacimiento = 2025 - edad
-print(f"Naciste en {año_nacimiento}")
-print(f"Has vivido {edad * 12} meses")\`, 'console-nivel-1');
-                </script>`
+print(&quot;Naciste en {}&quot;.format(año_nacimiento))
+print(&quot;Has vivido {} meses&quot;.format(edad * 12))"></div>`
             }
         ],
         quiz: [
@@ -1960,21 +1951,18 @@ precio = (100 * 0.85) * 1.21  # Con descuento e IVA</code></pre></div>`
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Calculadora</h3>
-                <div id="console-nivel-2"></div>
-                <script>
-                    createInteractiveConsole(\`num1 = float(input("Primer número: "))
-num2 = float(input("Segundo número: "))
+                <div id="console-nivel-2" data-code="num1 = float(input(&quot;Primer número: &quot;))
+num2 = float(input(&quot;Segundo número: &quot;))
 
-print(f"\\n{num1} + {num2} = {num1 + num2}")
-print(f"{num1} - {num2} = {num1 - num2}")
-print(f"{num1} * {num2} = {num1 * num2}")
+print(f&quot;\\n{num1} + {num2} = {num1 + num2}&quot;)
+print(f&quot;{num1} - {num2} = {num1 - num2}&quot;)
+print(f&quot;{num1} * {num2} = {num1 * num2}&quot;)
 
 if num2 != 0:
-    print(f"{num1} / {num2} = {num1 / num2:.2f}")
-    print(f"{num1} // {num2} = {num1 // num2}")
+    print(f&quot;{num1} / {num2} = {num1 / num2:.2f}&quot;)
+    print(f&quot;{num1} // {num2} = {num1 // num2}&quot;)
 else:
-    print("No se puede dividir por cero")\`, 'console-nivel-2');
-                </script>`
+    print(&quot;No se puede dividir por cero&quot;)"></div>`
             }
         ],
         quiz: [
@@ -2020,27 +2008,24 @@ no_es_menor = not (edad < 18)  # True</code></pre></div>`
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Verificador de Condiciones</h3>
-                <div id="console-nivel-3"></div>
-                <script>
-                    createInteractiveConsole(\`edad = int(input("¿Cuántos años tienes? "))
-nota = float(input("¿Qué nota sacaste? "))
+                <div id="console-nivel-3" data-code="edad = int(input(&quot;¿Cuántos años tienes? &quot;))
+nota = float(input(&quot;¿Qué nota sacaste? &quot;))
 
-if edad >= 18:
-    categoria = "adulto"
-elif edad >= 13:
-    categoria = "adolescente"
+if edad &gt;= 18:
+    categoria = &quot;adulto&quot;
+elif edad &gt;= 13:
+    categoria = &quot;adolescente&quot;
 else:
-    categoria = "niño"
+    categoria = &quot;niño&quot;
 
-aprobado = nota >= 70
+aprobado = nota &gt;= 70
 
-print(f"\\nEres {categoria}")
-print(f"Nota: {nota}")
+print(&quot;\\nEres {}&quot;.format(categoria))
+print(&quot;Nota: {}&quot;.format(nota))
 if aprobado:
-    print("¡Aprobaste!")
+    print(&quot;¡Aprobaste!&quot;)
 else:
-    print("Necesitas estudiar más")\`, 'console-nivel-3');
-                </script>`
+    print(&quot;Necesitas estudiar más&quot;)"></div>`
             }
         ],
         quiz: [
@@ -2078,25 +2063,22 @@ else:
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Clasificador de Edad</h3>
-                <div id="console-nivel-4"></div>
-                <script>
-                    createInteractiveConsole(\`edad = int(input("¿Cuántos años tienes? "))
+                <div id="console-nivel-4" data-code="edad = int(input(&quot;¿Cuántos años tienes? &quot;))
 
-if edad < 13:
-    print("Eres un niño")
-    actividad = "jugar"
-elif edad < 18:
-    print("Eres adolescente")
-    actividad = "estudiar"
-elif edad < 60:
-    print("Eres adulto")
-    actividad = "trabajar"
+if edad &lt; 13:
+    print(&quot;Eres un niño&quot;)
+    actividad = &quot;jugar&quot;
+elif edad &lt; 18:
+    print(&quot;Eres adolescente&quot;)
+    actividad = &quot;estudiar&quot;
+elif edad &lt; 60:
+    print(&quot;Eres adulto&quot;)
+    actividad = &quot;trabajar&quot;
 else:
-    print("Eres adulto mayor")
-    actividad = "disfrutar"
+    print(&quot;Eres adulto mayor&quot;)
+    actividad = &quot;disfrutar&quot;
 
-print(f"Actividad: {actividad}")\`, 'console-nivel-4');
-                </script>`
+print(&quot;Actividad: {}&quot;.format(actividad))"></div>`
             }
         ],
         quiz: [
@@ -2141,17 +2123,14 @@ while contador < 5:
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Suma de Números</h3>
-                <div id="console-nivel-5"></div>
-                <script>
-                    createInteractiveConsole(\`n = int(input("¿Hasta qué número sumar? "))
+                <div id="console-nivel-5" data-code="n = int(input(&quot;¿Hasta qué número sumar? &quot;))
 
 suma = 0
 for i in range(1, n + 1):
     suma += i
-    print(f"{i} → suma: {suma}")
+    print(&quot;{} → suma: {}&quot;.format(i, suma))
 
-print(f"\\nResultado: {suma}")\`, 'console-nivel-5');
-                </script>`
+print(&quot;\\nResultado: {}&quot;.format(suma))"></div>`
             }
         ],
         quiz: [
@@ -2184,20 +2163,17 @@ resultado = sumar(3, 5)  # 8</code></pre></div>`
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Calculadora con Funciones</h3>
-                <div id="console-nivel-6"></div>
-                <script>
-                    createInteractiveConsole(\`def sumar(a, b):
+                <div id="console-nivel-6" data-code="def sumar(a, b):
     return a + b
 
 def restar(a, b):
     return a - b
 
-num1 = float(input("Primer número: "))
-num2 = float(input("Segundo número: "))
+num1 = float(input(&quot;Primer número: &quot;))
+num2 = float(input(&quot;Segundo número: &quot;))
 
-print(f"\\nSuma: {sumar(num1, num2)}")
-print(f"Resta: {restar(num1, num2)}")\`, 'console-nivel-6');
-                </script>`
+print(&quot;\\nSuma: {}&quot;.format(sumar(num1, num2)))
+print(&quot;Resta: {}&quot;.format(restar(num1, num2)))"></div>`
             }
         ],
         quiz: [
@@ -2229,18 +2205,15 @@ numeros.remove(2)      # [0, 1, 3, 4]</code></pre></div>`
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Gestor de Tareas</h3>
-                <div id="console-nivel-7"></div>
-                <script>
-                    createInteractiveConsole(\`tareas = []
+                <div id="console-nivel-7" data-code="tareas = []
 
 for i in range(3):
-    tarea = input(f"Tarea {i+1}: ")
+    tarea = input(&quot;Tarea {}: &quot;.format(i+1))
     tareas.append(tarea)
 
-print("\\nTus tareas:")
+print(&quot;\\nTus tareas:&quot;)
 for i, tarea in enumerate(tareas, 1):
-    print(f"{i}. {tarea}")\`, 'console-nivel-7');
-                </script>`
+    print(&quot;{}. {}&quot;.format(i, tarea))"></div>`
             }
         ],
         quiz: [
@@ -2274,19 +2247,16 @@ persona.items()   # Pares clave-valor</code></pre></div>`
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Agenda de Contactos</h3>
-                <div id="console-nivel-8"></div>
-                <script>
-                    createInteractiveConsole(\`contactos = {}
+                <div id="console-nivel-8" data-code="contactos = {}
 
 for i in range(2):
-    nombre = input(f"Nombre {i+1}: ")
-    telefono = input(f"Teléfono: ")
+    nombre = input(&quot;Nombre {}: &quot;.format(i+1))
+    telefono = input(&quot;Teléfono: &quot;)
     contactos[nombre] = telefono
 
-print("\\nContactos:")
+print(&quot;\\nContactos:&quot;)
 for nombre, tel in contactos.items():
-    print(f"{nombre}: {tel}")\`, 'console-nivel-8');
-                </script>`
+    print(&quot;{}: {}&quot;.format(nombre, tel))"></div>`
             }
         ],
         quiz: [
@@ -2321,18 +2291,15 @@ numeros.remove(1)</code></pre></div>`
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Eliminar Duplicados</h3>
-                <div id="console-nivel-9"></div>
-                <script>
-                    createInteractiveConsole(\`numeros = []
+                <div id="console-nivel-9" data-code="numeros = []
 
 for i in range(5):
-    num = int(input(f"Número {i+1}: "))
+    num = int(input(&quot;Número {}: &quot;.format(i+1)))
     numeros.append(num)
 
-print(f"\\nCon duplicados: {numeros}")
+print(&quot;\\nCon duplicados: {}&quot;.format(numeros))
 sin_duplicados = list(set(numeros))
-print(f"Sin duplicados: {sin_duplicados}")\`, 'console-nivel-9');
-                </script>`
+print(&quot;Sin duplicados: {}&quot;.format(sin_duplicados))"></div>`
             }
         ],
         quiz: [
@@ -2363,21 +2330,18 @@ print(f"Sin duplicados: {sin_duplicados}")\`, 'console-nivel-9');
             { 
                 title: "Código Completo y Consola Interactiva", 
                 content: `<h3>Simulador de Archivo</h3>
-                <div id="console-nivel-10"></div>
-                <script>
-                    createInteractiveConsole(\`# Simulación de escritura
+                <div id="console-nivel-10" data-code="# Simulación de escritura
 contenido = []
 
 for i in range(3):
-    linea = input(f"Línea {i+1}: ")
+    linea = input(&quot;Línea {}: &quot;.format(i+1))
     contenido.append(linea)
 
-print("\\nContenido del archivo:")
+print(&quot;\\nContenido del archivo:&quot;)
 for i, linea in enumerate(contenido, 1):
-    print(f"{i}: {linea}")
+    print(&quot;{}: {}&quot;.format(i, linea))
 
-print(f"\\nTotal de líneas: {len(contenido)}")\`, 'console-nivel-10');
-                </script>`
+print(&quot;\\nTotal de líneas: {}&quot;.format(len(contenido)))"></div>`
             }
         ],
         quiz: [
@@ -2491,7 +2455,7 @@ print(Estudiante.total_estudiantes)  # 2</code></pre></div>
         """Agregar dinero a la cuenta"""
         if cantidad > 0:
             self.saldo += cantidad
-            return f"Depósito exitoso. Nuevo saldo: ${self.saldo}"
+            return "Depósito exitoso. Nuevo saldo: \${}".format(self.saldo)
         return "Cantidad inválida"
     
     def retirar(self, cantidad):
@@ -2500,12 +2464,12 @@ print(Estudiante.total_estudiantes)  # 2</code></pre></div>
             return "Fondos insuficientes"
         if cantidad > 0:
             self.saldo -= cantidad
-            return f"Retiro exitoso. Nuevo saldo: ${self.saldo}"
+            return "Retiro exitoso. Nuevo saldo: \${}".format(self.saldo)
         return "Cantidad inválida"
     
     def consultar_saldo(self):
         """Ver el saldo actual"""
-        return f"Saldo de {self.titular}: ${self.saldo}"
+        return "Saldo de {}: \${}".format(self.titular, self.saldo)
 
 # Usar la clase
 cuenta = CuentaBancaria("Ana García", 1000)
@@ -2525,43 +2489,40 @@ print(cuenta.retirar(200))       # Retiro exitoso. Nuevo saldo: $1300</code></pr
                 content: `<h3>Sistema de Gestión de Productos</h3>
                 <p>Este ejemplo muestra una clase completa con múltiples atributos y métodos trabajando juntos:</p>
                 
-                <div id="console-nivel-11"></div>
-                <script>
-                    createInteractiveConsole(\`class Producto:
+                <div id="console-nivel-11" data-code="class Producto:
     def __init__(self, nombre, precio, stock):
         self.nombre = nombre
         self.precio = precio
         self.stock = stock
     
     def vender(self, cantidad):
-        if cantidad > self.stock:
-            return f"Error: Solo hay {self.stock} unidades"
+        if cantidad &gt; self.stock:
+            return &quot;Error: Solo hay {} unidades&quot;.format(self.stock)
         self.stock -= cantidad
         total = cantidad * self.precio
-        return f"Venta exitosa. Total: \${total}. Stock restante: {self.stock}"
+        return &quot;Venta exitosa. Total: \${}. Stock restante: {}&quot;.format(total, self.stock)
     
     def reabastecer(self, cantidad):
         self.stock += cantidad
-        return f"Stock actualizado: {self.stock} unidades"
+        return &quot;Stock actualizado: {} unidades&quot;.format(self.stock)
     
     def aplicar_descuento(self, porcentaje):
         descuento = self.precio * (porcentaje / 100)
         self.precio -= descuento
-        return f"Nuevo precio con {porcentaje}% descuento: \${self.precio:.2f}"
+        return &quot;Nuevo precio con {}% descuento: \${:.2f}&quot;.format(porcentaje, self.precio)
     
     def info(self):
-        return f"{self.nombre} - \${self.precio} - Stock: {self.stock}"
+        return &quot;{} - \${} - Stock: {}&quot;.format(self.nombre, self.precio, self.stock)
 
 # Crear producto
-laptop = Producto("Laptop Dell", 800, 10)
+laptop = Producto(&quot;Laptop Dell&quot;, 800, 10)
 print(laptop.info())
 
 # Realizar operaciones
 print(laptop.vender(3))
 print(laptop.reabastecer(5))
 print(laptop.aplicar_descuento(10))
-print(laptop.info())\`, 'console-nivel-11');
-                </script>
+print(laptop.info())"></div>
                 
                 <h3>Conceptos Aplicados</h3>
                 <ul>
@@ -2608,7 +2569,7 @@ class Persona:
         self.edad = edad
     
     def saludar(self):
-        return f"Hola, soy {self.nombre}"
+        return "Hola, soy {}".format(self.nombre)
 
 # Clase hija (subclase) que hereda de Persona
 class Empleado(Persona):
@@ -2619,7 +2580,7 @@ class Empleado(Persona):
         self.salario = salario
     
     def trabajar(self):
-        return f"{self.nombre} está trabajando"
+        return "{} está trabajando".format(self.nombre)
 
 # Crear un empleado
 emp = Empleado("Carlos", 30, 50000)
@@ -2631,7 +2592,7 @@ print(emp.saludar())  # Hola, soy Carlos (heredado de Persona)
 print(emp.trabajar())  # Carlos está trabajando
 
 # Acceder a atributos
-print(f"Edad: {emp.edad}, Salario: ${emp.salario}")</code></pre></div>
+print("Edad: {}, Salario: \${}".format(emp.edad, emp.salario))</code></pre></div>
                 <p><strong>Desglose del código:</strong></p>
                 <ul>
                     <li><code>class Empleado(Persona):</code> - Empleado hereda de Persona</li>
@@ -2649,7 +2610,7 @@ print(f"Edad: {emp.edad}, Salario: ${emp.salario}")</code></pre></div>
         self.modelo = modelo
     
     def info(self):
-        return f"{self.marca} {self.modelo}"
+        return "{} {}".format(self.marca, self.modelo)
 
 class Auto(Vehiculo):
     def __init__(self, marca, modelo, puertas):
@@ -2660,7 +2621,7 @@ class Auto(Vehiculo):
     def info(self):
         # Llamar al método info() del padre y extenderlo
         info_base = super().info()
-        return f"{info_base} - {self.puertas} puertas"
+        return "{} - {} puertas".format(info_base, self.puertas)
 
 # Crear auto
 auto = Auto("Toyota", "Corolla", 4)
@@ -2687,12 +2648,12 @@ print(auto.info())  # Toyota Corolla - 4 puertas</code></pre></div>
 class Perro(Animal):
     def hacer_sonido(self):
         # Sobrescribe el método del padre
-        return f"{self.nombre} dice: ¡Guau guau!"
+        return "{} dice: ¡Guau guau!".format(self.nombre)
 
 class Gato(Animal):
     def hacer_sonido(self):
         # Sobrescribe el método del padre
-        return f"{self.nombre} dice: ¡Miau!"
+        return "{} dice: ¡Miau!".format(self.nombre)
 
 # Crear animales
 perro = Perro("Rex")
@@ -2716,7 +2677,7 @@ print(gato.hacer_sonido())   # Michi dice: ¡Miau!</code></pre></div>
         self.nombre = nombre
     
     def presentarse(self):
-        return f"Soy {self.nombre}"
+        return "Soy {}".format(self.nombre)
 
 class Empleado(Persona):
     def __init__(self, nombre, empresa):
@@ -2724,7 +2685,7 @@ class Empleado(Persona):
         self.empresa = empresa
     
     def presentarse(self):
-        return f"{super().presentarse()}, trabajo en {self.empresa}"
+        return "{}, trabajo en {}".format(super().presentarse(), self.empresa)
 
 class Gerente(Empleado):
     def __init__(self, nombre, empresa, departamento):
@@ -2732,7 +2693,7 @@ class Gerente(Empleado):
         self.departamento = departamento
     
     def presentarse(self):
-        return f"{super().presentarse()} como gerente de {self.departamento}"
+        return "{} como gerente de {}".format(super().presentarse(), self.departamento)
 
 # Crear gerente
 gerente = Gerente("Ana", "TechCorp", "Desarrollo")
@@ -2754,9 +2715,7 @@ print(issubclass(Empleado, Gerente))  # False</code></pre></div>`
                 content: `<h3>Sistema de Empleados con Herencia</h3>
                 <p>Este ejemplo muestra una jerarquía completa de clases para un sistema de recursos humanos:</p>
                 
-                <div id="console-nivel-12"></div>
-                <script>
-                    createInteractiveConsole(\`class Empleado:
+                <div id="console-nivel-12" data-code="class Empleado:
     def __init__(self, nombre, salario_base):
         self.nombre = nombre
         self.salario_base = salario_base
@@ -2765,7 +2724,7 @@ print(issubclass(Empleado, Gerente))  # False</code></pre></div>`
         return self.salario_base
     
     def info(self):
-        return f"{self.nombre} - Salario: \${self.calcular_salario()}"
+        return &quot;{} - Salario: \${}&quot;.format(self.nombre, self.calcular_salario())
 
 class EmpleadoTiempoCompleto(Empleado):
     def __init__(self, nombre, salario_base, bono_anual):
@@ -2786,14 +2745,14 @@ class EmpleadoPorHoras(Empleado):
     def calcular_salario(self):
         salario = self.tarifa_hora * self.horas_trabajadas
         # Pago extra por horas extras (más de 160 horas/mes)
-        if self.horas_trabajadas > 160:
+        if self.horas_trabajadas &gt; 160:
             horas_extra = self.horas_trabajadas - 160
             salario += horas_extra * self.tarifa_hora * 0.5
         return salario
 
 # Crear empleados
-emp1 = EmpleadoTiempoCompleto("Ana García", 3000, 12000)
-emp2 = EmpleadoPorHoras("Carlos López", 20, 180)
+emp1 = EmpleadoTiempoCompleto(&quot;Ana García&quot;, 3000, 12000)
+emp2 = EmpleadoPorHoras(&quot;Carlos López&quot;, 20, 180)
 
 print(emp1.info())
 print(emp2.info())
@@ -2801,8 +2760,7 @@ print(emp2.info())
 # Calcular nómina total
 empleados = [emp1, emp2]
 total_nomina = sum(emp.calcular_salario() for emp in empleados)
-print(f"\\nNómina total: \${total_nomina:.2f}")\`, 'console-nivel-12');
-                </script>
+print(&quot;\\nNómina total: \${:.2f}&quot;.format(total_nomina))"></div>
                 
                 <h3>Conceptos Aplicados</h3>
                 <ul>
@@ -2991,9 +2949,7 @@ print(calc.ver_historial())  # Lista de operaciones
                 content: `<h3>Sistema de Cuenta Bancaria con Encapsulamiento</h3>
                 <p>Este ejemplo muestra un sistema bancario completo con validación y control de acceso:</p>
                 
-                <div id="console-nivel-13"></div>
-                <script>
-                    createInteractiveConsole(\`class CuentaBancaria:
+                <div id="console-nivel-13" data-code="class CuentaBancaria:
     def __init__(self, titular, saldo_inicial, limite_retiro=1000):
         self.__titular = titular
         self.__saldo = saldo_inicial
@@ -3002,7 +2958,7 @@ print(calc.ver_historial())  # Lista de operaciones
     
     @property
     def saldo(self):
-        """Consultar saldo (solo lectura desde fuera)"""
+        &quot;&quot;&quot;Consultar saldo (solo lectura desde fuera)&quot;&quot;&quot;
         return self.__saldo
     
     @property
@@ -3010,7 +2966,7 @@ print(calc.ver_historial())  # Lista de operaciones
         return self.__titular
     
     def __registrar_transaccion(self, tipo, monto):
-        """Método privado para registro interno"""
+        &quot;&quot;&quot;Método privado para registro interno&quot;&quot;&quot;
         self.__transacciones.append({
             'tipo': tipo,
             'monto': monto,
@@ -3018,39 +2974,38 @@ print(calc.ver_historial())  # Lista de operaciones
         })
     
     def depositar(self, cantidad):
-        if cantidad <= 0:
-            return "Error: Cantidad debe ser positiva"
+        if cantidad &lt;= 0:
+            return &quot;Error: Cantidad debe ser positiva&quot;
         self.__saldo += cantidad
         self.__registrar_transaccion('depósito', cantidad)
-        return f"Depósito exitoso. Nuevo saldo: \${self.__saldo}"
+        return &quot;Depósito exitoso. Nuevo saldo: \${}&quot;.format(self.__saldo)
     
     def retirar(self, cantidad):
-        if cantidad <= 0:
-            return "Error: Cantidad debe ser positiva"
-        if cantidad > self.__limite_retiro:
-            return f"Error: Límite de retiro es \${self.__limite_retiro}"
-        if cantidad > self.__saldo:
-            return "Error: Fondos insuficientes"
+        if cantidad &lt;= 0:
+            return &quot;Error: Cantidad debe ser positiva&quot;
+        if cantidad &gt; self.__limite_retiro:
+            return &quot;Error: Límite de retiro es \${}&quot;.format(self.__limite_retiro)
+        if cantidad &gt; self.__saldo:
+            return &quot;Error: Fondos insuficientes&quot;
         self.__saldo -= cantidad
         self.__registrar_transaccion('retiro', cantidad)
-        return f"Retiro exitoso. Nuevo saldo: \${self.__saldo}"
+        return &quot;Retiro exitoso. Nuevo saldo: \${}&quot;.format(self.__saldo)
     
     def ver_transacciones(self):
         return self.__transacciones.copy()
 
 # Crear cuenta
-cuenta = CuentaBancaria("Ana García", 5000, limite_retiro=2000)
+cuenta = CuentaBancaria(&quot;Ana García&quot;, 5000, limite_retiro=2000)
 
 # Operaciones
-print(f"Titular: {cuenta.titular}")
-print(f"Saldo inicial: \${cuenta.saldo}")
+print(&quot;Titular: {}&quot;.format(cuenta.titular))
+print(&quot;Saldo inicial: \${}&quot;.format(cuenta.saldo))
 print(cuenta.depositar(1000))
 print(cuenta.retirar(500))
 print(cuenta.retirar(3000))  # Excede límite
-print(f"\\nTransacciones:")
+print(&quot;\\nTransacciones:&quot;)
 for t in cuenta.ver_transacciones():
-    print(f"  {t['tipo']}: \${t['monto']} -> Saldo: \${t['saldo_resultante']}")\`, 'console-nivel-13');
-                </script>
+    print(&quot;  {}: \${} -&gt; Saldo: \${}&quot;.format(t['tipo'], t['monto'], t['saldo_resultante']))"></div>
                 
                 <h3>Conceptos Aplicados</h3>
                 <ul>
@@ -3126,7 +3081,7 @@ figuras = [
 
 for figura in figuras:
     # Mismo método, diferente implementación
-    print(f"Área: {figura.area()}")</code></pre></div>
+    print("Área: {}".format(figura.area()))</code></pre></div>
                 <p><strong>Ventaja clave:</strong> El código que usa las figuras no necesita saber qué tipo específico es cada una. Solo necesita saber que tienen un método <code>area()</code>.</p>`
             },
             {
@@ -3174,11 +3129,11 @@ hacer_hablar(Persona())  # ¡Hola!</code></pre></div>
     
     def __str__(self):
         # Para print() - legible para humanos
-        return f'"{self.titulo}" por {self.autor}'
+        return '"{}" por {}'.format(self.titulo, self.autor)
     
     def __repr__(self):
         # Para debugging - reproducible
-        return f"Libro('{self.titulo}', '{self.autor}', {self.paginas})"
+        return "Libro('{}', '{}', {})".format(self.titulo, self.autor, self.paginas)
     
     def __len__(self):
         # Para len()
@@ -3217,7 +3172,7 @@ print(libro1 == libro2)  # True (usa __eq__)</code></pre></div>`
         return Vector(self.x * escalar, self.y * escalar)
     
     def __str__(self):
-        return f"Vector({self.x}, {self.y})"
+        return "Vector({}, {})".format(self.x, self.y)
 
 v1 = Vector(3, 4)
 v2 = Vector(1, 2)
@@ -3242,18 +3197,16 @@ print(v5)  # Vector(6, 8)</code></pre></div>
                 content: `<h3>Sistema de Carrito de Compras con Polimorfismo</h3>
                 <p>Este ejemplo muestra polimorfismo y métodos especiales en un sistema de e-commerce:</p>
                 
-                <div id="console-nivel-14"></div>
-                <script>
-                    createInteractiveConsole(\`class Producto:
+                <div id="console-nivel-14" data-code="class Producto:
     def __init__(self, nombre, precio):
         self.nombre = nombre
         self.precio = precio
     
     def __str__(self):
-        return f"{self.nombre}: \${self.precio}"
+        return &quot;{}: \${}&quot;.format(self.nombre, self.precio)
     
     def __repr__(self):
-        return f"Producto('{self.nombre}', {self.precio})"
+        return &quot;Producto('{}', {})&quot;.format(self.nombre, self.precio)
 
 class CarritoCompras:
     def __init__(self):
@@ -3282,14 +3235,14 @@ class CarritoCompras:
     
     def __str__(self):
         if not self.productos:
-            return "Carrito vacío"
-        items = "\\n".join(f"  - {p}" for p in self.productos)
-        return f"Carrito ({len(self)} productos):\\n{items}\\nTotal: \${self.total()}"
+            return &quot;Carrito vacío&quot;
+        items = &quot;\\n&quot;.join(&quot;  - {}&quot;.format(p) for p in self.productos)
+        return &quot;Carrito ({} productos):\\n{}\\nTotal: \${}&quot;.format(len(self), items, self.total())
 
 # Crear productos
-p1 = Producto("Laptop", 800)
-p2 = Producto("Mouse", 25)
-p3 = Producto("Teclado", 60)
+p1 = Producto(&quot;Laptop&quot;, 800)
+p2 = Producto(&quot;Mouse&quot;, 25)
+p3 = Producto(&quot;Teclado&quot;, 60)
 
 # Crear carrito
 carrito = CarritoCompras()
@@ -3297,13 +3250,12 @@ carrito.agregar(p1)
 carrito.agregar(p2)
 
 # Usar métodos especiales
-print(f"Productos en carrito: {len(carrito)}")
-print(f"Primer producto: {carrito[0]}")
+print(&quot;Productos en carrito: {}&quot;.format(len(carrito)))
+print(&quot;Primer producto: {}&quot;.format(carrito[0]))
 
 # Usar operador +
 carrito = carrito + p3
-print("\\n" + str(carrito))\`, 'console-nivel-14');
-                </script>
+print(&quot;\\n&quot; + str(carrito))"></div>
                 
                 <h3>Conceptos Aplicados</h3>
                 <ul>
@@ -3343,27 +3295,7 @@ print("\\n" + str(carrito))\`, 'console-nivel-14');
     
     def devolver(self):
         self.disponible = True</code></pre></div>` },
-            { title: "Consola Interactiva", content: `<div id="console-nivel-15"></div><script>createInteractiveConsole(\`class Libro:
-    def __init__(self, isbn, titulo):
-        self.isbn = isbn
-        self.titulo = titulo
-        self.disponible = True
-
-class Biblioteca:
-    def __init__(self):
-        self.libros = {}
-    
-    def agregar_libro(self, libro):
-        self.libros[libro.isbn] = libro
-        return f"✓ '{libro.titulo}' agregado"
-    
-    def listar_disponibles(self):
-        return [l.titulo for l in self.libros.values() if l.disponible]
-
-bib = Biblioteca()
-print(bib.agregar_libro(Libro("001", "1984")))
-print(bib.agregar_libro(Libro("002", "El Principito")))
-print("Disponibles:", bib.listar_disponibles())\`, 'console-nivel-15');<\/script><p><strong>🎮 Desafío python_challenge3:</strong> Implementa sistema completo con persistencia JSON.</p>` }
+            { title: "Consola Interactiva", content: `<div id="console-nivel-15" data-code-base64="Y2xhc3MgTGlicm86CiAgICBkZWYgX19pbml0X18oc2VsZiwgaXNibiwgdGl0dWxvKToKICAgICAgICBzZWxmLmlzYm4gPSBpc2JuCiAgICAgICAgc2VsZi50aXR1bG8gPSB0aXR1bG8KICAgICAgICBzZWxmLmRpc3BvbmlibGUgPSBUcnVlCgpjbGFzcyBCaWJsaW90ZWNhOgogICAgZGVmIF9faW5pdF9fKHNlbGYpOgogICAgICAgIHNlbGYubGlicm9zID0ge30KICAgIAogICAgZGVmIGFncmVnYXJfbGlicm8oc2VsZiwgbGlicm8pOgogICAgICAgIHNlbGYubGlicm9zW2xpYnJvLmlzYm5dID0gbGlicm8KICAgICAgICByZXR1cm4gIuKckyAne30nIGFncmVnYWRvIi5mb3JtYXQobGlicm8udGl0dWxvKQogICAgCiAgICBkZWYgbGlzdGFyX2Rpc3BvbmlibGVzKHNlbGYpOgogICAgICAgIHJldHVybiBbbC50aXR1bG8gZm9yIGwgaW4gc2VsZi5saWJyb3MudmFsdWVzKCkgaWYgbC5kaXNwb25pYmxlXQoKYmliID0gQmlibGlvdGVjYSgpCnByaW50KGJpYi5hZ3JlZ2FyX2xpYnJvKExpYnJvKCIwMDEiLCAiMTk4NCIpKSkKcHJpbnQoYmliLmFncmVnYXJfbGlicm8oTGlicm8oIjAwMiIsICJFbCBQcmluY2lwaXRvIikpKQpwcmludCgiRGlzcG9uaWJsZXM6IiwgYmliLmxpc3Rhcl9kaXNwb25pYmxlcygpKQ=="></div><p><strong>🎮 Desafío python_challenge3:</strong> Implementa sistema completo con persistencia JSON.</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué es composición en POO?", options: ["Herencia múltiple", "Una clase contiene objetos de otras", "Copiar clases", "Eliminar objetos"], answer: "Una clase contiene objetos de otras" },
@@ -3404,25 +3336,9 @@ for archivo in os.listdir('.'):
     for categoria, extensiones in categorias.items():
         if ext in extensiones:
             os.makedirs(categoria, exist_ok=True)
-            # shutil.move(archivo, f"{categoria}/{archivo}")
-            print(f"Mover {archivo} a {categoria}")</code></pre></div>` },
-            { title: "Consola Interactiva", content: `<div id="console-nivel-16"></div><script>createInteractiveConsole(\`import os
-
-# Simular organización de archivos
-archivos = ["foto.jpg", "documento.pdf", "video.mp4", "imagen.png"]
-
-categorias = {
-    'Documentos': ['.pdf', '.docx'],
-    'Imágenes': ['.jpg', '.png'],
-    'Videos': ['.mp4']
-}
-
-for archivo in archivos:
-    ext = os.path.splitext(archivo)[1]
-    for categoria, extensiones in categorias.items():
-        if ext in extensiones:
-            print(f"📁 {archivo} → {categoria}/")
-            break\`, 'console-nivel-16');<\/script><p><strong>Caso real:</strong> Organizar automáticamente carpeta de Descargas.</p>` }
+            # shutil.move(archivo, "{}/{}".format(categoria, archivo))
+            print("Mover {} a {}".format(archivo, categoria))</code></pre></div>` },
+            { title: "Consola Interactiva", content: `<div id="console-nivel-16" data-code-base64="aW1wb3J0IG9zCgojIFNpbXVsYXIgb3JnYW5pemFjacOzbiBkZSBhcmNoaXZvcwphcmNoaXZvcyA9IFsiZm90by5qcGciLCAiZG9jdW1lbnRvLnBkZiIsICJ2aWRlby5tcDQiLCAiaW1hZ2VuLnBuZyJdCgpjYXRlZ29yaWFzID0gewogICAgJ0RvY3VtZW50b3MnOiBbJy5wZGYnLCAnLmRvY3gnXSwKICAgICdJbcOhZ2VuZXMnOiBbJy5qcGcnLCAnLnBuZyddLAogICAgJ1ZpZGVvcyc6IFsnLm1wNCddCn0KCmZvciBhcmNoaXZvIGluIGFyY2hpdm9zOgogICAgZXh0ID0gb3MucGF0aC5zcGxpdGV4dChhcmNoaXZvKVsxXQogICAgZm9yIGNhdGVnb3JpYSwgZXh0ZW5zaW9uZXMgaW4gY2F0ZWdvcmlhcy5pdGVtcygpOgogICAgICAgIGlmIGV4dCBpbiBleHRlbnNpb25lczoKICAgICAgICAgICAgcHJpbnQoIvCfk4Ege30g4oaSIHt9LyIuZm9ybWF0KGFyY2hpdm8sIGNhdGVnb3JpYSkpCiAgICAgICAgICAgIGJyZWFr"></div><p><strong>Caso real:</strong> Organizar automáticamente carpeta de Descargas.</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué módulo mueve archivos?", options: ["os", "shutil", "move", "file"], answer: "shutil" },
@@ -3459,26 +3375,26 @@ def dias_hasta(fecha_objetivo):
     return diferencia.days
 
 navidad = datetime(2024, 12, 25)
-print(f"Días hasta Navidad: {dias_hasta(navidad)}")</code></pre></div>` },
+print("Días hasta Navidad: {}".format(dias_hasta(navidad)))</code></pre></div>` },
             { title: "Consola Interactiva", content: `<div id="console-nivel-17"></div><script>createInteractiveConsole(\`from datetime import datetime, timedelta
 
 # Fecha actual
 ahora = datetime.now()
-print(f"Hoy: {ahora.strftime('%d/%m/%Y %H:%M')}")
+print("Hoy: {}".format(ahora.strftime('%d/%m/%Y %H:%M')))
 
 # Operaciones
 mañana = ahora + timedelta(days=1)
-print(f"Mañana: {mañana.strftime('%d/%m/%Y')}")
+print("Mañana: {}".format(mañana.strftime('%d/%m/%Y')))
 
 # Calcular edad
 nacimiento = datetime(2000, 1, 1)
 edad = (ahora - nacimiento).days // 365
-print(f"\\nSi naciste el 01/01/2000, tienes {edad} años")
+print("\\nSi naciste el 01/01/2000, tienes {} años".format(edad))
 
 # Días hasta fin de año
 fin_año = datetime(ahora.year, 12, 31)
 dias = (fin_año - ahora).days
-print(f"Días hasta fin de año: {dias}")\`, 'console-nivel-17');<\/script><p><strong>Caso real:</strong> Sistemas de reservas, recordatorios, análisis temporal.</p>` }
+print("Días hasta fin de año: {}".format(dias))\`, 'console-nivel-17');<\/script><p><strong>Caso real:</strong> Sistemas de reservas, recordatorios, análisis temporal.</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué módulo maneja fechas?", options: ["time", "datetime", "date", "calendar"], answer: "datetime" },
@@ -3544,10 +3460,10 @@ respuesta = api.get("https://api.clima.com/madrid")
 
 if respuesta['status_code'] == 200:
     datos = respuesta['json']()
-    print(f"🌡️ Clima en {datos['ciudad']}:")
-    print(f"   Temperatura: {datos['temperatura']}°C")
-    print(f"   Condición: {datos['descripcion']}")
-    print(f"   Humedad: {datos['humedad']}%")\`, 'console-nivel-18');<\/script><p><strong>Caso real:</strong> Integración con servicios externos (clima, mapas, redes sociales, pagos).</p>` }
+    print("🌡️ Clima en {}:".format(datos['ciudad']))
+    print("   Temperatura: {}°C".format(datos['temperatura']))
+    print("   Condición: {}".format(datos['descripcion']))
+    print("   Humedad: {}%".format(datos['humedad']))\`, 'console-nivel-18');<\/script><p><strong>Caso real:</strong> Integración con servicios externos (clima, mapas, redes sociales, pagos).</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué es una API REST?", options: ["Base de datos", "Interfaz para comunicación HTTP", "Lenguaje de programación", "Framework"], answer: "Interfaz para comunicación HTTP" },
@@ -3624,8 +3540,8 @@ descripciones = re.findall(r'<p>(.*?)</p>', html_ejemplo)
 
 print("📰 Noticias extraídas:")
 for i, (titulo, desc) in enumerate(zip(titulos, descripciones), 1):
-    print(f"\\n{i}. {titulo}")
-    print(f"   {desc}")\`, 'console-nivel-19');<\/script><p><strong>Caso real:</strong> Monitoreo de precios, agregadores de noticias, análisis de competencia.</p>` }
+    print("\\n{}. {}".format(i, titulo))
+    print("   {}".format(desc))\`, 'console-nivel-19');<\/script><p><strong>Caso real:</strong> Monitoreo de precios, agregadores de noticias, análisis de competencia.</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué es web scraping?", options: ["Crear sitios web", "Extraer datos de sitios web", "Diseñar páginas", "Hostear sitios"], answer: "Extraer datos de sitios web" },
@@ -3688,7 +3604,7 @@ class Tarea:
     
     def __str__(self):
         estado = "✓" if self.completada else "○"
-        return f"{estado} [{self.prioridad}] {self.titulo} ({self.fecha})"
+        return "{} [{}] {} ({})".format(estado, self.prioridad, self.titulo, self.fecha)
 
 class GestorTareas:
     def __init__(self):
@@ -3696,7 +3612,7 @@ class GestorTareas:
     
     def agregar(self, tarea):
         self.tareas.append(tarea)
-        return f"✓ Tarea '{tarea.titulo}' agregada"
+        return "✓ Tarea '{}' agregada".format(tarea.titulo)
     
     def listar(self):
         if not self.tareas:
@@ -3718,7 +3634,7 @@ print(gestor.listar())
 
 gestor.tareas[0].completar()
 
-print(f"\\n✅ Tareas pendientes: {gestor.pendientes()}")
+print("\\n✅ Tareas pendientes: {}".format(gestor.pendientes()))
 print("\\n📋 Estado actualizado:")
 print(gestor.listar())\`, 'console-nivel-20');<\/script><p><strong>🎮 Desafío Final python_challenge4:</strong> Crea tu propio proyecto integrando POO, archivos, fechas y APIs.</p>` },
             { title: "¡Felicidades!", content: `<h3>🎉 ¡Completaste el Curso de Python!</h3><p>Ahora dominas:</p><ul><li>✅ Fundamentos de Python</li><li>✅ Estructuras de datos</li><li>✅ Programación Orientada a Objetos</li><li>✅ Manejo de archivos</li><li>✅ Automatizaciones</li><li>✅ APIs y Web Scraping</li><li>✅ Proyectos reales</li></ul><p><strong>Próximos pasos:</strong></p><ul><li>Practica con proyectos personales</li><li>Explora frameworks (Django, Flask, FastAPI)</li><li>Aprende Data Science (pandas, numpy, matplotlib)</li><li>Contribuye a proyectos open source</li></ul><p><strong>¡Sigue programando! 🚀</strong></p>` }
@@ -3832,7 +3748,7 @@ async function saveProgress() {
         // Optimistic Cache Update
         currentUser.pythonProgress = progressPayload;
         localStorage.setItem('currentUser', JSON.stringify(currentUser));
-        localStorage.setItem('pythonCourseProgress', JSON.stringify(progressPayload)); // Legacy cache
+        // localStorage.setItem('pythonCourseProgress', ...) -> Removed per user request (Strict Firebase)
         
         try {
             await window.updateCourseProgress(currentUser.id, 'pythonProgress', progressPayload);
@@ -4020,6 +3936,18 @@ function renderLesson() {
     const stepData = levelData.lesson[currentLessonStep];
     document.getElementById('lesson-title').textContent = `Nivel ${currentLevel + 1}: ${stepData.title}`;
     document.getElementById('lesson-content').innerHTML = stepData.content;
+    setTimeout(() => {
+    setTimeout(() => {
+        const consoles = document.querySelectorAll('#lesson-content [data-code-base64], #lesson-content [data-code]');
+        consoles.forEach(div => {
+            if (div.dataset.codeBase64) {
+                 createInteractiveConsole(div.dataset.codeBase64, div.id, true);
+            } else if (div.dataset.code) {
+                createInteractiveConsole(div.dataset.code, div.id, false);
+            }
+        });
+    }, 100);
+    }, 100);
     document.getElementById('lesson-step').textContent = `${currentLessonStep + 1} / ${levelData.lesson.length}`;
     const progress = ((currentLessonStep + 1) / levelData.lesson.length) * 100;
     document.getElementById('lesson-progress').style.width = `${progress}%`;
@@ -4824,43 +4752,6 @@ function generateAIResponse(message) {
     }
 }
 
-// Initialize the application
-document.addEventListener('DOMContentLoaded', async () => {
-    // Sync with Firestore first
-    const savedUser = localStorage.getItem('currentUser');
-    if (savedUser) {
-        try {
-            const parsedUser = JSON.parse(savedUser);
-            if (window.getUserFromFirestore) {
-                const firestoreUser = await window.getUserFromFirestore(parsedUser.id);
-                if (firestoreUser && firestoreUser.pythonProgress) {
-                    // Update local storage with Firestore data
-                    localStorage.setItem('pythonCourseProgress', JSON.stringify(firestoreUser.pythonProgress));
-                    // Update user in local storage too
-                    parsedUser.pythonProgress = firestoreUser.pythonProgress;
-                    localStorage.setItem('currentUser', JSON.stringify(parsedUser));
-                    console.log('✅ Progreso de Python sincronizado desde Firestore');
-                }
-            }
-        } catch (error) {
-            console.error('❌ Error al sincronizar con Firestore:', error);
-        }
-    }
-
-    loadProgress();
-    renderLevelSelection();
-    showPanel('levelSelection');
-    lucide.createIcons();
-
-    // Initialize error finding functionality
-    initializeErrorFinding();
-    initializeCodeCompletion();
-    
-    // Inicializar Pyodide después de 2 segundos para no bloquear la carga inicial
-    setTimeout(() => {
-        initPyodide();
-    }, 2000);
-});
 
 // Error finding functionality
 function initializeErrorFinding() {
@@ -5117,6 +5008,7 @@ let pyodide = null;
 let pyodideReady = false;
 let currentInputResolver = null;
 window.monacoEditors = {}; // Store editor instances
+let monacoRequireConfigured = false;
 
 // Inicializar Pyodide
 async function initPyodide() {
@@ -5135,9 +5027,19 @@ async function initPyodide() {
 }
 
 // Crear componente de consola interactiva con Monaco
-function createInteractiveConsole(code, containerId) {
+function createInteractiveConsole(codeOrBase64, containerId, isBase64 = false) {
     const container = document.getElementById(containerId);
     if (!container) return;
+
+    let code = codeOrBase64;
+    if (isBase64) {
+        try {
+            code = atob(codeOrBase64);
+        } catch (e) {
+            console.error("Error decoding Base64 code:", e);
+            code = "# Error cargando código base";
+        }
+    }
 
     const consoleHTML = `
         <div class="python-interactive-container grid grid-cols-1 lg:grid-cols-2 gap-4 h-[500px]">
@@ -5152,7 +5054,7 @@ function createInteractiveConsole(code, containerId) {
                         </div>
                         <span class="text-xs font-bold text-gray-400 ml-2">main.py</span>
                     </div>
-                    <span class="text-xs text-gray-500">Monaco Editor</span>
+                    <span class="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded border border-gray-700">Read Only</span>
                 </div>
                 <!-- Container para Monaco -->
                 <div id="monaco-${containerId}" class="flex-1 w-full min-h-0 overflow-hidden"></div>
@@ -5207,7 +5109,10 @@ function createInteractiveConsole(code, containerId) {
     }
 
     // Inicializar Monaco Editor
-    require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs' }});
+    if (!monacoRequireConfigured) {
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs' }});
+        monacoRequireConfigured = true;
+    }
     require(['vs/editor/editor.main'], function() {
         // Define themes first
         if (window.themeManager) window.themeManager.defineCustomThemes();
@@ -5220,16 +5125,18 @@ function createInteractiveConsole(code, containerId) {
              window.monacoEditors[containerId] = monaco.editor.create(editorElement, {
                 value: code.trim(),
                 language: 'python',
-                theme: userTheme, // Use user preference
+                theme: userTheme, 
                 automaticLayout: true,
                 minimap: { enabled: true },
                 fontSize: 14,
                 lineNumbers: 'on',
-                renderIndentGuides: true,       // Explicit indentation guides
-                guides: { indentation: true }, // For newer Monaco versions
+                renderIndentGuides: true,       
+                guides: { indentation: true }, 
                 scrollBeyondLastLine: false,
                 roundedSelection: true,
-                padding: { top: 10 }
+                padding: { top: 10 },
+                readOnly: true, // USER REQUEST: Prevent modification
+                domReadOnly: true // Ensure input is blocked
             });
         }
     });
@@ -5344,9 +5251,22 @@ function clearConsole(containerId) {
     }
 }
 
-// Función helper para agregar consola a lecciones
-// Function removed to prevent syntax errors
-// function addInteractiveConsoleToLesson(code) { ... }
+// Inicialización de herramientas auxiliares
+// La carga de datos y control principal reside en el listener de Firebase (arriba en el archivo)
+
+document.addEventListener('DOMContentLoaded', async () => {
+    // Inicializar iconos visuales
+    if (window.lucide) lucide.createIcons();
+
+    // Inicializar funcionalidades interactivas de las lecciones
+    if (typeof initializeErrorFinding === 'function') initializeErrorFinding();
+    if (typeof initializeCodeCompletion === 'function') initializeCodeCompletion();
+
+    // Inicializar entorno Python (Pyodide) en segundo plano
+    setTimeout(() => {
+        if (typeof initPyodide === 'function') initPyodide();
+    }, 2000);
+});
 
 </script>
 
