@@ -36,6 +36,10 @@ Aquí tienes la lista completa de logros disponibles y cómo desbloquearlos.
 | **Social Butterfly** | Common | Visita el perfil de 5 otros estudiantes diferentes. |
 | **Bug Hunter** | Epic | Encuentra y reporta un bug (Simulado: Haz clic en un elemento con clase `.bug` si existiera, o usa la consola: `checkAchievement('bug_hunter')`). |
 | **Quiz Genius** | Epic | Obtén 100% en 3 quizzes consecutivos. |
+| **Life Cycle** | Legendary| Desbloquea el secreto de la naturaleza con el Código Konami. |
+| **Chronos** | Legendary| Supera un desafío de código en el primer minuto del día (Medianoche 00:00). |
+| **Eternal Flame**| Legendary| Mantén una racha de conexión de 7 días seguidos. |
+| **Zero Day** | Legendary| Hackea el sistema desde la consola (Usa `unlock_secrets()`). |
 
 ## 🛠️ Notas para Developers
 

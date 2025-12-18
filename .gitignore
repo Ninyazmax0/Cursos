@@ -1,26 +1,18 @@
-# Variables de Entorno (Contiene API keys secretas)
-.env
+# Secrets
+# env.js se subirá sin la llave de Gemini
 
-# Node modules
-node_modules/
-
-# Logs
-*.log
-npm-debug.log*
-
-# Sistema Operativo
+# System
 .DS_Store
 Thumbs.db
 
-# IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
 
-# Archivos temporales
-*.tmp
-
-# Python
-__pycache__/
-*.pyc
+# Env
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local

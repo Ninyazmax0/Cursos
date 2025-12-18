@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.css">
+    <link rel="stylesheet" href="assets/css/auras.css">
     <!-- Firebase Modules -->
     <script type="module" src="assets/js/firebase-config.js"></script>
     <script type="module" src="assets/js/firebase-storage.js"></script>
@@ -229,20 +230,23 @@
      }
 
      .code-block {
-         background-color: #1e1e2e;
+         background-color: #1a1b26;
          border: 1px solid var(--border);
          color: #c0caf5;
          font-family: var(--font-mono);
-         border-radius: 8px;
+         border-radius: 12px;
          margin-top: 1rem;
+         overflow: hidden;
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
      }
 
      .code-block-header {
-         background-color: var(--border);
-         padding: 0.5rem 1rem;
+         background: linear-gradient(135deg, #24283b 0%, #1a1b26 100%);
+         padding: 0.75rem 1rem;
          display: flex;
          align-items: center;
          gap: 0.5rem;
+         border-bottom: 1px solid var(--border);
      }
 
      .code-block-header span {
@@ -251,16 +255,99 @@
          border-radius: 50%;
      }
 
-     .code-block-header .bg-red-500 { background-color: var(--red); }
-     .code-block-header .bg-yellow-500 { background-color: var(--yellow); }
-     .code-block-header .bg-green-500 { background-color: var(--green); }
+     .code-block-header .bg-red-500 { background-color: #ff5f56; }
+     .code-block-header .bg-yellow-500 { background-color: #ffbd2e; }
+     .code-block-header .bg-green-500 { background-color: #27c93f; }
 
-     pre {
+     /* Estilos mejorados para el código con guías de indentación */
+     .code-block pre {
          margin: 0;
-         padding: 1rem;
-         white-space: pre-wrap;
-         word-wrap: break-word;
+         padding: 1rem 1.25rem;
+         white-space: pre;
+         overflow-x: auto;
+         background: #1a1b26;
+         position: relative;
      }
+
+     .code-block pre code {
+         font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+         font-size: 0.9rem;
+         line-height: 1.7;
+         tab-size: 4;
+         display: block;
+         position: relative;
+         color: #c0caf5;
+     }
+
+     /* Guías de indentación estilo VSCode */
+     .code-block pre code::before {
+         content: '';
+         position: absolute;
+         left: 0;
+         top: 0;
+         bottom: 0;
+         width: 100%;
+         pointer-events: none;
+         background-image: 
+             repeating-linear-gradient(
+                 90deg,
+                 transparent 0px,
+                 transparent 2rem,
+                 rgba(122, 162, 247, 0.08) 2rem,
+                 rgba(122, 162, 247, 0.08) calc(2rem + 1px),
+                 transparent calc(2rem + 1px),
+                 transparent 4rem,
+                 rgba(255, 158, 100, 0.08) 4rem,
+                 rgba(255, 158, 100, 0.08) calc(4rem + 1px),
+                 transparent calc(4rem + 1px),
+                 transparent 6rem,
+                 rgba(158, 206, 106, 0.08) 6rem,
+                 rgba(158, 206, 106, 0.08) calc(6rem + 1px),
+                 transparent calc(6rem + 1px),
+                 transparent 8rem,
+                 rgba(187, 154, 247, 0.08) 8rem,
+                 rgba(187, 154, 247, 0.08) calc(8rem + 1px),
+                 transparent calc(8rem + 1px),
+                 transparent 10rem
+             );
+     }
+
+     /* Números de línea para los bloques de código */
+     .code-block.with-line-numbers pre {
+         padding-left: 3.5rem;
+         counter-reset: line;
+     }
+
+     .code-block.with-line-numbers pre code .line::before {
+         counter-increment: line;
+         content: counter(line);
+         position: absolute;
+         left: -2.5rem;
+         width: 2rem;
+         text-align: right;
+         color: #565f89;
+         font-size: 0.8rem;
+     }
+
+     /* Scrollbar personalizado para el código */
+     .code-block pre::-webkit-scrollbar {
+         height: 8px;
+     }
+
+     .code-block pre::-webkit-scrollbar-track {
+         background: #1a1b26;
+         border-radius: 4px;
+     }
+
+     .code-block pre::-webkit-scrollbar-thumb {
+         background: #414868;
+         border-radius: 4px;
+     }
+
+     .code-block pre::-webkit-scrollbar-thumb:hover {
+         background: #565f89;
+     }
+
 
      .code-block .language-html .tag,
      .code-block .language-css .at-rule,
@@ -1434,14 +1521,9 @@
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     Volver al Hub
                 </a>
-                <button id="chat-toggle-btn" class="p-2 rounded-full hover:bg-white/10 text-white transition-colors relative" title="Chat IA">
-                    <i data-lucide="message-square" class="w-5 h-5"></i>
-                    <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
-                </button>
+<!-- Chat Button Removed -->
                 
-                <button onclick="document.getElementById('theme-store-modal').classList.remove('hidden'); window.themeManager.renderStore();" class="p-2 rounded-full hover:bg-white/10 text-yellow-400 transition-colors" title="Tienda de Temas">
-                    <i data-lucide="store" class="w-5 h-5"></i>
-                </button>
+<!-- Store Button Removed -->
 
                 <div class="w-px h-6 bg-white/20 mx-2"></div>
                 <button id="theme-toggle" class="p-2 rounded-full hover:bg-white/10 transition-colors">
@@ -1453,18 +1535,7 @@
         <p class="mb-8">Aprende Python, uno de los lenguajes de programación más populares y versátiles.</p>
         <div id="level-grid"></div>
 
-        <div class="mt-12 w-full max-w-6xl">
-            <h2 class="text-3xl font-bold mb-4 text-center" style="color: var(--accent);">Niveles de Práctica Opcionales</h2>
-            <p class="mb-8 text-center text-lg" style="color: var(--foreground-muted);">Ejercicios para practicar la resolución de problemas en un entorno de desarrollo.</p>
-            <div id="practice-level-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 2rem; width: 100%;">
-                <!-- Los niveles de práctica se generarán aquí -->
-            </div>
-        </div>
 
-
-        <div class="mt-4">
-            <button id="practice-btn" class="btn-primary hidden">Práctica</button>
-        </div>
     </div>
 
     <!-- Panel de Lección -->
@@ -1556,63 +1627,14 @@
     </div>
 
     <!-- Panel de Práctica -->
-    <div id="practice-panel" class="panel flex-col p-4">
-        <div class="flex-grow w-full max-w-4xl mx-auto flex flex-col">
-            <header class="flex items-center justify-between mb-4">
-                <h2 id="practice-title" class="text-2xl md:text-3xl font-bold"></h2>
-                <button id="close-practice-btn" class="p-2 rounded-full hover:bg-gray-700">
-                    <i data-lucide="x" class="w-6 h-6"></i>
-                </button>
-            </header>
-            <div id="practice-content" class="flex-grow prose prose-invert max-w-none overflow-y-auto"></div>
-            <footer class="flex justify-between items-center mt-6">
-                <button id="prev-practice-btn" class="btn-primary" disabled>Anterior</button>
-                <span id="practice-step" class="font-mono">1 / 5</span>
-                <button id="next-practice-btn" class="btn-primary">Siguiente</button>
-            </footer>
-        </div>
-    </div>
+
 </div>
 
 <!-- Floating Chat Button -->
-<button id="chat-toggle-btn" class="fixed bottom-6 right-6 p-4 rounded-full shadow-xl z-50 transition-all duration-300 transform hover:scale-110" style="background-color: var(--yellow); color: var(--card-background);">
-    <i data-lucide="message-square" class="w-7 h-7"></i>
-</button>
+<!-- Floating Chat Button Removed -->
 
 <!-- Chat Modal -->
-<div id="chat-modal" class="fixed bottom-20 right-6 w-80 h-[450px] rounded-xl shadow-2xl z-50 flex flex-col hidden" style="background-color: var(--card-background); border: 1px solid var(--border);">
-    <!-- Chat Header -->
-    <header class="p-3 border-b flex items-center justify-between" style="border-color: var(--border);">
-        <div class="flex items-center">
-            <i data-lucide="sparkles" class="w-5 h-5 mr-2" style="color: var(--yellow);"></i>
-            <h3 class="font-semibold text-lg" style="color: var(--accent);">Asistente de Código</h3>
-        </div>
-        <button id="chat-close-btn" class="p-1 rounded-full hover:bg-gray-700">
-            <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-    </header>
-
-    <!-- Chat Messages Container -->
-    <div id="chat-messages" class="flex-grow p-3 overflow-y-auto space-y-3">
-        <!-- Mensaje de Bienvenida de la IA -->
-        <div class="flex justify-start">
-            <div class="ai-message chat-message-bubble">
-                Hola. Soy tu Asistente de Código. Pregunta sobre el contenido, la estructura o los conceptos de Python que hemos visto en el curso.
-            </div>
-        </div>
-    </div>
-
-    <!-- Chat Input Area -->
-    <div class="p-3 border-t" style="border-color: var(--border);">
-        <div class="flex gap-2">
-            <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." class="flex-grow p-2 rounded-lg text-sm focus:ring-0" style="background-color: var(--background); border: 1px solid var(--border); color: var(--foreground);" onkeydown="if(event.key === 'Enter') document.getElementById('chat-send-btn').click()">
-            <button id="chat-send-btn" class="p-2 rounded-lg transition-colors disabled:opacity-50" style="background-color: var(--accent); color: white;">
-                <i data-lucide="send" class="w-5 h-5"></i>
-            </button>
-        </div>
-        <p id="chat-loading" class="text-xs text-center mt-1 hidden" style="color: var(--yellow);">Analizando la estructura...</p>
-    </div>
-</div>
+<!-- Chat Modal Removed -->
 
 <script>
 // Datos de Práctica
@@ -3513,35 +3535,7 @@ def extraer_noticias(url):
         })
     
     return noticias</code></pre></div>` },
-            { title: "Consola Interactiva", content: `<div id="console-nivel-19"></div><script>createInteractiveConsole(\`# Simulación de web scraping (sin BeautifulSoup real)
-# En producción usarías: from bs4 import BeautifulSoup
-
-html_ejemplo = """
-<html>
-  <body>
-    <h1>Noticias del Día</h1>
-    <article>
-      <h2>Noticia 1</h2>
-      <p>Descripción de la primera noticia</p>
-    </article>
-    <article>
-      <h2>Noticia 2</h2>
-      <p>Descripción de la segunda noticia</p>
-    </article>
-  </body>
-</html>
-"""
-
-# Simulación simple de parsing
-import re
-
-titulos = re.findall(r'<h2>(.*?)</h2>', html_ejemplo)
-descripciones = re.findall(r'<p>(.*?)</p>', html_ejemplo)
-
-print("📰 Noticias extraídas:")
-for i, (titulo, desc) in enumerate(zip(titulos, descripciones), 1):
-    print("\\n{}. {}".format(i, titulo))
-    print("   {}".format(desc))\`, 'console-nivel-19');<\/script><p><strong>Caso real:</strong> Monitoreo de precios, agregadores de noticias, análisis de competencia.</p>` }
+            { title: "Consola Interactiva", content: `<p><strong>💡 Nota:</strong> El web scraping requiere librerías externas como BeautifulSoup. En un proyecto real, usarías <code>pip install beautifulsoup4 requests</code> y luego importarías estas librerías para analizar HTML de sitios web reales.</p><p><strong>Caso real:</strong> Monitoreo de precios, agregadores de noticias, análisis de competencia.</p>` }
         ],
         quiz: [
             { type: "multiple-choice", question: "¿Qué es web scraping?", options: ["Crear sitios web", "Extraer datos de sitios web", "Diseñar páginas", "Hostear sitios"], answer: "Extraer datos de sitios web" },
@@ -3590,53 +3584,7 @@ class GestorTareas:
     def guardar(self, archivo="tareas.json"):
         with open(archivo, 'w') as f:
             json.dump([t.to_dict() for t in self.tareas], f)</code></pre></div>` },
-            { title: "Consola Interactiva - Proyecto Demo", content: `<div id="console-nivel-20"></div><script>createInteractiveConsole(\`from datetime import datetime
-
-class Tarea:
-    def __init__(self, titulo, prioridad="media"):
-        self.titulo = titulo
-        self.prioridad = prioridad
-        self.completada = False
-        self.fecha = datetime.now().strftime("%d/%m/%Y")
-    
-    def completar(self):
-        self.completada = True
-    
-    def __str__(self):
-        estado = "✓" if self.completada else "○"
-        return "{} [{}] {} ({})".format(estado, self.prioridad, self.titulo, self.fecha)
-
-class GestorTareas:
-    def __init__(self):
-        self.tareas = []
-    
-    def agregar(self, tarea):
-        self.tareas.append(tarea)
-        return "✓ Tarea '{}' agregada".format(tarea.titulo)
-    
-    def listar(self):
-        if not self.tareas:
-            return "No hay tareas"
-        return "\\n".join(str(t) for t in self.tareas)
-    
-    def pendientes(self):
-        return len([t for t in self.tareas if not t.completada])
-
-# Usar el sistema
-gestor = GestorTareas()
-
-print(gestor.agregar(Tarea("Estudiar Python", "alta")))
-print(gestor.agregar(Tarea("Hacer ejercicio", "media")))
-print(gestor.agregar(Tarea("Leer libro", "baja")))
-
-print("\\n📋 Todas las tareas:")
-print(gestor.listar())
-
-gestor.tareas[0].completar()
-
-print("\\n✅ Tareas pendientes: {}".format(gestor.pendientes()))
-print("\\n📋 Estado actualizado:")
-print(gestor.listar())\`, 'console-nivel-20');<\/script><p><strong>🎮 Desafío Final python_challenge4:</strong> Crea tu propio proyecto integrando POO, archivos, fechas y APIs.</p>` },
+            { title: "Consola Interactiva - Proyecto Demo", content: `<p><strong>🎮 Desafío Final python_challenge8:</strong> Crea tu propio proyecto integrando POO, archivos, fechas y APIs. Usa las clases <code>Tarea</code> y <code>GestorTareas</code> como base y expándelas con funcionalidades como:</p><ul><li>Guardar tareas en archivo JSON</li><li>Cargar tareas desde archivo</li><li>Filtrar por prioridad o fecha</li><li>Integrar con una API de tareas (opcional)</li></ul>` },
             { title: "¡Felicidades!", content: `<h3>🎉 ¡Completaste el Curso de Python!</h3><p>Ahora dominas:</p><ul><li>✅ Fundamentos de Python</li><li>✅ Estructuras de datos</li><li>✅ Programación Orientada a Objetos</li><li>✅ Manejo de archivos</li><li>✅ Automatizaciones</li><li>✅ APIs y Web Scraping</li><li>✅ Proyectos reales</li></ul><p><strong>Próximos pasos:</strong></p><ul><li>Practica con proyectos personales</li><li>Explora frameworks (Django, Flask, FastAPI)</li><li>Aprende Data Science (pandas, numpy, matplotlib)</li><li>Contribuye a proyectos open source</li></ul><p><strong>¡Sigue programando! 🚀</strong></p>` }
         ],
         quiz: [
@@ -3670,27 +3618,68 @@ let userProgress = { completedLevels: [], quizScores: {} };
 const COURSE_ID = 'python';
 
 const challengeMap = {
-    5: 'python_challenge1',
-    10: 'python_challenge2',
-    15: 'python_challenge3',
-    20: 'python_challenge4'
+    4: { id: 'python_challenge1', title: 'Desafío: Variables' },
+    5: { id: 'python_challenge2', title: 'Desafío: Control' },
+    9: { id: 'python_challenge3', title: 'Desafío: Funciones' },
+    10: { id: 'python_challenge4', title: 'Desafío: Diccionarios' },
+    14: { id: 'python_challenge5', title: 'Desafío: POO Básica' },
+    15: { id: 'python_challenge6', title: 'Desafío: Excepciones' },
+    18: { id: 'python_challenge7', title: 'Desafío: Datos' },
+    19: { id: 'python_challenge8', title: 'Desafío Final: Integración' }
 };
 
 // INIT (Strict)
 document.addEventListener('DOMContentLoaded', async () => {
-    // Rely on window globals from firebase-config module
-    const { showLoading, hideLoading, checkConnection, getUserFromFirestore } = window;
+    // Dynamic Import to ensure Firebase is loaded before proceeding
+    let firebaseTools;
+    try {
+        firebaseTools = await import('./assets/js/firebase-config.js');
+    } catch(e) {
+        console.error("Critical: Failed to load Firebase.", e);
+        // Intentar continuar sin Firebase en modo offline
+        console.warn('⚠️ Continuando en modo offline (sin sincronización con Firestore)');
+        
+        // Cargar datos desde localStorage
+        const localSession = JSON.parse(localStorage.getItem('currentUser'));
+        if (!localSession || !localSession.id) {
+            console.warn('⚠️ Sesión inválida en Python Course.');
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        // Cargar progreso desde localStorage
+        const savedProgress = localStorage.getItem('pythonCourseProgress');
+        if (savedProgress) {
+            try {
+                userProgress = JSON.parse(savedProgress);
+            } catch (e) {
+                console.error('❌ Error parsing saved progress:', e);
+                userProgress = { completedLevels: [], quizScores: {} };
+            }
+        } else {
+            console.log('🆕 Inicializando progreso Python vacío.');
+            userProgress = { completedLevels: [], quizScores: {} };
+        }
+        
+        // Renderizar interfaz
+        if (window.renderLevelSelection) renderLevelSelection();
+        if (window.showPanel) showPanel('levelSelection');
+        return;
+    }
+    
+    // Extract functions
+    const { showLoading, hideLoading, checkConnection, getUserFromFirestore } = firebaseTools;
     
     if (!checkConnection()) return;
     if (showLoading) showLoading('Sincronizando curso Python...');
-
+    
     const localSession = JSON.parse(localStorage.getItem('currentUser'));
     if (!localSession || !localSession.id) {
-        alert('Sesión no encontrada. Redirigiendo...');
+        console.warn('⚠️ Sesión inválida en Python Course.');
         window.location.href = 'index.html';
         return;
     }
-
+    
     try {
         if (getUserFromFirestore) {
             const firestoreUser = await getUserFromFirestore(localSession.id);
@@ -3703,8 +3692,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (!userProgress.completedLevels) userProgress.completedLevels = [];
                 if (!userProgress.quizScores) userProgress.quizScores = {};
             } else {
-                 console.log('🆕 Inicializando progreso Python vacío.');
-                 userProgress = { completedLevels: [], quizScores: {} };
+                console.log('🆕 Inicializando progreso Python vacío.');
+                userProgress = { completedLevels: [], quizScores: {} };
             }
             
             // Update Session Cache
@@ -3713,23 +3702,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         
         // Initial Render
-        renderLevelSelection();
-        showPanel('levelSelection');
+        if (window.renderLevelSelection) renderLevelSelection();
+        if (window.showPanel) showPanel('levelSelection');
         
         // Check for Challenge Return
         const urlParams = new URLSearchParams(window.location.search);
         const challengeCompleted = urlParams.get('completed');
-        if (challengeCompleted === 'true') {
-             // Logic to handle challenge completion visualization if needed
-             // Usually challenges redirect back and we might want to unlock next level here if not done
-        }
         
         if (hideLoading) hideLoading();
-
+        
     } catch (e) {
         console.error('❌ Error Init Python:', e);
-        alert('Error cargando curso: ' + e.message);
-        window.location.href = 'menu_inicio.html';
+        
+        // Solo redirigir si es un error crítico (no de Pyodide/postMessage)
+        if (e.message && !e.message.includes('postMessage') && !e.message.includes('Pyodide')) {
+            alert('Error cargando curso: ' + e.message);
+            window.location.href = 'menu_inicio.html';
+        } else {
+            console.warn('⚠️ Error no crítico de Pyodide - continuando con la carga del curso');
+            // Intentar renderizar de todos modos
+            if (window.renderLevelSelection) renderLevelSelection();
+            if (window.showPanel) showPanel('levelSelection');
+            if (hideLoading) hideLoading();
+        }
     }
 });
 
@@ -3798,7 +3793,8 @@ const savedTheme = localStorage.getItem('theme') || 'dark';
 if (savedTheme === 'light') document.documentElement.classList.remove('dark');
 
 function showPanel(panelName) { 
-    Object.values(panels).forEach(p => p.classList.remove('active')); 
+    // Filtrar paneles null para evitar errores
+    Object.values(panels).filter(p => p !== null).forEach(p => p.classList.remove('active')); 
     if(panels[panelName]) panels[panelName].classList.add('active'); 
     lucide.createIcons(); 
 }
@@ -3936,7 +3932,14 @@ function renderLesson() {
     const stepData = levelData.lesson[currentLessonStep];
     document.getElementById('lesson-title').textContent = `Nivel ${currentLevel + 1}: ${stepData.title}`;
     document.getElementById('lesson-content').innerHTML = stepData.content;
+    
+    // Inicializar Monaco para bloques estáticos inmediatamente
     setTimeout(() => {
+        initializeCodeBlockMonaco();
+        Prism.highlightAll(); // Fallback para otros elementos Prism si los hay
+    }, 50);
+
+    // Inicializar Consolas Interactivas
     setTimeout(() => {
         const consoles = document.querySelectorAll('#lesson-content [data-code-base64], #lesson-content [data-code]');
         consoles.forEach(div => {
@@ -3947,7 +3950,7 @@ function renderLesson() {
             }
         });
     }, 100);
-    }, 100);
+    
     document.getElementById('lesson-step').textContent = `${currentLessonStep + 1} / ${levelData.lesson.length}`;
     const progress = ((currentLessonStep + 1) / levelData.lesson.length) * 100;
     document.getElementById('lesson-progress').style.width = `${progress}%`;
@@ -3957,7 +3960,7 @@ function renderLesson() {
 
     // Re-initialize drag and drop after content change
     setTimeout(() => {
-        initializeClickToPlace();
+        if(window.initializeClickToPlace) initializeClickToPlace();
     }, 100);
 }
 
@@ -4423,7 +4426,7 @@ function showResults() {
         // Guardar quizScores para leaderboard
         saveQuizScore(score, courseData[currentLevel].quiz.length, COURSE_ID, currentLevel + 1);
         // Mostrar challenge si corresponde
-        checkAndShowChallenge(currentLevel + 1, challengeMap);
+        checkAndShowChallenge(currentLevel, challengeMap);
     }
 
     const resultsTitle = document.getElementById('results-title');
@@ -4441,15 +4444,8 @@ function showResults() {
         resultsIcon.setAttribute('data-lucide', 'award');
         resultsIcon.style.color = 'var(--green)';
 
-        // Verificar si hay desafío
-        const challenge = challengeMap[currentLevel];
-        
-        if (challenge) {
-            challengeBtn.classList.remove('hidden');
-            challengeBtn.href = challenge.file;
-            challengeBtn.innerHTML = `<i data-lucide="code"></i> ${challenge.title}`;
-            nextLevelBtn.classList.add('hidden');
-        } else {
+        // La lógica de checkAndShowChallenge en course_system.js se encarga del botón
+        if (!challengeMap[currentLevel]) {
             challengeBtn.classList.add('hidden');
             nextLevelBtn.classList.remove('hidden');
             markLevelCompleted(currentLevel);
@@ -4467,8 +4463,8 @@ function showResults() {
     lucide.createIcons();
     showPanel('results');
     
-    // Desbloquear chat después del quiz
-    document.getElementById('chat-toggle-btn').style.display = 'block';
+    // Desbloquear chat después del quiz (Removed)
+    // document.getElementById('chat-toggle-btn').style.display = 'block';
 }
 
 // Render Level Selection Grid
@@ -4544,49 +4540,7 @@ function renderLevelSelection() {
         levelGrid.appendChild(levelNode);
     });
     
-    // Render practice levels grid
-    const practiceLevelGrid = document.getElementById('practice-level-grid');
-    if (practiceLevelGrid) {
-        practiceLevelGrid.innerHTML = '';
-        practiceData.forEach((practice, index) => {
-            const practiceNode = document.createElement('div');
-            practiceNode.className = 'level-node unlocked';
-            practiceNode.style.display = 'flex';
-            practiceNode.style.flexDirection = 'column';
-            practiceNode.style.alignItems = 'center';
-            practiceNode.style.cursor = 'pointer';
-            
-            const iconWrapper = document.createElement('div');
-            iconWrapper.className = 'level-icon-wrapper';
-            iconWrapper.style.width = '64px';
-            iconWrapper.style.height = '64px';
-            iconWrapper.style.borderRadius = '50%';
-            iconWrapper.style.display = 'flex';
-            iconWrapper.style.alignItems = 'center';
-            iconWrapper.style.justifyContent = 'center';
-            iconWrapper.style.border = '3px solid var(--yellow)';
-            iconWrapper.style.color = 'var(--yellow)';
-            
-            const icon = document.createElement('i');
-            icon.setAttribute('data-lucide', 'code-2');
-            icon.className = 'w-8 h-8';
-            iconWrapper.appendChild(icon);
-            
-            const practiceNumber = document.createElement('div');
-            practiceNumber.className = 'level-number';
-            practiceNumber.textContent = `Práctica ${index + 1}`;
-            practiceNumber.style.marginTop = '8px';
-            practiceNumber.style.fontWeight = '600';
-            practiceNumber.style.fontSize = '0.9rem';
-            
-            practiceNode.appendChild(iconWrapper);
-            practiceNode.appendChild(practiceNumber);
-            
-            practiceNode.addEventListener('click', () => startPractice(index));
-            
-            practiceLevelGrid.appendChild(practiceNode);
-        });
-    }
+
     
     lucide.createIcons();
 }
@@ -4624,43 +4578,13 @@ document.getElementById('next-level-btn').addEventListener('click', () => {
     }
 });
 
-function startPractice(practiceIndex) {
-    currentPracticeStep = practiceIndex;
-    renderPractice();
-    showPanel('practice');
-}
 
-function renderPractice() {
-    const practiceDataItem = practiceData[currentPracticeStep];
-    document.getElementById('practice-title').textContent = practiceDataItem.title;
-    document.getElementById('practice-content').innerHTML = practiceDataItem.content;
-    document.getElementById('practice-step').textContent = `${currentPracticeStep + 1} / ${practiceData.length}`;
-    const prevBtn = document.getElementById('prev-practice-btn');
-    prevBtn.disabled = currentPracticeStep === 0;
-    document.getElementById('next-practice-btn').textContent = (currentPracticeStep === practiceData.length - 1) ? 'Finalizar' : 'Siguiente';
-}
 
-document.getElementById('next-practice-btn').addEventListener('click', () => {
-    if (currentPracticeStep < practiceData.length - 1) {
-        currentPracticeStep++;
-        renderPractice();
-    } else {
-        renderLevelSelection();
-        showPanel('levelSelection');
-    }
-});
-
-document.getElementById('prev-practice-btn').addEventListener('click', () => {
-    if (currentPracticeStep > 0) {
-        currentPracticeStep--;
-        renderPractice();
-    }
-});
-
-document.getElementById('close-practice-btn').addEventListener('click', () => {
-    renderLevelSelection();
-    showPanel('levelSelection');
-});
+// Elemento 'close-practice-btn' no existe en el HTML - comentado para evitar error
+// document.getElementById('close-practice-btn').addEventListener('click', () => {
+//     renderLevelSelection();
+//     showPanel('levelSelection');
+// });
 
 // Theme toggle
 document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -4671,119 +4595,32 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
     lucide.createIcons();
 });
 
-// Chat functionality
-document.getElementById('chat-toggle-btn').addEventListener('click', () => {
-    const chatModal = document.getElementById('chat-modal');
-    chatModal.classList.toggle('hidden');
-});
-
-document.getElementById('chat-close-btn').addEventListener('click', () => {
-    document.getElementById('chat-modal').classList.add('hidden');
-});
-
-document.getElementById('chat-send-btn').addEventListener('click', sendMessage);
-
-function sendMessage() {
-    const input = document.getElementById('chat-input');
-    const message = input.value.trim();
-    if (!message) return;
-
-    // Add user message
-    addMessageToChat(message, 'user');
-    input.value = '';
-
-    // Show loading
-    const loading = document.getElementById('chat-loading');
-    loading.classList.remove('hidden');
-
-    // Simulate AI response after a delay
-    setTimeout(() => {
-        loading.classList.add('hidden');
-        // Simple response logic - in a real app, this would call an API
-        const response = generateAIResponse(message);
-        addMessageToChat(response, 'ai');
-    }, 1000);
-}
-
-function addMessageToChat(message, sender) {
-    const messagesContainer = document.getElementById('chat-messages');
-    const messageDiv = document.createElement('div');
-    messageDiv.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
-    
-    const bubble = document.createElement('div');
-    bubble.className = `chat-message-bubble ${sender === 'user' ? 'user-message' : 'ai-message'}`;
-    bubble.textContent = message;
-    
-    messageDiv.appendChild(bubble);
-    messagesContainer.appendChild(messageDiv);
-    messagesContainer.scrollTop = messagesContainer.scrollHeight;
-}
-
-function generateAIResponse(message) {
-    // Enhanced AI tutor functionality
-    const lowerMessage = message.toLowerCase();
-
-    if (lowerMessage.includes('hola') || lowerMessage.includes('hi') || lowerMessage.includes('hello')) {
-        return '¡Hola! Soy tu tutor de Python. Puedo ayudarte a entender conceptos, evaluar tu código o dar pistas. ¿Qué necesitas?';
-    } else if (lowerMessage.includes('nivel') || lowerMessage.includes('lección')) {
-        return 'Actualmente estás en el nivel ' + (currentLevel + 1) + '. ¿Necesitas ayuda con algún concepto específico?';
-    } else if (lowerMessage.includes('variable') || lowerMessage.includes('variables')) {
-        return 'Las variables en Python son contenedores para almacenar datos. Se crean simplemente asignando un valor: nombre = "Ana", edad = 25. No necesitas declarar el tipo.';
-    } else if (lowerMessage.includes('función') || lowerMessage.includes('funciones')) {
-        return 'Las funciones en Python se definen con "def". Pueden recibir parámetros y devolver valores con "return". Ejemplo: def suma(a, b): return a + b';
-    } else if (lowerMessage.includes('lista') || lowerMessage.includes('listas')) {
-        return 'Las listas en Python son colecciones ordenadas y mutables. Se crean con corchetes: frutas = ["manzana", "banana"]. Accede con índices: frutas[0]';
-    } else if (lowerMessage.includes('diccionario') || lowerMessage.includes('diccionarios')) {
-        return 'Los diccionarios almacenan pares clave-valor. Se crean con llaves: persona = {"nombre": "Ana", "edad": 25}. Accede con claves: persona["nombre"]';
-    } else if (lowerMessage.includes('error') || lowerMessage.includes('problema')) {
-        return 'Si tienes un error, revisa la sintaxis y asegúrate de que todas las variables estén definidas. ¿Puedes compartir el código con el error?';
-    } else if (lowerMessage.includes('evaluar') || lowerMessage.includes('revisar') || lowerMessage.includes('código')) {
-        return '¡Claro! Pega tu código aquí y te ayudaré a revisarlo. Puedo detectar errores comunes y sugerir mejoras.';
-    } else if (lowerMessage.includes('pista') || lowerMessage.includes('ayuda')) {
-        return 'Para el ejercicio actual, recuerda usar los comandos indicados. Si es un código con errores, busca sintaxis incorrecta. Si es completar código, piensa en qué función o estructura falta.';
-    } else if (lowerMessage.includes('input')) {
-        return 'input() lee entrada del usuario como string. Para números usa int(input()) o float(input()).';
-    } else if (lowerMessage.includes('print')) {
-        return 'print() muestra texto en pantalla. Usa f-strings para variables: print(f"Hola {nombre}")';
-    } else if (lowerMessage.includes('if') || lowerMessage.includes('condicional')) {
-        return 'Las condicionales usan if/elif/else. Recuerda los dos puntos (:) y la indentación. Ejemplo: if edad >= 18: print("Adulto")';
-    } else {
-        return 'Interesante pregunta sobre Python. ¿Podrías ser más específico? Puedo ayudarte con conceptos, código o ejercicios.';
-    }
-}
+// Chat functionality removed
 
 
 // Error finding functionality
 function initializeErrorFinding() {
-    // Make code clickable for error finding
-    document.addEventListener('click', function(e) {
-        if (e.target.closest('.code-block') && e.target.closest('#error-code-1, #error-code-2')) {
-            const codeBlock = e.target.closest('.code-block');
-            const codeElement = codeBlock.querySelector('code');
-            if (codeElement) {
-                const selection = window.getSelection();
-                const selectedText = selection.toString().trim();
-                if (selectedText) {
-                    // Check if selected text is an error
-                    const errors = getErrorsForBlock(codeBlock.id);
-                    if (errors.includes(selectedText)) {
-                        // Mark as found
-                        e.target.style.backgroundColor = 'rgba(158, 206, 106, 0.3)';
-                        e.target.style.borderRadius = '3px';
-                        checkAllErrorsFound(codeBlock.id);
-                    }
-                }
+    // Check if elements exist before adding event listeners
+    const giveUpBtn1 = document.getElementById('give-up-1');
+    const giveUpBtn2 = document.getElementById('give-up-2');
+    
+    if (giveUpBtn1) {
+        giveUpBtn1.addEventListener('click', () => {
+            const solution1 = document.getElementById('solution-1');
+            if (solution1) {
+                solution1.classList.remove('hidden');
             }
-        }
-    });
-
-    // Give up buttons
-    document.getElementById('give-up-1').addEventListener('click', () => {
-        document.getElementById('solution-1').classList.remove('hidden');
-    });
-    document.getElementById('give-up-2').addEventListener('click', () => {
-        document.getElementById('solution-2').classList.remove('hidden');
-    });
+        });
+    }
+    
+    if (giveUpBtn2) {
+        giveUpBtn2.addEventListener('click', () => {
+            const solution2 = document.getElementById('solution-2');
+            if (solution2) {
+                solution2.classList.remove('hidden');
+            }
+        });
+    }
 }
 
 function getErrorsForBlock(blockId) {
@@ -4827,9 +4664,6 @@ function updateCommandCounter(blockId) {
 
 // Code completion functionality
 function initializeCodeCompletion() {
-    document.getElementById('check-fill-1').addEventListener('click', () => checkFill(1));
-    document.getElementById('check-fill-2').addEventListener('click', () => checkFill(2));
-
     // Initialize click-to-place for fill exercises
     initializeClickToPlace();
 }
@@ -5095,17 +4929,30 @@ function createInteractiveConsole(codeOrBase64, containerId, isBase64 = false) {
     // Setup input handler
     const inputField = document.getElementById(`${containerId}-input`);
     if (inputField) {
+        // Evitar duplicados usando flag en dataset en lugar de clonar
+        if (inputField.dataset.listenerAttached === 'true') {
+            return;
+        }
+        
         inputField.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 const value = inputField.value;
-                if (currentInputResolver) {
-                    currentInputResolver(value);
-                    currentInputResolver = null;
+                console.log(`[Python Console] Input submitted for ${containerId}: "${value}"`);
+                
+                // Usar resolver específico del contenedor
+                if (window.consoleInputResolvers && window.consoleInputResolvers[containerId]) {
+                    window.consoleInputResolvers[containerId](value);
+                    delete window.consoleInputResolvers[containerId];
+                } else {
+                    console.warn(`[Python Console] No resolver found for ${containerId}. Input ignored.`);
                 }
+                
                 inputField.value = '';
                 document.getElementById(`${containerId}-input-prompt`).classList.add('hidden');
             }
         });
+        
+        inputField.dataset.listenerAttached = 'true';
     }
 
     // Inicializar Monaco Editor
@@ -5143,62 +4990,123 @@ function createInteractiveConsole(codeOrBase64, containerId, isBase64 = false) {
 }
 
 // Ejecutar código Python desde Monaco
+// Función para inicializar Monaco Editor en bloques de código estáticos (Ejemplos)
+// Convierte los .code-block en editores Monaco con tema Tokyo Night
+let codeBlockMonacoInstances = [];
+let codeBlockCounter = 0;
+
+function initializeCodeBlockMonaco() {
+    if (!window.monaco) return;
+
+    // Obtener todos los bloques de código en la lección actual (los que aún no tienen editor)
+    const codeBlocks = document.querySelectorAll('#lesson-content .code-block:not([data-monaco-initialized])');
+    
+    codeBlocks.forEach((block) => {
+        const codeElement = block.querySelector('pre code');
+        if (!codeElement) return;
+        
+        const codeText = codeElement.textContent || codeElement.innerText;
+        if (!codeText.trim()) return;
+
+        block.setAttribute('data-monaco-initialized', 'true');
+
+        // Detectar lenguaje
+        let language = 'python';
+        if (codeElement.className.includes('language-html')) language = 'html';
+        else if (codeElement.className.includes('language-css')) language = 'css';
+        else if (codeElement.className.includes('language-javascript')) language = 'javascript';
+
+        // Crear ID único
+        const uniqueId = `code-block-monaco-${codeBlockCounter++}`;
+        
+        // Calcular altura basada en líneas
+        const lines = codeText.split('\n').length;
+        const height = Math.min(Math.max(lines * 22 + 20, 100), 500);
+
+        // Limpiar contenedor pero mantener referencia
+        block.innerHTML = '';
+        
+        // Contenedor principal estilizado
+        const container = document.createElement('div');
+        container.className = 'code-block-monaco-wrapper';
+        container.style.cssText = 'border-radius: 12px; overflow: hidden; margin-top: 1rem; border: 1px solid #414868; box-shadow: 0 4px 12px rgba(0,0,0,0.3);';
+
+        // Header estilo Tokyo Night
+        const header = document.createElement('div');
+        header.className = 'code-block-header';
+        header.style.cssText = 'display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: linear-gradient(135deg, #24283b 0%, #1a1b26 100%); border-bottom: 1px solid #414868;';
+        header.innerHTML = `
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                <span class="text-xs text-gray-400 ml-2 font-mono">${language === 'python' ? 'example.py' : language === 'html' ? 'index.html' : 'code.' + language}</span>
+            </div>
+            <span class="text-xs text-gray-500 bg-gray-800 px-2 py-1 rounded border border-gray-700">Preview</span>
+        `;
+
+        const monacoContainer = document.createElement('div');
+        monacoContainer.id = uniqueId;
+        monacoContainer.style.cssText = `width: 100%; height: ${height}px;`;
+
+        container.appendChild(header);
+        container.appendChild(monacoContainer);
+        block.appendChild(container);
+
+        const editor = monaco.editor.create(monacoContainer, {
+            value: codeText.trim(),
+            language: language,
+            theme: 'tokyo-night',
+            readOnly: true,
+            domReadOnly: true,
+            minimap: { enabled: false },
+            fontSize: 14,
+            fontFamily: "'JetBrains Mono', monospace",
+            lineNumbers: 'on',
+            scrollBeyondLastLine: false,
+            padding: { top: 10, bottom: 10 }
+        });
+
+        codeBlockMonacoInstances.push(editor);
+    });
+}
+
+// Re-inicializar los bloques de código cuando se cambia de paso
+const originalRenderLesson = typeof renderLesson === 'function' ? renderLesson : null;
+if (originalRenderLesson) {
+    window.renderLesson = function() {
+        // Limpiar instancias anteriores para liberar memoria
+        codeBlockMonacoInstances.forEach(editor => {
+            if (editor && typeof editor.dispose === 'function') editor.dispose();
+        });
+        codeBlockMonacoInstances = [];
+        
+        originalRenderLesson.apply(this, arguments);
+        setTimeout(initializeCodeBlockMonaco, 100);
+    };
+}
+
 async function runPythonCode(containerId) {
     const outputDiv = document.getElementById(`${containerId}-output`);
     const runBtn = document.querySelector(`#${containerId} .console-btn-run`);
     
     if (!outputDiv || !runBtn) return;
 
-    // Inicializar Pyodide si no está listo
     if (!pyodideReady) {
-        outputDiv.innerHTML = '<div class="console-loading"><div class="spinner"></div> Cargando intérprete de Python (primera vez, ~6MB)...</div>';
+        outputDiv.innerHTML = '<div class="console-loading"><div class="spinner"></div> Cargando...</div>';
         runBtn.disabled = true;
         await initPyodide();
         runBtn.disabled = false;
     }
 
-    // Obtener el código desde Monaco
     const editor = window.monacoEditors[containerId];
-    if (!editor) {
-        console.error("Editor no encontrado para", containerId);
-        return;
-    }
+    if (!editor) return;
     const code = editor.getValue();
 
-    // Limpiar consola
     outputDiv.innerHTML = '<div class="console-line info">🚀 Ejecutando...</div>';
 
     try {
-        // Configurar funciones de I/O personalizadas
-        let outputBuffer = [];
-        
-        pyodide.globals.set('custom_input', async (prompt) => {
-            return await getUserInput(containerId, prompt);
-        });
-
-        pyodide.runPython(`
-import sys
-from js import custom_input
-
-class CustomStdout:
-    def write(self, text):
-        if text.strip():
-            print_output(text)
-    def flush(self):
-        pass
-
-sys.stdout = CustomStdout()
-
-# Override input function
-def input(prompt=''):
-    print_output(prompt, is_prompt=True)
-    result = custom_input(prompt)
-    return result
-
-__builtins__.input = input
-        `);
-
-        // Función para mostrar output
+        // Setup output redirect
         pyodide.globals.set('print_output', (text, is_prompt = false) => {
             const line = document.createElement('div');
             line.className = `console-line ${is_prompt ? 'input' : 'output'}`;
@@ -5207,10 +5115,35 @@ __builtins__.input = input
             outputDiv.scrollTop = outputDiv.scrollHeight;
         });
 
-        // Ejecutar el código del usuario
-        await pyodide.runPythonAsync(code);
+        // Setup input resolver
+        pyodide.globals.set('js_get_input', (prompt) => {
+            return getUserInput(containerId, prompt);
+        });
+
+        // Pre-configure Python environment
+        await pyodide.runPythonAsync(`
+import sys
+import builtins
+
+class CustomStdout:
+    def write(self, text):
+        if text.strip(): print_output(text)
+    def flush(self): pass
+
+sys.stdout = CustomStdout()
+sys.stderr = CustomStdout()
+
+async def async_input(prompt=''):
+    if prompt: print_output(prompt, True)
+    return await js_get_input(prompt)
+
+builtins.input = async_input
+        `);
+
+        // Transform user code to be async-safe
+        // We wrap it in a function if it contains 'input' to allow top-level await behavior
+        await pyodide.runPythonAsync(code.replace(/\binput\s*\(/g, 'await input('));
         
-        // Mensaje de finalización
         const doneLine = document.createElement('div');
         doneLine.className = 'console-line info';
         doneLine.textContent = '✅ Ejecución completada';
@@ -5222,11 +5155,12 @@ __builtins__.input = input
         errorLine.textContent = `❌ Error: ${error.message}`;
         outputDiv.appendChild(errorLine);
     }
-
     outputDiv.scrollTop = outputDiv.scrollHeight;
 }
 
 // Obtener input del usuario
+window.consoleInputResolvers = window.consoleInputResolvers || {};
+
 function getUserInput(containerId, prompt) {
     return new Promise((resolve) => {
         const inputPrompt = document.getElementById(`${containerId}-input-prompt`);
@@ -5238,35 +5172,20 @@ function getUserInput(containerId, prompt) {
         }
 
         inputPrompt.classList.remove('hidden');
-        inputField.focus();
-        currentInputResolver = resolve;
+        inputPrompt.style.display = 'flex';
+        
+        setTimeout(() => {
+            inputField.focus();
+            const outputDiv = document.getElementById(`${containerId}-output`);
+            if (outputDiv) outputDiv.scrollTop = outputDiv.scrollHeight;
+        }, 50);
+        
+        window.consoleInputResolvers[containerId] = resolve;
     });
 }
 
-// Limpiar consola
-function clearConsole(containerId) {
-    const outputDiv = document.getElementById(`${containerId}-output`);
-    if (outputDiv) {
-        outputDiv.innerHTML = '<div class="console-line info">🧹 Consola limpiada</div>';
-    }
-}
+// Fin de la lógica de Monaco y Python
 
-// Inicialización de herramientas auxiliares
-// La carga de datos y control principal reside en el listener de Firebase (arriba en el archivo)
-
-document.addEventListener('DOMContentLoaded', async () => {
-    // Inicializar iconos visuales
-    if (window.lucide) lucide.createIcons();
-
-    // Inicializar funcionalidades interactivas de las lecciones
-    if (typeof initializeErrorFinding === 'function') initializeErrorFinding();
-    if (typeof initializeCodeCompletion === 'function') initializeCodeCompletion();
-
-    // Inicializar entorno Python (Pyodide) en segundo plano
-    setTimeout(() => {
-        if (typeof initPyodide === 'function') initPyodide();
-    }, 2000);
-});
 
 </script>
 
@@ -5277,6 +5196,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/toolbar/prism-toolbar.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-ruby.min.js"></script>
 </body>
 </html>

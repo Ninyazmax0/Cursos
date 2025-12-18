@@ -11,6 +11,8 @@
     <script type="module" src="assets/js/firebase-config.js"></script>
     <script type="module" src="assets/js/firebase-storage.js"></script>
     <script type="module" src="assets/js/profile-editor.js"></script>
+    <link rel="stylesheet" href="assets/css/auras.css">
+    <script src="assets/js/cosmetic-effects.js"></script>
     <style>
         /* Tokyo Night Theme */
         :root {
@@ -30,44 +32,15 @@
             font-family: 'Inter', sans-serif;
         }
 
-        /* Fondo animado - Mismo que index.html */
-        .background-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            transition: opacity 0.5s ease;
-        }
-
         .background-day, .background-night {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            transition: opacity 1s ease;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+            opacity: 0; transition: opacity 1s ease;
         }
 
-        .background-day {
-            background-image: url('https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif');
-        }
-
-        .background-night {
-            background-image: url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif');
-        }
-
-        .dark .background-night {
-            opacity: 1;
-        }
-
-        :not(.dark) .background-day {
-            opacity: 1;
-        }
+        .dark .background-night { opacity: 1; }
+        :not(.dark) .background-day { opacity: 1; }
 
         .profile-card {
             background: linear-gradient(135deg, var(--card-background) 0%, rgba(65, 72, 104, 0.5) 100%);
@@ -140,12 +113,17 @@
         }
     </style>
 </head>
-<body>
-    <!-- Fondo Animado - Mismo que index.html -->
-    <div class="background-container">
+<body class="min-h-screen">
+    <!-- Capas de Fondo -->
+    <div class="background-container fixed inset-0 -z-10">
         <div class="background-day"></div>
         <div class="background-night"></div>
     </div>
+
+    <!-- TOGGLE TEMA -->
+    <button id="theme-toggle" class="fixed top-4 right-4 p-2 rounded-full bg-card-background border border-border z-50 text-foreground hover:text-white transition-colors shadow-lg">
+        <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
+    </button>
 
     <!-- Contenedor Principal -->
     <div class="container mx-auto px-4 py-8 max-w-6xl relative z-10">
@@ -162,9 +140,11 @@
         <div class="profile-card mb-8">
             <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
                 <!-- Avatar -->
-                <div class="relative">
-                    <img id="user-avatar" src="" alt="Avatar" class="w-32 h-32 rounded-full border-4 border-accent object-cover">
-                    <div id="online-indicator" class="absolute bottom-2 right-2 w-6 h-6 bg-green-500 border-4 border-card-background rounded-full"></div>
+                <div class="relative flex justify-center items-center">
+                    <div id="avatar-container" class="avatar-aura-container">
+                        <img id="user-avatar" src="" alt="Avatar" class="w-32 h-32 rounded-full object-cover">
+                    </div>
+                    <div id="online-indicator" class="absolute bottom-2 right-2 w-6 h-6 bg-green-500 border-4 border-card-background rounded-full z-20"></div>
                 </div>
 
                 <!-- Información Básica -->
@@ -402,22 +382,24 @@
         }
 
         function renderProfile(user) {
-            // Apply Avatar Frames if user has one equipped
-            const avatarContainer = document.querySelector('#user-avatar').parentElement;
-            
-            // Limpiar frames anteriores
-            avatarContainer.classList.remove('frame-steven', 'frame-amelia', 'frame-gold');
-            
-            // Lógica de Frames Específicos
-            if (user.id === 'steven-founder') {
-                 avatarContainer.classList.add('frame-steven');
-            } else if (user.id === 'amelia-founder') {
-                 avatarContainer.classList.add('frame-amelia');
-            }
-            // Future compatibility for equipped frames
-            else if (user.equippedFrame) {
-                 avatarContainer.classList.add(user.equippedFrame);
-            }
+            // Apply Avatar Frames/Auras logic
+            import('./assets/js/predefined-profiles.js').then(({ PROFILE_AURAS }) => {
+                const auraId = user.equippedAura || 'aura-none';
+                
+                // Special handling for founders if no manual aura equipped
+                let finalAuraId = auraId;
+                if (!user.equippedAura && (user.id === 'steven-founder' || user.id === 'steven')) finalAuraId = 'aura-founder-steven';
+                if (!user.equippedAura && (user.id === 'amelia-founder' || user.id === 'amelia')) finalAuraId = 'aura-founder-amelia';
+
+                const auraData = PROFILE_AURAS.find(a => a.id === finalAuraId);
+                const container = document.getElementById('avatar-container');
+                
+                // Reset classes
+                container.className = 'avatar-aura-container';
+                if (auraData && auraData.cssClass) {
+                    container.classList.add(auraData.cssClass);
+                }
+            });
 
             // Actualizar elementos
             document.getElementById('user-name').textContent = user.name || 'Estudiante';
@@ -469,10 +451,18 @@
                         Editar Perfil
                     </button>
                 `);
+                
+                buttons.push(`
+                    <button onclick="openMarcosModal()" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-500 transition flex items-center gap-2 shadow-lg shadow-purple-500/20">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        Mis Marcos
+                    </button>
+                `);
             }
             
-            // Si es admin, mostrar botón Panel Admin
-            if (user.isAdmin) {
+            // Si es admin (Solo Steven o Amelia), mostrar botón Panel Admin
+            const isGod = currentUser && (currentUser.id === 'steven' || currentUser.id === 'amelia');
+            if (isGod && currentUser.id === user.id) {
                 buttons.push(`
                     <a href="admin.html" class="px-4 py-2 bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-lg hover:opacity-80 transition flex items-center gap-2">
                         <i data-lucide="shield" class="w-4 h-4"></i>
@@ -624,6 +614,93 @@
             openEditProfileModal(currentUser);
         };
 
+        // --- MODAL DE MARCOS ---
+        window.openMarcosModal = async function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) return;
+
+            const { PROFILE_AURAS } = await import('./assets/js/predefined-profiles.js');
+            const inventory = currentUser.inventory?.auras || [];
+            
+            // Re-fetch equipped from memory just in case
+            const equippedId = currentUser.equippedAura || 'aura-none';
+
+            const modalHTML = `
+                <div id="marcos-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4">
+                    <div class="bg-[#1a1b26] border border-accent/30 rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl">
+                        <div class="p-6 border-b border-white/10 flex justify-between items-center bg-accent/10">
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i data-lucide="sparkles" class="text-yellow-400"></i> Tus Marcos de Avatar
+                            </h3>
+                            <button onclick="document.getElementById('marcos-modal').remove()" class="text-gray-400 hover:text-white">
+                                <i data-lucide="x"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="p-8 max-h-[60vh] overflow-y-auto">
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-6" id="marcos-grid-selection">
+                                <!-- Sin Marco -->
+                                <div onclick="selectAndEquipFrame('aura-none')" 
+                                     class="group p-4 bg-white/5 border-2 ${equippedId === 'aura-none' ? 'border-accent bg-accent/10' : 'border-transparent'} rounded-2xl flex flex-col items-center gap-3 cursor-pointer hover:bg-white/10 transition-all">
+                                    <div class="w-16 h-16 rounded-full border-2 border-dashed border-gray-600 flex items-center justify-center">
+                                        <i data-lucide="ban" class="text-gray-600"></i>
+                                    </div>
+                                    <span class="text-xs font-bold text-gray-400">Sin Marco</span>
+                                </div>
+
+                                ${PROFILE_AURAS.map(aura => {
+                                    const isOwned = inventory.includes(aura.id) || aura.price === 0;
+                                    if (!isOwned) return '';
+
+                                    return `
+                                        <div onclick="selectAndEquipFrame('${aura.id}')" 
+                                             class="group p-4 bg-white/5 border-2 ${equippedId === aura.id ? 'border-accent bg-accent/10' : 'border-transparent'} rounded-2xl flex flex-col items-center gap-3 cursor-pointer hover:bg-white/10 transition-all">
+                                            <div class="w-16 h-16 rounded-full flex items-center justify-center avatar-aura-container ${aura.cssClass}">
+                                                <img src="${currentUser.avatar || 'assets/default-avatar.png'}" class="w-12 h-12 rounded-full object-cover">
+                                            </div>
+                                            <span class="text-xs font-bold text-white truncate w-full text-center">${aura.name}</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-black/20 text-center text-[10px] text-gray-500 italic">
+                            Los marcos se guardan automáticamente al seleccionarlos.
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            lucide.createIcons();
+
+            window.selectAndEquipFrame = async (id) => {
+                const user = JSON.parse(localStorage.getItem('currentUser'));
+                user.equippedAura = id;
+                
+                // Save locally
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Save to Firestore
+                const { db } = await import('./assets/js/firebase-config.js');
+                const { doc, updateDoc } = await import('https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js');
+                
+                try {
+                    const userRef = doc(db, 'users', user.id);
+                    await updateDoc(userRef, { equippedAura: id });
+                    console.log('✅ Marco actualizado en la nube');
+                    
+                    // Close and Refresh Profile View
+                    document.getElementById('marcos-modal').remove();
+                    renderProfile(user); // Force re-render of the page content
+                } catch(e) {
+                    console.error('Error saving frame:', e);
+                    alert('Error al guardar el marco.');
+                }
+            };
+        };
+
         function renderBadges(web, python, ruby, database) {
             const container = document.getElementById('badges-container');
             const noBadges = document.getElementById('no-badges');
@@ -651,6 +728,28 @@
 
         // Cargar perfil al iniciar
         loadUserProfile();
+
+        // --- LÓGICA DE TEMA (Día/Noche) ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        function updateTheme(theme) {
+            document.documentElement.classList.toggle('dark', theme === 'dark');
+            if (themeIcon) themeIcon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+            localStorage.setItem('theme', theme);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // Initialize theme on load
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        updateTheme(savedTheme);
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                updateTheme(isDark ? 'light' : 'dark');
+            });
+        }
     </script>
 </body>
 </html>
