@@ -1075,7 +1075,13 @@
          50% { box-shadow: 0 0 0 6px rgba(122,162,247,0); }
      }
 
-        </style>
+        
+.resaltado-premium {
+    background: rgba(122, 162, 247, 0.1) !important;
+    border-left: 4px solid var(--accent) !important;
+    box-shadow: inset 10px 0 20px -10px rgba(122, 162, 247, 0.15);
+}
+</style>
     </head>
 <body>
     <div class="background-container">
@@ -1206,7 +1212,7 @@
                              </button>
                          </div>
                      </div>
-                     <div id="lesson-monaco-container" class="flex-grow w-full relative" style="background: #1a1b26;">
+                     <div id="lesson-monaco-loader" class="absolute inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm z-10 transition-opacity duration-300 pointer-events-none" style="opacity:0"><div class="flex flex-col items-center gap-3"><div class="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin"></div><p class="text-[0.6rem] font-mono text-accent animate-pulse uppercase tracking-widest">Sincronizando Código...</p></div></div><div id="lesson-monaco-container" class="flex-grow w-full relative" style="background: #1a1b26;">
                          <!-- Monaco se inyectará aquí -->
                          <div id="lesson-monaco-hint" style="position: absolute; bottom: 8px; left: 12px; right: 12px; z-index: 5; font-size: 0.65rem; color: rgba(169,177,214,0.4); pointer-events: none; text-align: center;">
                              💡 Haz clic sobre cualquier comando en el código para ver su definición
@@ -3827,84 +3833,50 @@ function ensureMonacoLoaded(callback) {
 }
 
 const keywordDocs = {
-   "print": { 
-        title: "Comando print()", 
-        desc: "<p>Es la función más fundamental y utilizada de Python. Su propósito exclusivo es expulsar y mostrar información gráfica en la terminal, para que el operador logre leer los resultados generados por el código.</p><p>Puedes imprimir textos, variables e incluso cálculos directamente separados por comas.</p>", 
-        example: "print('¡Hola Academia!')\nprint(5 + 10) # En consola saldrá 15\nprint('Total:', 200)",
-        ref: "Nivel 1" 
-   },
-   "input": { 
-        title: "Comando input()", 
-        desc: "<p>Esta función representa la <strong>Pausa Suprema</strong>. Al activarse, detiene agresivamente el programa e inmoviliza la terminal a la espera de un humano.</p><p>Solo avanzará una vez que el espectador teclee algún texto y presione la tecla <code>ENTER</code>. Recuerda: cualquier tecla que presione el humano <strong>siempre</strong> se registrará pura y llanamente como Texto Crudo (String), nunca números nativos.</p>", 
-        example: "poder = input('Mide tu nivel: ')\n# Si tecleas 9000 será texto '9000'",
-        ref: "Nivel 1" 
-   },
-   "if": { 
-        title: "Bloque if (Si...)", 
-        desc: "<p>Es el guardia de seguridad central. Significa 'Solamente si pasa esto...'. Evalúa matemáticamente o de forma lógica una condición inmediata.</p><p>Si el sistema aprueba (sale <code>True</code>), las siguientes líneas indentadas (tabuladas) se ejecutarán obedientemente.</p>", 
-        example: "if energia < 20:\n    print('Tu batería se agota')",
-        ref: "Nivel 3" 
-   },
-   "elif": { 
-        title: "Bloque elif (Sino, si...)", 
-        desc: "<p>Es un <code>if</code> secundario o de repuesto. Se ejecuta únicamente si el <code>if</code> o los <code>elif</code> situados arriba fallaron. Sirve para enlazar inmensas cadenas lógicas y atrapar un bloque específico uno detrás del otro.</p>", 
-        example: "if color == 'Rojo':\n    print('Peligro')\nelif color == 'Amarillo':\n    print('Precaución')\nelse:\n    print('Siga')",
-        ref: "Nivel 3" 
-   },
-   "else": { 
-        title: "Bloque else (De lo contrario...)", 
-        desc: "<p>El plan final de respaldo o la red de seguridad del código. El bloque <code>else</code> captura literalmente todo caso paralelo que rebotó de los <code>if</code>. Por naturaleza, <strong>jamás admite</strong> condiciones escritas frente a él.</p>", 
-        example: "if edad >= 18:\n    print('Acceso Total')\nelse:\n    print('Acceso Denegado')",
-        ref: "Nivel 3" 
-   },
-   "while": { 
-        title: "Estructura while (Mientras...)", 
-        desc: "<p>Un espiral cósmico o <strong>bucle de condición</strong> indefinido. Repetirá la secuencia una, y otra, y otra vez, hasta que milagrosamente la condición que evalúa termine convertida en Falsa.</p><p>¡Si olvidas cambiar la variable que le das como tope, el bucle será infinito y tu computadora morirá del pánico colapsando!</p>", 
-        example: "ciclos = 3\nwhile ciclos > 0:\n    print('Faltan:', ciclos)\n    ciclos = ciclos - 1",
-        ref: "Nivel 4" 
-   },
-   "for": { 
-        title: "Estructura for (Para cada...)", 
-        desc: "<p>El más controlado y elegante de los bucles en el desarrollo diario. A diferencia del inestable <code>while</code>, un ciclo <code>for</code> recorre quirúrgicamente listas completas o textos hasta el final, iterando un objeto y procesándolo uno por uno de forma finita y sin riesgo de cierre mortal continuo.</p>", 
-        example: "for persona in ['Steven', 'Kurumi']:\n    print('Te veo, ' + persona)",
-        ref: "Nivel 5" 
-   },
-   "range": { 
-        title: "Generador range()", 
-        desc: "<p>Un generador aritmético veloz que escupe enormes fábricas de números. Crea una ráfaga secuencial instantánea.</p><p>Suele ir incrustado dentro de los <code>for</code> para enumerar veces específicas y determinar paradas matemáticas.</p>", 
-        example: "for numero in range(3):\n    print(numero) # Arroja 0, 1, 2",
-        ref: "Nivel 5" 
-   },
-   "int": { 
-        title: "Casting int()", 
-        desc: "<p>Significa Integer (Número Entero). Corta radicalmente los textos con números que metes en inputs y decapitada fracciones si le introduces decimales, quedándose únicamente con un número redondo válido en las mates.</p>", 
-        example: "base = int('200') # De Texto a Número\nala = int(10.9) # Termina siendo 10",
-        ref: "Nivel 2" 
-   },
-   "float": { 
-        title: "Casting float()", 
-        desc: "<p>Significa Número de Coma Flotante (Con decimales). Un conversor numérico preciso. Mantiene todo valor intacto para operar matemáticametne con exactitud microscópica, sin cercenar las fracciones.</p>", 
-        example: "peso = float('68.5') # Texto a Decimal matemático",
-        ref: "Nivel 2" 
-   },
-   "str": { 
-        title: "Casting str()", 
-        desc: "<p>Significa String (Cadena de Texto). Permite convertir números vivos o estados lógicos como True o False en simples letras pasivas, inhabilitadas para sumar y diseñadas exclusivamente para poder fundirlas con frases.</p>", 
-        example: "resultado = 500\nprint('Lograste ' + str(resultado))",
-        ref: "Nivel 2" 
-   },
-   "True": { 
-        title: "Booleano True (Verdadero)", 
-        desc: "<p>Absoluta Verdad en el procesador. Indica estado binario positivo. En una comparación, dictamina que el universo lógico ha cumplido tu afirmación.</p>", 
-        example: "es_mayor = True",
-        ref: "Nivel 3" 
-   },
-   "False": { 
-        title: "Booleano False (Falso)", 
-        desc: "<p>Negación bi-estado absoluta. Afirmación que falló miserablemente, o interruptor que está apagado temporalmente.</p>", 
-        example: "vivo = False",
-        ref: "Nivel 3" 
-   }
+   // ===== HTML =====
+   "html": { title: "Etiqueta &lt;html&gt;", desc: "La raíz de todo documento. Envuelve absolutamente todo el contenido de la página y le indica al navegador que el código que sigue es HTML.", example: "&lt;html lang=\"es\"&gt;\n  ...\n&lt;/html&gt;", ref: "Nivel 1" },
+   "head": { title: "Etiqueta &lt;head&gt;", desc: "Sección invisible que contiene metadatos del documento: título en la pestaña, enlaces a hojas de estilos, scripts y codificación de caracteres.", example: "&lt;head&gt;\n  &lt;title&gt;Mi Página&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"estilos.css\"&gt;\n&lt;/head&gt;", ref: "Nivel 1" },
+   "body": { title: "Etiqueta &lt;body&gt;", desc: "Cuerpo visible del documento. Todo lo que el usuario ve en pantalla (texto, imágenes, botones, formularios) debe estar dentro de esta etiqueta.", example: "&lt;body&gt;\n  &lt;h1&gt;Hola Mundo&lt;/h1&gt;\n&lt;/body&gt;", ref: "Nivel 1" },
+   "title": { title: "Etiqueta &lt;title&gt;", desc: "Define el texto que aparece en la pestaña del navegador. Es crucial para el SEO y la identificación rápida de una página.", example: "&lt;title&gt;Mi Academia de Código&lt;/title&gt;", ref: "Nivel 1" },
+   "meta": { title: "Etiqueta &lt;meta&gt;", desc: "Proporciona metadatos como la codificación de caracteres (charset), la descripción para buscadores o la configuración de viewport para dispositivos móviles.", example: "&lt;meta charset=\"UTF-8\"&gt;\n&lt;meta name=\"viewport\" content=\"width=device-width\"&gt;", ref: "Nivel 1" },
+   "h1": { title: "Encabezado &lt;h1&gt;", desc: "Título principal de una página. Solo debe haber uno por página. Los motores de búsqueda lo usan como indicador del tema central.", example: "&lt;h1&gt;Bienvenido a la Academia&lt;/h1&gt;", ref: "Nivel 2" },
+   "h2": { title: "Encabezado &lt;h2&gt;", desc: "Subtítulo de segundo nivel. Se usa para dividir secciones dentro del contenido principal.", example: "&lt;h2&gt;Capítulo 1: Fundamentos&lt;/h2&gt;", ref: "Nivel 2" },
+   "p": { title: "Párrafo &lt;p&gt;", desc: "Define un bloque de texto. El navegador añade automáticamente un margen vertical antes y después para separarlo visualmente de otros elementos.", example: "&lt;p&gt;Este es un párrafo estándar de texto.&lt;/p&gt;", ref: "Nivel 2" },
+   "a": { title: "Enlace &lt;a&gt;", desc: "Crea un hipervínculo que conecta con otra página, sección o recurso externo. El atributo href define el destino.", example: "&lt;a href=\"https://ejemplo.com\"&gt;Visitar&lt;/a&gt;", ref: "Nivel 2" },
+   "img": { title: "Imagen &lt;img&gt;", desc: "Inserta una imagen. Es una etiqueta de autocierre (no necesita cierre). El atributo src indica la ruta y alt el texto alternativo.", example: "&lt;img src=\"foto.jpg\" alt=\"Descripción\"&gt;", ref: "Nivel 2" },
+   "ul": { title: "Lista desordenada &lt;ul&gt;", desc: "Crea una lista con viñetas (puntos). Cada elemento de la lista se define con una etiqueta &lt;li&gt; dentro.", example: "&lt;ul&gt;\n  &lt;li&gt;Elemento 1&lt;/li&gt;\n  &lt;li&gt;Elemento 2&lt;/li&gt;\n&lt;/ul&gt;", ref: "Nivel 2" },
+   "ol": { title: "Lista ordenada &lt;ol&gt;", desc: "Crea una lista numerada automáticamente. Ideal para instrucciones paso a paso.", example: "&lt;ol&gt;\n  &lt;li&gt;Paso 1&lt;/li&gt;\n  &lt;li&gt;Paso 2&lt;/li&gt;\n&lt;/ol&gt;", ref: "Nivel 2" },
+   "div": { title: "Contenedor &lt;div&gt;", desc: "División de bloque genérica. Se usa para agrupar elementos y aplicarles estilos CSS en conjunto. Ocupa todo el ancho disponible.", example: "&lt;div class=\"tarjeta\"&gt;\n  &lt;h2&gt;Título&lt;/h2&gt;\n  &lt;p&gt;Contenido&lt;/p&gt;\n&lt;/div&gt;", ref: "Nivel 3" },
+   "span": { title: "Contenedor en línea &lt;span&gt;", desc: "Similar a div pero en línea: no rompe el flujo del texto. Se usa para estilizar palabras o fragmentos específicos dentro de un párrafo.", example: "&lt;p&gt;El color es &lt;span style=\"color:red\"&gt;rojo&lt;/span&gt;&lt;/p&gt;", ref: "Nivel 3" },
+   "form": { title: "Formulario &lt;form&gt;", desc: "Contenedor para campos de entrada de datos. Agrupa inputs, selects y botones que el usuario completará para enviar información.", example: "&lt;form action=\"/enviar\" method=\"POST\"&gt;\n  &lt;input type=\"text\"&gt;\n  &lt;button&gt;Enviar&lt;/button&gt;\n&lt;/form&gt;", ref: "Nivel 3" },
+   "input": { title: "Campo de entrada &lt;input&gt;", desc: "Crea un campo donde el usuario puede escribir texto, números, emails, contraseñas, etc. El atributo type define su comportamiento.", example: "&lt;input type=\"text\" placeholder=\"Tu nombre\"&gt;\n&lt;input type=\"password\"&gt;", ref: "Nivel 3" },
+   "button": { title: "Botón &lt;button&gt;", desc: "Crea un botón interactivo. Puede ejecutar acciones JavaScript al ser presionado o enviar un formulario.", example: "&lt;button onclick=\"alert('Hola')\"&gt;Presionar&lt;/button&gt;", ref: "Nivel 3" },
+   "table": { title: "Tabla &lt;table&gt;", desc: "Estructura datos en filas y columnas. Se compone de &lt;tr&gt; (filas), &lt;th&gt; (encabezados) y &lt;td&gt; (celdas de datos).", example: "&lt;table&gt;\n  &lt;tr&gt;&lt;th&gt;Nombre&lt;/th&gt;&lt;th&gt;Edad&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr&gt;&lt;td&gt;Ana&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;\n&lt;/table&gt;", ref: "Nivel 3" },
+   "header": { title: "Semántica &lt;header&gt;", desc: "Encabezado semántico de una página o sección. Mejora la accesibilidad y el SEO al indicar dónde comienza la navegación principal.", example: "&lt;header&gt;\n  &lt;h1&gt;Mi Sitio&lt;/h1&gt;\n  &lt;nav&gt;...&lt;/nav&gt;\n&lt;/header&gt;", ref: "Nivel 3" },
+   "footer": { title: "Semántica &lt;footer&gt;", desc: "Pie de página semántico. Generalmente contiene información de contacto, enlaces legales o créditos.", example: "&lt;footer&gt;\n  &lt;p&gt;&copy; 2026 Mi Academia&lt;/p&gt;\n&lt;/footer&gt;", ref: "Nivel 3" },
+   "section": { title: "Semántica &lt;section&gt;", desc: "Define una sección temática del contenido. Cada section debe tener idealmente su propio encabezado.", example: "&lt;section&gt;\n  &lt;h2&gt;Sobre Nosotros&lt;/h2&gt;\n  &lt;p&gt;Somos...&lt;/p&gt;\n&lt;/section&gt;", ref: "Nivel 3" },
+   
+   // ===== CSS =====
+   "color": { title: "Propiedad CSS: color", desc: "Define el color del texto de un elemento. Acepta nombres de colores, valores hexadecimales (#FF0000), RGB o HSL.", example: "p {\n  color: #7aa2f7;\n}", ref: "Nivel 4" },
+   "background": { title: "Propiedad CSS: background", desc: "Controla el fondo de un elemento. Puede ser un color sólido, un degradado o una imagen. Es una propiedad abreviada muy potente.", example: "div {\n  background: linear-gradient(135deg, #1a1b26, #24283b);\n}", ref: "Nivel 4" },
+   "margin": { title: "Propiedad CSS: margin", desc: "Espacio exterior alrededor de un elemento. Crea separación entre el elemento y sus vecinos. Acepta 1 a 4 valores (arriba, derecha, abajo, izquierda).", example: ".tarjeta {\n  margin: 20px auto;\n}", ref: "Nivel 5" },
+   "padding": { title: "Propiedad CSS: padding", desc: "Espacio interior entre el borde del elemento y su contenido. A diferencia del margin, el padding está DENTRO de la caja.", example: ".boton {\n  padding: 12px 24px;\n}", ref: "Nivel 5" },
+   "display": { title: "Propiedad CSS: display", desc: "Controla cómo se comporta un elemento en el flujo del documento. Los valores más comunes son: block, inline, flex, grid y none.", example: ".contenedor {\n  display: flex;\n  gap: 1rem;\n}", ref: "Nivel 5" },
+   "flex": { title: "CSS Flexbox", desc: "Sistema de layout unidimensional que distribuye elementos en una fila o columna. Se activa con display: flex en el contenedor padre.", example: ".nav {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}", ref: "Nivel 5" },
+   "grid": { title: "CSS Grid", desc: "Sistema de layout bidimensional que crea filas y columnas simultáneamente. Ideal para layouts complejos de página completa.", example: ".galeria {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}", ref: "Nivel 5" },
+   "position": { title: "Propiedad CSS: position", desc: "Controla cómo se posiciona un elemento. relative lo mueve respecto a su posición original, absolute respecto a su ancestro posicionado, y fixed respecto a la ventana.", example: ".modal {\n  position: fixed;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n}", ref: "Nivel 5" },
+   "border-radius": { title: "Propiedad CSS: border-radius", desc: "Redondea las esquinas de un elemento. Con 50% crea un círculo perfecto si el elemento es cuadrado.", example: ".avatar {\n  border-radius: 50%;\n  width: 80px;\n  height: 80px;\n}", ref: "Nivel 4" },
+   "transition": { title: "Propiedad CSS: transition", desc: "Anima suavemente los cambios de propiedades CSS. Define qué propiedad animar, la duración y la curva de aceleración.", example: ".boton {\n  transition: all 0.3s ease;\n}\n.boton:hover {\n  transform: scale(1.05);\n}", ref: "Nivel 5" },
+   
+   // ===== JAVASCRIPT =====
+   "let": { title: "Declaración: let", desc: "Declara una variable con alcance de bloque (solo existe dentro de las llaves {} donde se creó). Es reasignable: puedes cambiar su valor después.", example: "let contador = 0;\ncontador = 5; // Válido", ref: "Nivel 6" },
+   "const": { title: "Declaración: const", desc: "Declara una constante con alcance de bloque. Una vez asignado su valor, NO puede cambiar. Ideal para valores que nunca se modificarán.", example: "const PI = 3.14159;\nconst nombre = 'Academia';", ref: "Nivel 6" },
+   "function": { title: "Funciones en JavaScript", desc: "Bloque de código reutilizable que se ejecuta cuando es invocado. Puede recibir parámetros y devolver un resultado con return.", example: "function sumar(a, b) {\n  return a + b;\n}\nconsole.log(sumar(5, 3)); // 8", ref: "Nivel 7" },
+   "if": { title: "Condicional: if", desc: "Evalúa una condición. Si es verdadera (true), ejecuta el bloque de código que contiene. Se puede extender con else y else if.", example: "if (edad >= 18) {\n  console.log('Mayor de edad');\n} else {\n  console.log('Menor de edad');\n}", ref: "Nivel 6" },
+   "for": { title: "Bucle: for", desc: "Repite un bloque de código un número definido de veces. Se compone de: inicialización, condición y actualización.", example: "for (let i = 0; i < 5; i++) {\n  console.log('Iteración', i);\n}", ref: "Nivel 6" },
+   "addEventListener": { title: "Método: addEventListener", desc: "Conecta un evento del navegador (click, hover, tecla) con una función que se ejecutará automáticamente cuando ocurra dicho evento.", example: "boton.addEventListener('click', function() {\n  alert('Botón presionado');\n});", ref: "Nivel 8" },
+   "querySelector": { title: "Método: querySelector", desc: "Selecciona el PRIMER elemento del DOM que coincida con el selector CSS proporcionado. Es la forma moderna de acceder a elementos HTML desde JavaScript.", example: "const titulo = document.querySelector('h1');\ntitulo.textContent = 'Nuevo Título';", ref: "Nivel 6" },
+   "console.log": { title: "Función: console.log()", desc: "Imprime mensajes en la consola del navegador (F12). Es la herramienta principal de depuración para verificar valores de variables y flujo de ejecución.", example: "console.log('Valor actual:', miVariable);\nconsole.log(2 + 2); // 4", ref: "Nivel 6" }
 };
 
 function restoreLessonContent() {
@@ -4111,7 +4083,58 @@ function renderLevelSelection() {
     if (progressBar) progressBar.style.width = progressPercent + '%';
     if (progressText) progressText.textContent = `${completedCount}/${totalLevels} niveles`;
     
+    
+    // === SISTEMA DE FASES VISUALES ===
+    const phases = [
+        { startLevel: 0, name: 'FASE 1', subtitle: 'Estructura HTML', icon: 'code', color: '#f7768e' },
+        { startLevel: 3, name: 'FASE 2', subtitle: 'Estilos con CSS', icon: 'palette', color: '#7aa2f7' },
+        { startLevel: 6, name: 'FASE 3', subtitle: 'L\u00f3gica JavaScript', icon: 'zap', color: '#e0af68' },
+        { startLevel: 9, name: 'PROYECTO FINAL', subtitle: 'Integraci\u00f3n Completa', icon: 'trophy', color: '#9ece6a' }
+    ];
+
     courseData.forEach((level, index) => {
+        // Insertar banner de fase si corresponde
+        const phase = phases.find(p => p.startLevel === index);
+        if (phase) {
+            const phaseBanner = document.createElement('div');
+            phaseBanner.style.gridColumn = '1 / -1';
+            phaseBanner.style.padding = '0.75rem 1.25rem';
+            phaseBanner.style.margin = '0.5rem 0';
+            phaseBanner.style.borderRadius = '12px';
+            phaseBanner.style.display = 'flex';
+            phaseBanner.style.alignItems = 'center';
+            phaseBanner.style.gap = '0.75rem';
+            phaseBanner.style.borderLeft = '4px solid ' + phase.color;
+            phaseBanner.style.background = 'rgba(36, 40, 59, 0.8)';
+            
+            const iconEl = document.createElement('i');
+            iconEl.setAttribute('data-lucide', phase.icon);
+            iconEl.style.color = phase.color;
+            iconEl.style.width = '20px';
+            iconEl.style.height = '20px';
+            
+            const textDiv = document.createElement('div');
+            const nameSpan = document.createElement('span');
+            nameSpan.style.fontWeight = '700';
+            nameSpan.style.fontSize = '0.8rem';
+            nameSpan.style.letterSpacing = '0.1em';
+            nameSpan.style.textTransform = 'uppercase';
+            nameSpan.style.color = phase.color;
+            nameSpan.textContent = phase.name;
+            
+            const subtitleP = document.createElement('p');
+            subtitleP.style.fontSize = '0.75rem';
+            subtitleP.style.opacity = '0.6';
+            subtitleP.style.margin = '0';
+            subtitleP.textContent = phase.subtitle;
+            
+            textDiv.appendChild(nameSpan);
+            textDiv.appendChild(subtitleP);
+            phaseBanner.appendChild(iconEl);
+            phaseBanner.appendChild(textDiv);
+            levelGrid.appendChild(phaseBanner);
+        }
+
         const isUnlocked = index === 0 || userProgress.completedLevels.includes(index - 1);
         const isCompleted = userProgress.completedLevels.includes(index);
         

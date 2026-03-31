@@ -8,39 +8,75 @@ const GUIDE_COMPLETED_KEY = 'kurumi_academy_guide_v4_matrix';
 
 const TOUR_STEPS = [
     {
-        target: null, // Centro
-        title: "Bienvenido a la Nueva Academia",
-        text: "Hemos rediseñado nuestro santuario de conocimiento. <br>Acompáñame a ver las nuevas rutas de aprendizaje.",
+        target: null,
+        title: "Bienvenido al Dashboard Principal",
+        text: "Este es tu centro de control. Aquí tienes acceso directo a todos los cursos, herramientas y tu perfil de estudiante. <br>Te guiaremos por cada sección para que conozcas todas las funciones disponibles.",
         position: 'center'
     },
     {
         target: "#course-card-intro",
-        title: "Introducción a la Programación",
-        text: "Es recomendable empezar por aquí para entender las bases de todo. Es totalmente opcional, pero te ayudará muchísimo a no perderte en los códigos complejos del futuro.",
+        title: "Curso: Introducción a la Programación",
+        text: "Tu punto de partida recomendado. Este módulo establece los fundamentos de lógica computacional que necesitarás en todos los demás cursos. <br>Es opcional, pero altamente recomendado si eres principiante.",
         position: 'right'
     },
     {
-        target: "#course-card-python", 
-        title: "La Evolución de Python",
-        text: "Nuestros cursos principales, como este, ahora cuentan con Diccionarios de Comandos interactivos. Toca una palabra clave en tu editor para aprender su significado Mágico.",
+        target: "#course-card-web",
+        title: "Curso: Desarrollo Web",
+        text: "Aprende HTML, CSS y JavaScript en un curso integrado dividido en fases. <br>Incluye un editor de código en vivo y un diccionario de etiquetas interactivo.",
         position: 'right'
     },
     {
-        target: "[onclick*='sandbox.html']", 
-        title: "Entorno de Desarrollo (Sandbox)",
-        text: "Accede a un editor de código completo hiper-optimizado. <br>Aquí puedes practicar libremente en <strong>Python</strong>, <strong>Ruby</strong> y tecnologías <strong>Web</strong> sin afectar tu progreso.",
+        target: "#course-card-python",
+        title: "Curso: Python",
+        text: "20 niveles de lógica y algoritmos. Cada nivel incluye teoría, ejemplos con editor Monaco, un tour de código línea por línea y un quiz evaluativo.",
         position: 'right'
     },
     {
-        target: "[onclick*='leaderboard.html']", 
-        title: "Tabla de Clasificación",
-        text: "Consulta tu posición global. <br>Compite demostrando tu poder (XP) ganando al completar lecciones.",
+        target: "#course-card-ruby",
+        title: "Curso: Ruby on Rails",
+        text: "Desarrollo web rápido con el framework Ruby on Rails. Ideal para quienes ya dominan los fundamentos de otro lenguaje.",
         position: 'right'
     },
     {
-        target: "[title='Ayuda / Tour']", // Campana
-        title: "Centro de Ayuda / Tour",
-        text: "Eso es todo por ahora. <br>Si necesitas repasar tu orientación, puedes reactivar este tour en el momento que te sientas perdido.",
+        target: "#course-card-db",
+        title: "Curso: Bases de Datos",
+        text: "Diseño de tablas, consultas SQL y gestión de datos. Fundamental para cualquier aplicación que necesite almacenar información.",
+        position: 'right'
+    },
+    {
+        target: "[onclick*='sandbox.html']",
+        title: "Sandbox: Entorno de Práctica",
+        text: "Un editor de código libre donde puedes experimentar con Python, Ruby y tecnologías Web sin afectar tu progreso en los cursos.",
+        position: 'right'
+    },
+    {
+        target: "[onclick*='estudiantes.html']",
+        title: "Comunidad de Estudiantes",
+        text: "Conecta con otros estudiantes que están aprendiendo. Puedes ver sus perfiles y enviarles mensajes directos.",
+        position: 'right'
+    },
+    {
+        target: "[onclick*='tienda.html']",
+        title: "Tienda de la Academia",
+        text: "Usa la experiencia (XP) que ganas en los cursos para adquirir auras, decoraciones y personalizar tu perfil.",
+        position: 'right'
+    },
+    {
+        target: "#inbox-btn",
+        title: "Bandeja de Entrada",
+        text: "Revisa los mensajes que otros estudiantes te envían. El indicador rojo te avisará cuando tengas mensajes sin leer.",
+        position: 'bottom'
+    },
+    {
+        target: "#background-btn",
+        title: "Personalización Visual",
+        text: "Cambia el fondo animado del dashboard y alterna entre el tema oscuro y claro según tu preferencia.",
+        position: 'bottom'
+    },
+    {
+        target: "[title='Ayuda / Tour']",
+        title: "Botón de Ayuda",
+        text: "¡Eso es todo! Ya conoces todas las secciones de la academia. <br>Si necesitas repasar esta guía, pulsa este botón en cualquier momento para reiniciar el recorrido.",
         position: 'bottom'
     }
 ];
