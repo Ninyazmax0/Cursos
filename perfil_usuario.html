@@ -3,66 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perfil - Status Code 418</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Mi Perfil - Status Code 418</title>
+    <link rel="stylesheet" href="assets/css/tailwind.min.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <!-- Firebase Modules -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script type="module" src="assets/js/firebase-config.js"></script>
     <script type="module" src="assets/js/firebase-storage.js"></script>
     <script type="module" src="assets/js/profile-editor.js"></script>
+    <link rel="stylesheet" href="assets/css/theme.css">
     <link rel="stylesheet" href="assets/css/auras.css">
     <script src="assets/js/cosmetic-effects.js"></script>
     <style>
-        /* Tokyo Night Theme */
         :root {
-            --background: #1a1b26;
-            --foreground: #a9b1d6;
-            --card-background: #24283b;
-            --border: #414868;
+            --bg: #0f1016;
+            --bg-secondary: #1a1b26;
             --accent: #7aa2f7;
-            --green: #9ece6a;
-            --yellow: #e0af68;
-            --red: #f7768e;
+            --accent-purple: #bb9af7;
+            --success: #9ece6a;
+            --gold: #e0af68;
+            --border: #414868;
         }
 
         body {
-            background-color: var(--background);
-            color: var(--foreground);
-            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: #c0caf5;
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
         }
 
-        .background-day, .background-night {
+        /* Background */
+        .background-container {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .background-night {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-size: cover; background-position: center;
-            opacity: 0; transition: opacity 1s ease;
+            inset: 0;
+            background-image: url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif');
+            background-size: cover;
+            background-position: center;
+            opacity: 1;
         }
 
-        .dark .background-night { opacity: 1; }
-        :not(.dark) .background-day { opacity: 1; }
+        /* Main Glass Panel */
+        .main-glass-panel {
+            position: fixed;
+            inset: 1.5rem;
+            background: rgba(26, 27, 38, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(122, 162, 247, 0.2);
+            border-radius: 24px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow-y: auto;
+            padding: 3rem;
+        }
 
+        .main-glass-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .main-glass-panel::-webkit-scrollbar-track {
+            background: rgba(65, 72, 104, 0.2);
+            border-radius: 4px;
+        }
+
+        .main-glass-panel::-webkit-scrollbar-thumb {
+            background: rgba(122, 162, 247, 0.5);
+            border-radius: 4px;
+        }
+
+        /* Profile Card */
         .profile-card {
-            background: linear-gradient(135deg, var(--card-background) 0%, rgba(65, 72, 104, 0.5) 100%);
-            border: 1px solid var(--border);
+            background: rgba(36, 40, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(65, 72, 104, 0.5);
             border-radius: 20px;
             padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
         }
 
         .stat-card {
-            background-color: rgba(36, 40, 59, 0.6);
-            border: 1px solid var(--border);
+            background: rgba(36, 40, 59, 0.6);
+            border: 1px solid rgba(65, 72, 104, 0.5);
             border-radius: 12px;
             padding: 1.5rem;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
         }
 
         .stat-card:hover {
             transform: translateY(-5px);
             border-color: var(--accent);
             box-shadow: 0 8px 20px rgba(122, 162, 247, 0.2);
+        }
+
+        .rank-badge {
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            display: inline-block;
         }
 
         .course-badge {
@@ -76,68 +124,55 @@
 
         .badge-completed {
             background-color: rgba(158, 206, 106, 0.2);
-            color: var(--green);
-            border: 1px solid var(--green);
+            color: var(--success);
+            border: 1px solid var(--success);
         }
 
         .badge-in-progress {
             background-color: rgba(224, 175, 104, 0.2);
-            color: var(--yellow);
-            border: 1px solid var(--yellow);
+            color: var(--gold);
+            border: 1px solid var(--gold);
         }
 
-        .rank-badge {
-            background: linear-gradient(135deg, var(--accent), var(--green));
-            color: white;
+        .glass-button {
+            background: rgba(122, 162, 247, 0.1);
+            border: 1px solid rgba(122, 162, 247, 0.3);
             padding: 0.75rem 1.5rem;
             border-radius: 12px;
-            font-weight: bold;
-            font-size: 1.25rem;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--accent);
+            font-weight: 600;
         }
 
-        .progress-ring {
-            transform: rotate(-90deg);
-        }
-
-        .progress-ring-circle {
-            stroke: var(--border);
-            fill: transparent;
-        }
-
-        .progress-ring-value {
-            stroke: var(--accent);
-            fill: transparent;
-            stroke-linecap: round;
-            transition: stroke-dashoffset 0.5s;
+        .glass-button:hover {
+            background: rgba(122, 162, 247, 0.2);
+            border-color: var(--accent);
+            transform: translateY(-2px);
         }
     </style>
 </head>
-<body class="min-h-screen">
-    <!-- Capas de Fondo -->
-    <div class="background-container fixed inset-0 -z-10">
-        <div class="background-day"></div>
+<body>
+    <!-- Background -->
+    <div class="background-container">
         <div class="background-night"></div>
     </div>
 
-    <!-- TOGGLE TEMA -->
-    <button id="theme-toggle" class="fixed top-4 right-4 p-2 rounded-full bg-card-background border border-border z-50 text-foreground hover:text-white transition-colors shadow-lg">
-        <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
-    </button>
-
-    <!-- Contenedor Principal -->
-    <div class="container mx-auto px-4 py-8 max-w-6xl relative z-10">
-        <!-- Header con Botón Volver -->
+    <!-- Main Glass Panel -->
+    <div class="main-glass-panel">
+        <!-- Header with Back Button -->
         <div class="flex items-center justify-between mb-6">
             <a href="menu_inicio.html" class="flex items-center gap-2 text-accent hover:underline">
                 <i data-lucide="arrow-left" class="w-5 h-5"></i>
                 Volver al Hub
             </a>
-            <a href="leaderboard.html" class="text-yellow hover:underline">Ver Leaderboard</a>
+            <button id="theme-toggle" class="glass-button">
+                <i data-lucide="moon" class="w-5 h-5"></i>
+            </button>
         </div>
 
-        <!-- Perfil del Usuario -->
-        <div class="profile-card mb-8">
+        <!-- User Profile -->
+        <div class="profile-card">
             <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
                 <!-- Avatar -->
                 <div class="relative flex justify-center items-center">
@@ -147,10 +182,10 @@
                     <div id="online-indicator" class="absolute bottom-2 right-2 w-6 h-6 bg-green-500 border-4 border-card-background rounded-full z-20"></div>
                 </div>
 
-                <!-- Información Básica -->
+                <!-- Basic Info -->
                 <div class="flex-1 text-center md:text-left">
                     <h1 id="user-name" class="text-4xl font-bold text-accent mb-2"></h1>
-                    <div id="user-rank" class="rank-badge inline-block mb-2"></div>
+                    <div id="user-rank" class="rank-badge mb-2"></div>
                     
                     <!-- Bio -->
                     <p id="user-bio" class="text-foreground opacity-80 mb-3 italic max-w-2xl">Sin biografía</p>
@@ -161,24 +196,10 @@
                     <!-- Social Links -->
                     <div id="user-social-links" class="flex gap-3 mb-4 justify-center md:justify-start"></div>
                     
-                    <!-- Sección de Logros -->
-                <div class="mt-8">
-                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
-                        <i data-lucide="trophy" class="w-6 h-6 text-yellow-400"></i>
-                        Logros Desbloqueados
-                    </h3>
-                    <div id="achievements-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <!-- Se llena dinámicamente -->
-                        <div class="col-span-full text-center py-8 text-gray-500 italic">
-                            Cargando medallas...
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Botones de Acción -->
+                    <!-- Action Buttons -->
                     <div id="action-buttons" class="flex gap-2 justify-center md:justify-start mt-4"></div>
                     
-                    <!-- Estadísticas Rápidas -->
+                    <!-- Quick Stats -->
                     <div class="flex flex-wrap gap-4 justify-center md:justify-start mt-4">
                         <div class="text-center">
                             <p class="text-2xl font-bold text-green" id="total-xp">0</p>
@@ -197,7 +218,20 @@
             </div>
         </div>
 
-        <!-- Progreso por Curso -->
+        <!-- Achievements Section -->
+        <div class="profile-card">
+            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <i data-lucide="trophy" class="w-6 h-6 text-yellow-400"></i>
+                Logros Desbloqueados
+            </h3>
+            <div id="achievements-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-4">
+                <div class="col-span-full text-center py-8 text-gray-500 italic">
+                    Cargando medallas...
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Progress -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <!-- Web -->
             <div class="stat-card">
@@ -256,157 +290,65 @@
             </div>
         </div>
 
-        <!-- Logros y Badges -->
+        <!-- Course Badges -->
         <div class="profile-card">
             <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
                 <i data-lucide="trophy" class="w-6 h-6 text-yellow"></i>
                 Cursos Completados
             </h2>
-            <div id="badges-container" class="flex flex-wrap gap-2">
-                <!-- Badges se generan dinámicamente -->
-            </div>
+            <div id="badges-container" class="flex flex-wrap gap-2"></div>
             <p id="no-badges" class="text-gray-400 italic hidden">Aún no ha completado ningún curso.</p>
         </div>
     </div>
 
-    <script>
-        // Inicializar Lucide Icons
+    <script type="module">
+        import { showGlobalToast } from './assets/js/ui-utils.js';
+        
         lucide.createIcons();
 
-        // Cargar datos del usuario
+        // Load user profile
         async function loadUserProfile() {
             const urlParams = new URLSearchParams(window.location.search);
-            let userId = urlParams.get('user') || urlParams.get('id'); // Support both params
+            let userId = urlParams.get('user') || urlParams.get('id');
 
             // Check Founder Stalker Achievement
             if (userId && (userId.includes('steven') || userId.includes('amelia'))) {
                 import('./assets/js/achievements.js').then(m => m.checkAchievement('founder_stalker'));
             }
 
-            // If no userId in URL, show current user's own profile
-            if (!userId) {
-                const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-                if (!currentUser) {
-                    alert('Debes iniciar sesión primero');
-                    window.location.href = 'index.html';
-                    return;
-                }
-                userId = currentUser.id;
+            // NEW: Use Profile Viewer to load user (supports URL params)
+            const { initProfileViewer } = await import('./assets/js/profile-viewer.js');
+            const viewResult = await initProfileViewer();
+
+            if (!viewResult || !viewResult.user) {
+                return; // Error handled in initProfileViewer
             }
 
-            // Intentar obtener desde Firebase
-            let user = null;
-            if (window.getUserFromFirestore) {
-                try {
-                    user = await getUserFromFirestore(userId);
-                    console.log('🔥 Usuario obtenido desde Firebase');
-                } catch(err) {
-                    console.warn('Firebase no disponible');
-                }
-            }
+            let { user } = viewResult;
 
-            // Fallback: buscar en localStorage
-            if (!user) {
-                const allUsers = JSON.parse(localStorage.getItem('allUsers') || '[]');
-                user = allUsers.find(u => u.id === userId || u.name === userId);
-            }
+            // FORCE LEGENDARY AND MASTER ACHIEVEMENTS REMOVED - Handled by predefined-profiles.js
 
-            // FALLBACK PARA FUNDADORES (GOD MODE)
-            // Checks for both legacy IDs and new canonical IDs
-            const isSteven = userId === 'steven' || userId === 'steven-founder' || userId.toLowerCase().includes('steven');
-            const isAmelia = userId === 'amelia' || userId === 'amelia-founder' || userId.toLowerCase().includes('amelia');
-
-            if (!user && (isSteven || isAmelia)) {
-                user = {
-                    id: isAmelia ? 'amelia' : 'steven',
-                    name: isAmelia ? 'Amelia' : 'Steven',
-                    avatar: isAmelia ? 'https://cdn.myanimelist.net/images/characters/8/239523.jpg' : 'https://ui-avatars.com/api/?name=Steven&background=0D8ABC&color=fff',
-                    rank: '👑 Owner',
-                    bio: isAmelia ? 'Co-Founder & CTO. "El código es arte."' : 'Founder & CEO. "Hacemos lo imposible."',
-                    tags: ['Founder', 'Visionary', 'FullStack'],
-                    socialLinks: { github: isAmelia ? 'amelia-dev' : 'steven-ceo', twitter: isAmelia ? 'amelia_code' : 'steven_tech' },
-                    isAdmin: true,
-                    // Fake full progress
-                    webProgress: { completedLevels: Array.from({length:20}, (_, i) => i+1) },
-                    pythonProgress: { completedLevels: Array.from({length:20}, (_, i) => i+1) },
-                    rubyProgress: { completedLevels: Array.from({length:20}, (_, i) => i+1) },
-                    databaseProgress: { completedLevels: Array.from({length:20}, (_, i) => i+1) },
-                    achievements: isAmelia 
-                        ? ['first_login', 'web_master', 'python_master', 'ruby_master', 'db_master', 'backend_queen', 'database_keeper', 'logic_master', 'server_whisperer', 'security_protocol']
-                        : ['first_login', 'web_master', 'python_master', 'ruby_master', 'db_master', 'pixel_perfect', 'dream_architect', 'coffee_overdose', 'bug_lord', 'frontend_god']
-                };
-            }
-
-
-            if (!user) {
-                alert('Usuario no encontrado');
-                window.location.href = 'index.html';
-                return;
-            }
-
-            // FORCE LEGENDARY AND MASTER ACHIEVEMENTS FOR FOUNDERS
-            // This ensures they appear even if the database record is old/incomplete
-            const forcedSteven = ['pixel_perfect', 'dream_architect', 'coffee_overdose', 'bug_lord', 'frontend_god', 'web_master', 'python_master', 'ruby_master', 'db_master'];
-            const forcedAmelia = ['backend_queen', 'database_keeper', 'logic_master', 'server_whisperer', 'security_protocol', 'web_master', 'python_master', 'ruby_master', 'db_master'];
-
-            // Helper to generate full progress
-            const fullProgress = { completedLevels: Array.from({length: 20}, (_, i) => i + 1) };
-
-            if (user && (user.id === 'steven' || user.name === 'Steven' || user.id === 'steven-founder')) {
-                // Merge achievements
-                const current = new Set(user.achievements || []);
-                forcedSteven.forEach(id => current.add(id));
-                user.achievements = Array.from(current);
-
-                // Force Progress Stats
-                user.webProgress = { ...fullProgress };
-                user.pythonProgress = { ...fullProgress };
-                user.rubyProgress = { ...fullProgress };
-                user.databaseProgress = { ...fullProgress };
-            }
-            
-            if (user && (user.id === 'amelia' || user.name === 'Amelia' || user.id === 'amelia-founder')) {
-                const current = new Set(user.achievements || []);
-                forcedAmelia.forEach(id => current.add(id));
-                user.achievements = Array.from(current);
-
-                // Force Progress Stats
-                user.webProgress = { ...fullProgress };
-                user.pythonProgress = { ...fullProgress };
-                user.rubyProgress = { ...fullProgress };
-                user.databaseProgress = { ...fullProgress };
-            }
-
-            // Renderizar perfil
             renderProfile(user);
         }
 
         function renderProfile(user) {
-            // Apply Avatar Frames/Auras logic
+            // Apply Avatar Frames/Auras
             import('./assets/js/predefined-profiles.js').then(({ PROFILE_AURAS }) => {
                 const auraId = user.equippedAura || 'aura-none';
                 
-                // Special handling for founders if no manual aura equipped
                 let finalAuraId = auraId;
-                if (!user.equippedAura && (user.id === 'steven-founder' || user.id === 'steven')) finalAuraId = 'aura-founder-steven';
-                if (!user.equippedAura && (user.id === 'amelia-founder' || user.id === 'amelia')) finalAuraId = 'aura-founder-amelia';
 
                 const auraData = PROFILE_AURAS.find(a => a.id === finalAuraId);
                 const container = document.getElementById('avatar-container');
                 
-                // Reset classes
                 container.className = 'avatar-aura-container';
                 if (auraData && auraData.cssClass) {
                     container.classList.add(auraData.cssClass);
                 }
             });
 
-            // Actualizar elementos
+            // Basic info
             document.getElementById('user-name').textContent = user.name || 'Estudiante';
-            document.getElementById('user-avatar').src = user.avatar || 'assets/default-avatar.png';
-            
-            // Información básica
-            document.getElementById('user-name').textContent = user.name;
             document.getElementById('user-avatar').src = user.avatar || 'https://ui-avatars.com/api/?name=' + user.name;
             document.getElementById('user-rank').textContent = user.rank || 'Novato';
 
@@ -438,12 +380,11 @@
                 socialEl.innerHTML = '';
             }
             
-            // Botones de acción
+            // Action buttons
             const currentUser = JSON.parse(localStorage.getItem('currentUser'));
             const actionButtonsEl = document.getElementById('action-buttons');
             const buttons = [];
             
-            // Si es tu propio perfil, mostrar "Editar Perfil"
             if (currentUser && currentUser.id === user.id) {
                 buttons.push(`
                     <button onclick="editProfile()" class="px-4 py-2 bg-accent text-white rounded-lg hover:bg-accent/80 transition flex items-center gap-2">
@@ -460,7 +401,6 @@
                 `);
             }
             
-            // Si es admin (Solo Steven o Amelia), mostrar botón Panel Admin
             const isGod = currentUser && (currentUser.id === 'steven' || currentUser.id === 'amelia');
             if (isGod && currentUser.id === user.id) {
                 buttons.push(`
@@ -471,106 +411,87 @@
                 `);
             }
             
-           // Renderizar Logros
-    import('./assets/js/achievements.js').then(({ achievements }) => {
-        const grid = document.getElementById('achievements-grid');
-        const userAchievements = user.achievements || [];
-        
-        // Update grid layout for badges
-        grid.className = 'grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-4';
-        
-        if (userAchievements.length === 0) {
-            grid.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500">Aún no has desbloqueado logros. ¡Sigue explorando!</div>';
-            return;
-        }
-
-        grid.innerHTML = userAchievements.map(id => {
-            const ach = achievements.find(a => a.id === id);
-            if (!ach) return '';
-            
-            const styles = {
-                common: {
-                    bg: 'bg-gradient-to-br from-gray-700 to-gray-900',
-                    border: 'border-gray-500',
-                    icon: 'text-gray-300',
-                    shadow: 'shadow-gray-900/50'
-                },
-                rare: {
-                    bg: 'bg-gradient-to-br from-blue-900 to-slate-900',
-                    border: 'border-blue-400',
-                    icon: 'text-blue-300',
-                    shadow: 'shadow-blue-900/50'
-                },
-                epic: {
-                    bg: 'bg-gradient-to-br from-yellow-700 to-amber-900',
-                    border: 'border-yellow-400',
-                    icon: 'text-yellow-300',
-                    shadow: 'shadow-yellow-900/50'
-                },
-                legendary: {
-                     bg: 'bg-gradient-to-br from-purple-700 to-pink-900',
-                     border: 'border-pink-400',
-                     icon: 'text-pink-300',
-                     shadow: 'shadow-purple-900/50'
+            // Render Achievements
+            import('./assets/js/achievements.js').then(({ achievements }) => {
+                const grid = document.getElementById('achievements-grid');
+                const userAchievements = user.achievements || [];
+                
+                grid.className = 'grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-4';
+                
+                if (userAchievements.length === 0) {
+                    grid.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500">Aún no has desbloqueado logros. ¡Sigue explorando!</div>';
+                    return;
                 }
-            };
 
-            const style = styles[ach.rarity] || styles.common;
-
-            return `
-                <div class="group relative flex flex-col items-center cursor-help">
-                    <!-- Badge Circle -->
-                    <div class="w-16 h-16 rounded-full ${style.bg} border-2 ${style.border} flex items-center justify-center shadow-lg ${style.shadow} transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
-                        <i data-lucide="${ach.icon}" class="w-8 h-8 ${style.icon}"></i>
-                    </div>
+                grid.innerHTML = userAchievements.map(id => {
+                    const ach = achievements.find(a => a.id === id);
+                    if (!ach) return '';
                     
-                    <!-- Name Label -->
-                    <span class="mt-2 text-[10px] font-bold text-center opacity-80 group-hover:opacity-100 group-hover:text-accent transition-colors truncate w-full px-1">
-                        ${ach.name}
-                    </span>
+                    const styles = {
+                        common: {
+                            bg: 'bg-gradient-to-br from-gray-700 to-gray-900',
+                            border: 'border-gray-500',
+                            icon: 'text-gray-300',
+                            shadow: 'shadow-gray-900/50'
+                        },
+                        rare: {
+                            bg: 'bg-gradient-to-br from-blue-900 to-slate-900',
+                            border: 'border-blue-400',
+                            icon: 'text-blue-300',
+                            shadow: 'shadow-blue-900/50'
+                        },
+                        epic: {
+                            bg: 'bg-gradient-to-br from-yellow-700 to-amber-900',
+                            border: 'border-yellow-400',
+                            icon: 'text-yellow-300',
+                            shadow: 'shadow-yellow-900/50'
+                        },
+                        legendary: {
+                             bg: 'bg-gradient-to-br from-purple-700 to-pink-900',
+                             border: 'border-pink-400',
+                             icon: 'text-pink-300',
+                             shadow: 'shadow-purple-900/50'
+                        }
+                    };
 
-                    <!-- Tooltip -->
-                    <div class="absolute bottom-full mb-2 w-48 p-3 rounded-lg bg-gray-900 border border-gray-700 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 text-center pointer-events-none transform translate-y-2 group-hover:translate-y-0">
-                        <h5 class="font-bold text-sm ${style.icon} mb-1">${ach.name}</h5>
-                        <p class="text-xs text-gray-300">${ach.desc}</p>
-                        ${ach.hint ? `<p class="text-[10px] text-gray-500 mt-1 italic">"${ach.hint}"</p>` : ''}
-                        <div class="absolute top-100 left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-gray-900"></div>
-                    </div>
-                </div>
-            `;
-        }).join('');
-        
-        lucide.createIcons();
-    });
+                    const style = styles[ach.rarity] || styles.common;
 
-    // Setup Edit Buttons
+                    return `
+                        <div class="group relative flex flex-col items-center cursor-help">
+                            <!-- Badge Circle -->
+                            <div class="w-16 h-16 rounded-full ${style.bg} border-2 ${style.border} flex items-center justify-center shadow-lg ${style.shadow} transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+                                <i data-lucide="${ach.icon}" class="w-8 h-8 ${style.icon}"></i>
+                            </div>
+                            
+                            <!-- Name Label -->
+                            <span class="mt-2 text-[10px] font-bold text-center opacity-80 group-hover:opacity-100 group-hover:text-accent transition-colors truncate w-full px-1">
+                                ${ach.name}
+                            </span>
+
+                            <!-- Tooltip -->
+                            <div class="absolute bottom-full mb-2 w-48 p-3 rounded-lg bg-gray-900 border border-gray-700 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 text-center pointer-events-none transform translate-y-2 group-hover:translate-y-0">
+                                <h5 class="font-bold text-sm ${style.icon} mb-1">${ach.name}</h5>
+                                <p class="text-xs text-gray-300">${ach.desc}</p>
+                                ${ach.hint ? `<p class="text-[10px] text-gray-500 mt-1 italic">"${ach.hint}"</p>` : ''}
+                                <div class="absolute top-100 left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-gray-900"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                lucide.createIcons();
+            });
+
             actionButtonsEl.innerHTML = buttons.join('');
 
-            // Calcular XP y niveles totales
+            // Calculate XP and levels
             const webLevels = (user.webProgress?.completedLevels || []).length;
             const pythonLevels = (user.pythonProgress?.completedLevels || []).length;
             const rubyLevels = (user.rubyProgress?.completedLevels || []).length;
             const databaseLevels = (user.databaseProgress?.completedLevels || []).length;
             
             const totalLevels = webLevels + pythonLevels + rubyLevels + databaseLevels;
-            const totalXP = totalLevels * 10; // Asumiendo 10 XP por nivel
-            
-            // Calcular Rango
-            let rank = 'Novato';
-            let rankColor = 'bg-gray-500';
-
-            // Rango Especial para Admins
-            if (user.isAdmin || user.name === 'Steven' || user.name === 'Amelia') {
-                rank = '👑 Owner';
-                rankColor = 'bg-gradient-to-r from-yellow-400 to-orange-500';
-            } else {
-                // Rangos Normales
-                if (totalLevels >= 80) { rank = '🦄 Leyenda'; rankColor = 'bg-pink-500'; }
-                else if (totalLevels >= 60) { rank = '👽 Hacker'; rankColor = 'bg-green-500'; }
-                else if (totalLevels >= 40) { rank = '🧠 Ingeniero'; rankColor = 'bg-purple-500'; }
-                else if (totalLevels >= 20) { rank = '🚀 Desarrollador'; rankColor = 'bg-blue-500'; }
-                else if (totalLevels >= 5) { rank = '👩‍💻 Aprendiz'; rankColor = 'bg-cyan-500'; }
-            }
+            const totalXP = totalLevels * 10;
             
             let coursesStarted = 0;
             if (webLevels > 0) coursesStarted++;
@@ -582,7 +503,7 @@
             document.getElementById('total-levels').textContent = totalLevels;
             document.getElementById('total-courses').textContent = coursesStarted;
 
-            // Progreso por curso (corregido: 20 niveles)
+            // Course progress
             updateCourseProgress('web', webLevels, 20);
             updateCourseProgress('python', pythonLevels, 20);
             updateCourseProgress('ruby', rubyLevels, 20);
@@ -591,7 +512,6 @@
             // Badges
             renderBadges(webLevels, pythonLevels, rubyLevels, databaseLevels);
 
-            // Re-inicializar Lucide Icons para los elementos dinámicos
             lucide.createIcons();
         }
 
@@ -601,11 +521,10 @@
             document.getElementById(`${courseId}-progress-bar`).style.width = `${percentage}%`;
         }
 
-        // Función global para abrir modal de edición
         window.editProfile = async function() {
             const currentUser = JSON.parse(localStorage.getItem('currentUser'));
             if (!currentUser) {
-                alert('Debes iniciar sesión para editar tu perfil');
+                showGlobalToast('Acceso Restringido', 'Inicia sesión para editar.', 'warning');
                 return;
             }
             
@@ -614,7 +533,6 @@
             openEditProfileModal(currentUser);
         };
 
-        // --- MODAL DE MARCOS ---
         window.openMarcosModal = async function() {
             const currentUser = JSON.parse(localStorage.getItem('currentUser'));
             if (!currentUser) return;
@@ -622,7 +540,6 @@
             const { PROFILE_AURAS } = await import('./assets/js/predefined-profiles.js');
             const inventory = currentUser.inventory?.auras || [];
             
-            // Re-fetch equipped from memory just in case
             const equippedId = currentUser.equippedAura || 'aura-none';
 
             const modalHTML = `
@@ -679,10 +596,8 @@
                 const user = JSON.parse(localStorage.getItem('currentUser'));
                 user.equippedAura = id;
                 
-                // Save locally
                 localStorage.setItem('currentUser', JSON.stringify(user));
                 
-                // Save to Firestore
                 const { db } = await import('./assets/js/firebase-config.js');
                 const { doc, updateDoc } = await import('https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js');
                 
@@ -691,12 +606,11 @@
                     await updateDoc(userRef, { equippedAura: id });
                     console.log('✅ Marco actualizado en la nube');
                     
-                    // Close and Refresh Profile View
                     document.getElementById('marcos-modal').remove();
-                    renderProfile(user); // Force re-render of the page content
+                    renderProfile(user);
                 } catch(e) {
                     console.error('Error saving frame:', e);
-                    alert('Error al guardar el marco.');
+                    showGlobalToast('Error', 'No se pudo guardar el marco. Intenta de nuevo.', 'error');
                 }
             };
         };
@@ -726,28 +640,16 @@
             }
         }
 
-        // Cargar perfil al iniciar
         loadUserProfile();
 
-        // --- LÓGICA DE TEMA (Día/Noche) ---
+        // Theme toggle
         const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-
-        function updateTheme(theme) {
-            document.documentElement.classList.toggle('dark', theme === 'dark');
-            if (themeIcon) themeIcon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
-            localStorage.setItem('theme', theme);
-            if (window.lucide) lucide.createIcons();
-        }
-
-        // Initialize theme on load
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        updateTheme(savedTheme);
-
         if (themeToggle) {
             themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
                 const isDark = document.documentElement.classList.contains('dark');
-                updateTheme(isDark ? 'light' : 'dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                lucide.createIcons();
             });
         }
     </script>

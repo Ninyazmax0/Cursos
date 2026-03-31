@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Administrador - Status Code 418</title>
     <!-- Tailwind CSS para un diseño responsivo y moderno -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/tailwind.min.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <!-- Lucide Icons para iconos limpios y modernos -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Font Awesome para íconos de lenguajes (HTML, CSS, JS, etc.) -->
@@ -14,73 +15,7 @@
     <!-- Firebase SDK (Eliminado - usando assets/js/firebase-config.js) -->
 </head>
 
-<style>
-    /* VARIABLES DE TEMA TOKYO NIGHT */
-    :root {
-        --background: #1a1b26;
-        --foreground: #a9b1d6;
-        --card-background: #24283b;
-        --border: #414868;
-        --accent: #7aa2f7; /* Azul Principal */
-        --accent-dark: #5a7edb;
-        --green: #9ece6a; /* Éxito */
-        --yellow: #e0af68; /* Advertencia */
-        --red: #f7768e; /* Error */
-        --font-sans: 'Inter', sans-serif;
-        --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    body {
-        color: var(--foreground);
-        font-family: var(--font-sans);
-        margin: 0;
-        padding: 0;
-        position: relative;
-        overflow-x: hidden;
-        min-height: 100vh;
-        background-color: var(--background); /* Asegura el color base */
-    }
-
-    /* --- FONDO ANIMADO (NO MODIFICADO POR REGLA) --- */
-    .background-container {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -1;
-        transition: opacity 0.5s ease;
-    }
-
-    .background-day, .background-night {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-size: cover;
-        background-position: center;
-        opacity: 0;
-        transition: opacity 1s ease;
-    }
-
-    .background-day {
-        background-image: url('https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif');
-    }
-
-    .background-night {
-        background-image: url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif');
-    }
-
-    /* La clase 'dark' en <html> activa el fondo nocturno */
-    .dark .background-night {
-        opacity: 1;
-    }
-
-    /* Si se quita 'dark', se activa el fondo diurno */
-    :not(.dark) .background-day {
-        opacity: 1;
-    }
+    <link rel="stylesheet" href="assets/css/theme.css">
 
     /* --- CONTENEDOR PRINCIPAL MEJORADO --- */
     .content-box {
@@ -256,11 +191,11 @@
     <div class="content-box">
 
         <!-- Botón de Tema (Sol/Luna) -->
-        <button id="theme-toggle" class="absolute top-5 right-5 p-2 rounded-full transition-colors z-10"
+        <button id="theme-toggle" class="absolute top-5 right-5 glass-button z-10"
                 style="background-color: var(--card-background); border: 1px solid var(--border); color: var(--foreground);"
                 onmouseover="this.style.backgroundColor='var(--border)'"
                 onmouseout="this.style.backgroundColor='var(--card-background)'">
-            <i id="theme-icon" data-lucide="sun" class="w-6 h-6"></i>
+            <i id="theme-icon" data-lucide="moon" class="w-6 h-6"></i>
         </button>
 
         <!-- Panel de Login Admin -->
@@ -567,10 +502,16 @@
         </footer>
     </div>
 
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
     <!-- Application Logic -->
+    <!-- Global Toast imported via ui-utils.js -->
     <script type="module">
-        // Importar configuración centralizada
-        import { listenToUsers, deleteUserFromFirestore, syncUserToFirestore, db } from './assets/js/firebase-config.js';
+        // Importar configuración centralizada y UI Utils
+        import { showGlobalToast } from './assets/js/ui-utils.js';
+        import { listenToUsers, deleteUserFromFirestore, syncUserToFirestore, checkFirestoreConnection, db } from './assets/js/firebase-config.js';
+        import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
         
         // --- CLEANUP SCRIPT (Local fallbacks) ---
         (function cleanupUsers() {
@@ -618,7 +559,7 @@
                 document.getElementById('admin-dashboard-panel').classList.add('active');
                 initDashboard();
             } else {
-                alert('Contraseña incorrecta');
+                showGlobalToast('Acceso Denegado', 'Contraseña incorrecta', 'error');
             }
         });
 
@@ -631,6 +572,15 @@
 
         // --- DASHBOARD REAL-TIME ---
         async function initDashboard() {
+            showGlobalToast('Iniciando Sistema', 'Conectando con la base de datos...', 'info');
+            
+            // 1. Verificar Permisos
+            const hasConnection = await checkFirestoreConnection();
+            if (!hasConnection) {
+                showGlobalToast('Error Crítico', 'No hay conexión o permisos de Firestore. Revisa las reglas de seguridad.', 'error');
+                return;
+            }
+
             console.log('🚀 Iniciando Dashboard Admin con Firebase Real-time...');
             
             // Usar el listener centralizado
@@ -951,6 +901,32 @@
              }
         };
 
+        // --- FUNCIONES GLOBALES DEFINIDAS ---
+        window.handleEditUser = (userId) => {
+            const index = users.findIndex(u => u.id === userId);
+            if (index !== -1) {
+                openModal(index);
+            } else {
+                alert('Usuario no encontrado');
+            }
+        };
+
+        window.handleDeleteUser = async (userId) => {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            if (!confirm(`¿Estás seguro de que quieres eliminar a ${user.name}? Esta acción no se puede deshacer.`)) return;
+
+            try {
+                await deleteUserFromFirestore(userId);
+                // La lista se actualizará automáticamente gracias al listener
+                showGlobalToast('Éxito', 'Usuario eliminado correctamente', 'success');
+            } catch (error) {
+                console.error('Error eliminando usuario:', error);
+                alert('Error al eliminar usuario: ' + error.message);
+            }
+        };
+
         window.handleUnlockAll = async (userId) => {
              if(!confirm('¿Desbloquear TODOS los niveles para este usuario?')) return;
              try {
@@ -1085,7 +1061,6 @@
         // ==========================================
         // SISTEMA DE REVISIÓN DE SUBMISSIONS (FIRESTORE)
         // ==========================================
-        import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         let submissions = [];
 

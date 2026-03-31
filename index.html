@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Status Code 418 - Aprende Programación</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/tailwind.min.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -14,6 +14,15 @@
     <script type="module" src="assets/js/firebase-storage.js"></script>
     <script type="module" src="assets/js/data-cleanup.js"></script>
     <script type="module" src="assets/js/predefined-profiles.js"></script>
+    <script>
+        // Init Theme immediately to prevent flash
+        const initTheme = localStorage.getItem('theme') || 'dark';
+        if (initTheme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
     <style>
         /* Tokyo Night Theme */
         :root {
@@ -245,8 +254,11 @@
         <div class="background-night"></div>
     </div>
 
+    <!-- TOAST OBSERVER CONTAINER -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
     <!-- TOGGLE TEMA -->
-    <button id="theme-toggle" class="fixed top-4 right-4 p-2 rounded-full bg-card-background border border-border z-50 text-foreground hover:text-white transition-colors">
+    <button id="theme-toggle" class="fixed top-4 right-4 glass-button z-50">
         <i id="theme-icon" data-lucide="moon" class="w-5 h-5"></i>
     </button>
 
@@ -408,13 +420,96 @@
             window.location.href = 'menu_inicio.html';
         }
 
+        // --- UI HELPER: TOAST ---
+        function showGlobalToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            // Colors based on type
+            let borderColor = 'border-accent';
+            let bgColor = 'bg-gray-900/90';
+            let iconName = 'info';
+            let iconColor = 'text-accent';
+
+            if (type === 'error') {
+                borderColor = 'border-red-500';
+                iconName = 'alert-triangle';
+                iconColor = 'text-red-500';
+            } else if (type === 'success') {
+                borderColor = 'border-green-500';
+                iconName = 'check-circle';
+                iconColor = 'text-green-500';
+            } else if (type === 'warning') {
+                borderColor = 'border-yellow-500';
+                iconName = 'alert-circle';
+                iconColor = 'text-yellow-500';
+            }
+
+            toast.className = `min-w-[300px] max-w-md p-4 rounded-xl shadow-2xl border ${borderColor} ${bgColor} backdrop-blur-md text-white flex gap-4 transform translate-y-20 opacity-0 transition-all duration-500 pointer-events-auto`;
+            
+            toast.innerHTML = `
+                <div class="${iconColor} shrink-0">
+                    <i data-lucide="${iconName}" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm mb-1">${title}</h4>
+                    <p class="text-xs text-gray-300 leading-relaxed">${message}</p>
+                </div>
+                <button class="ml-auto text-gray-400 hover:text-white" onclick="this.parentElement.remove()">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Animate In
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-20', 'opacity-0');
+            });
+
+            // Auto Remove (except errors which might need reading)
+            if (type !== 'error') {
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    setTimeout(() => toast.remove(), 500);
+                }, 5000);
+            }
+        }
+        
+        // Expose global for debugging
+        window.showGlobalToast = showGlobalToast;
+
         // --- AUTO-INITIALIZE FOUNDER PROFILES ---
         // This ensures Steven and Amelia are always in the database
-        initializePredefinedProfiles().then(() => {
-            console.log('✅ Perfiles de fundadores verificados');
-        }).catch(err => {
-            console.warn('⚠️ No se pudieron inicializar perfiles predefinidos:', err);
-        });
+        initializePredefinedProfiles()
+            .then(() => {
+                console.log('✅ Perfiles de fundadores verificados');
+            })
+            .catch(err => {
+                console.warn('⚠️ Error iniciando perfiles:', err);
+                // Check specifically for permission errors
+                if (err.code === 'permission-denied' || (err.message && err.message.includes('Missing or insufficient permissions'))) {
+                    showGlobalToast(
+                        'Acceso a Base de Datos Bloqueado',
+                        'Firebase no permite leer/escribir. Por favor actualiza las Reglas de Seguridad en la consola de Firebase. Revisa el archivo FIREBASE_RULES.md.',
+                        'error'
+                    );
+                } else if (err.code === 'unavailable') {
+                    showGlobalToast(
+                        'Sin Conexión',
+                        'No se pudo conectar con Firebase. Verifica tu internet.',
+                        'warning'
+                    );
+                } else {
+                     showGlobalToast(
+                        'Error de Inicialización',
+                        'Algo salió mal al cargar los datos iniciales: ' + err.message,
+                        'warning'
+                    );
+                }
+            });
 
         // --- TOGGLE MODE ---
         toggleBtn.addEventListener('click', () => {
