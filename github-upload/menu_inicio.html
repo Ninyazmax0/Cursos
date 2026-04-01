@@ -638,7 +638,7 @@
                                 await syncUserToFirestore(freshUser);
                                 localStorage.setItem('currentUser', JSON.stringify(freshUser));
                                 document.getElementById('sidebar-user-avatar').src = newAvatar;
-                                alert('Avatar actualizado correctamente ✨');
+                                alert('Avatar actualizado correctamente ');
                             } catch (err) {
                                 console.error('Error updating avatar:', err);
                                 alert('Error actualizando avatar.');
