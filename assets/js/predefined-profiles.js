@@ -157,9 +157,11 @@ export const PROFILE_AURAS = [
     { id: 'aura-founder-amelia', name: 'The Abyss', cssClass: 'aura-founder-amelia', price: 999999, rarity: 'legendary', unlockCondition: 'is_amelia', desc: 'Reina del Caos.' },
 
     // === TIER 8: SECRET (Hidden Unlocks) ===
-    { id: 'aura-secret-nature', name: 'Life Cycle', cssClass: 'aura-secret-nature', price: 0, rarity: 'secret', unlockCondition: 'secret_konami', desc: 'Hojas que caen eternamente.' },
-    { id: 'aura-secret-fire', name: 'Eternal Flame', cssClass: 'aura-secret-fire', price: 0, rarity: 'secret', unlockCondition: 'secret_fire', desc: 'Nunca se apaga.' },
-    { id: 'aura-secret-hacker', name: 'Zero Day', cssClass: 'aura-secret-hacker', price: 0, rarity: 'secret', unlockCondition: 'secret_hack', desc: '01010101.' },
+    { id: 'aura-secret-nature', name: 'Life Cycle', cssClass: 'aura-secret-nature', price: 0, rarity: 'secret', unlockCondition: 'secret_nature', desc: '🎮 Presiona W,A,S,D,A,B,A,B en el teclado' },
+    { id: 'aura-secret-time', name: 'Chronos', cssClass: 'aura-secret-time', price: 0, rarity: 'secret', unlockCondition: 'secret_time', desc: '⏰ Completa 5 niveles de Bug Hunter' },
+    { id: 'aura-secret-fire', name: 'Eternal Flame', cssClass: 'aura-secret-fire', price: 0, rarity: 'secret', unlockCondition: 'secret_fire', desc: '🐍 Completa todos los niveles de Python' },
+    { id: 'aura-secret-hacker', name: 'Zero Day', cssClass: 'aura-secret-hacker', price: 0, rarity: 'secret', unlockCondition: 'secret_hack', desc: '🌐 Completa todos los niveles de Web' },
+    { id: 'aura-secret-void', name: 'The Void', cssClass: 'aura-secret-void', price: 0, rarity: 'secret', unlockCondition: 'secret_void', desc: '⭐ Consigue 10 logros diferentes' },
     
     // === TIER 9: DIVINE (The Moon) ===
     { id: 'aura-divine-moon', name: 'Luna Eterna', cssClass: 'aura-divine-moon', price: 0, rarity: 'secret', unlockCondition: 'steven_moon', desc: 'La única luna en su cielo nocturno.' },
