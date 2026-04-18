@@ -57,6 +57,7 @@
             height: 100%;
             z-index: -1;
             transition: opacity 0.5s ease;
+            background-color: #1a1b26;
         }
 
         .background-day, .background-night {
@@ -73,10 +74,12 @@
 
         .background-day {
             background-image: url('https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif');
+            background-color: #1a1b26;
         }
 
         .background-night {
             background-image: url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif');
+            background-color: #1a1b26;
         }
 
         .dark .background-night { opacity: 1; }
@@ -590,10 +593,9 @@
                         return;
                     }
 
-                    // Verify password logic would go here (simplified for this app as we don't strict-hash yet, except founders)
+                    // Verify password
                     if (existingUser.password && existingUser.password !== password) {
-                         if (!isFounder) throw new Error("Contraseña incorrecta."); 
-                         // Founders handled above
+                         throw new Error("Contraseña incorrecta.");
                     }
                     
                     // Update Session

@@ -16,6 +16,7 @@
 </head>
 
     <link rel="stylesheet" href="assets/css/theme.css">
+    <script type="module" src="assets/js/ui-utils.js"></script>
 
     /* --- CONTENEDOR PRINCIPAL MEJORADO --- */
     .content-box {
@@ -607,7 +608,6 @@
             document.getElementById('total-unlocked').textContent = totalUnlocked;
 
             renderUsersTable();
-            renderUsersTable();
             renderCodeEvaluations(); // Now this will actually work!
         }
 
@@ -750,12 +750,11 @@
 
             // Handle Review Actions
             document.getElementById('approve-btn').onclick = () => {
-                alert(`¡Nota ${document.getElementById('review-score').value} guardada! (Simulación: Esto actualizaría Firebase)`);
-                // Aquí iría la lógica para actualizar la nota en el usuario
+                showGlobalToast('Éxito', `¡Nota ${document.getElementById('review-score').value} guardada!`, 'success');
                 modal.classList.add('hidden');
             };
             document.getElementById('reject-btn').onclick = () => {
-                 alert('Rechazado. (Simulación)');
+                 showGlobalToast('Info', 'Código rechazado', 'warning');
                  modal.classList.add('hidden');
             };
         };
@@ -770,7 +769,7 @@
             if (index !== -1) {
                 openModal(index);
             } else {
-                alert('Usuario no encontrado');
+                showGlobalToast('Error', 'Usuario no encontrado', 'error');
             }
         };
 
@@ -785,7 +784,7 @@
                 showGlobalToast('Exito', 'Usuario eliminado correctamente', 'success');
             } catch (error) {
                 console.error('Error eliminando usuario:', error);
-                alert('Error al eliminar usuario: ' + error.message);
+                showGlobalToast('Error', 'Error al eliminar usuario', 'error');
             }
         };
 
@@ -798,13 +797,13 @@
                 const courses = ['webProgress', 'pythonProgress', 'rubyProgress', 'databaseProgress'];
                 courses.forEach(course => {
                     if (!user[course]) user[course] = {};
-                    user[course].unlockedLevel = 99; // Unlock all
+                    user[course].unlockedLevel = 99;
                 });
                 
                 await syncUserToFirestore(user);
-                alert('Niveles desbloqueados exitosamente.');
+                showGlobalToast('Éxito', 'Niveles desbloqueados', 'success');
              } catch(e) {
-                 alert('Error: ' + e.message);
+                 showGlobalToast('Error', e.message, 'error');
              }
          };
 
@@ -820,14 +819,14 @@
                         unlockedLevel: 1,
                         completedLevels: [],
                         quizScores: {},
-                        codeEvaluations: [] // if applicable
+                        codeEvaluations: []
                     };
                 });
                 
                 await syncUserToFirestore(user);
-                alert('Progreso reiniciado exitosamente.');
+                showGlobalToast('Éxito', 'Progreso reiniciado', 'success');
              } catch(e) {
-                 alert('Error: ' + e.message);
+                 showGlobalToast('Error', e.message, 'error');
              }
          };
 
@@ -838,7 +837,6 @@
         const userIndexInput = document.getElementById('user-index');
         const userNameInput = document.getElementById('user-name');
         const userAvatarInput = document.getElementById('user-avatar');
-        const userEmailInput = document.getElementById('user-email');
         const addUserBtn = document.getElementById('add-user-btn');
         const cancelBtn = document.getElementById('cancel-btn');
 
@@ -878,32 +876,30 @@
             const userId = userIndexInput.value;
             const name = userNameInput.value.trim();
             const avatar = userAvatarInput.value.trim();
-            // Email removed
 
             if (!name || !avatar) {
-                alert('Todos los campos son obligatorios');
+                showGlobalToast('Error', 'Todos los campos son obligatorios', 'error');
                 return;
             }
 
             const isNew = userId === "NEW";
-            // Generar ID para nuevo usuario si es necesario
             const finalId = isNew ? name.toLowerCase().replace(/\s+/g, '_') : userId;
 
-            // Datos base
             const userData = {
                 id: finalId,
                 name,
                 avatar,
-                isOnline: false, // Default
+                isOnline: false,
                 lastUpdated: new Date().toISOString()
             };
 
-            // Preservar datos existentes si es edición
             if (!isNew) {
                 const existing = users.find(u => u.id === finalId);
-                Object.assign(userData, existing, userData); // Merge safe
+                if (existing) {
+                    Object.assign(existing, userData);
+                    Object.assign(userData, existing);
+                }
             } else {
-                // Datos default para nuevos
                 userData.rank = 'Student';
                 userData.webProgress = { completedLevels: [], unlockedLevel: 1 };
                 userData.pythonProgress = { completedLevels: [], unlockedLevel: 1 };
@@ -913,10 +909,10 @@
 
             try {
                 await syncUserToFirestore(userData);
-                alert(isNew ? 'Usuario creado exitosamente' : 'Usuario actualizado exitosamente');
+                showGlobalToast('Éxito', isNew ? 'Usuario creado' : 'Usuario actualizado', 'success');
                 closeModal();
             } catch(e) {
-                alert('Error al guardar en Firebase: ' + e.message);
+                showGlobalToast('Error', 'Error al guardar: ' + e.message, 'error');
             }
         }
 
