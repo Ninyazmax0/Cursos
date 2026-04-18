@@ -556,20 +556,19 @@
             
             const username = usernameInput.value.trim();
             const password = passwordInput.value.trim();
-            const userId = username.toLowerCase().replace(/\s+/g, '_');
+            // Only allow alphanumeric and underscores, remove special chars
+            const cleanUsername = username.replace(/[^a-zA-Z0-9_]/g, '');
+            if (cleanUsername.length < 3) return showError("El nombre debe tener al menos 3 caracteres (solo letras, números y _).");
+            const userId = cleanUsername.toLowerCase();
 
             // 1. Basic Validation
-            if (username.length < 3) return showError("El nombre debe tener al menos 3 caracteres.");
             if (password.length < 4) return showError("La contraseña es muy corta.");
 
             setLoading(true);
 
             try {
-                // Pre-verify Admin Names
+                // Founders need a password (stored hashed in Firebase)
                 const isFounder = (userId === 'steven' || userId === 'amelia');
-                if (isFounder && password !== 'admin123') {
-                     throw new Error("⛔ Contraseña incorrecta para cuenta de Fundador.");
-                }
 
                 // 2. Check if user exists (Firebase -> Local)
                 let existingUser = await fetchUser(userId);

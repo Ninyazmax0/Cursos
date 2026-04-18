@@ -611,6 +611,11 @@
             renderCodeEvaluations(); // Now this will actually work!
         }
 
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
         function renderUsersTable() {
             const usersTable = document.getElementById('users-table');
             usersTable.innerHTML = `
@@ -638,10 +643,10 @@
                                 <tr style="border-bottom: 1px solid var(--border);">
                                     <td class="p-3">
                                         <div class="flex items-center gap-3">
-                                            <img src="${user.avatar || 'https://via.placeholder.com/32'}" alt="${user.name}" class="w-8 h-8 rounded-full object-cover">
+                                            <img src="${escapeHtml(user.avatar) || 'https://via.placeholder.com/32'}" alt="${escapeHtml(user.name)}" class="w-8 h-8 rounded-full object-cover">
                                             <div>
-                                                <p class="font-semibold">${user.name}</p>
-                                                <p class="text-xs opacity-70">${user.rank || 'Student'}</p>
+                                                <p class="font-semibold">${escapeHtml(user.name)}</p>
+                                                <p class="text-xs opacity-70">${escapeHtml(user.rank || 'Student')}</p>
                                             </div>
                                         </div>
                                     </td>
@@ -658,11 +663,11 @@
                                     </td>
                                     <td class="p-3 text-center">
                                         <div class="flex gap-1 justify-center flex-wrap">
-                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleEditUser('${userId}')" style="background-color: var(--accent); color: white;">Editar</button>
-                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleUnlockAll('${userId}')" style="background-color: var(--green); color: white;" title="Desbloquear TODO">Unlock All</button>
-                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleUnlockLevel('${userId}')" style="background-color: var(--accent-dark); color: white;" title="Desbloquear Nivel Específico">Set Level</button>
-                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleResetProgress('${userId}')" style="background-color: var(--yellow); color: black;">Reset</button>
-                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleDeleteUser('${userId}')" style="background-color: var(--red); color: white;">Kill</button>
+                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleEditUser('${escapeHtml(userId)}')" style="background-color: var(--accent); color: white;">Editar</button>
+                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleUnlockAll('${escapeHtml(userId)}')" style="background-color: var(--green); color: white;" title="Desbloquear TODO">Unlock All</button>
+                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleUnlockLevel('${escapeHtml(userId)}')" style="background-color: var(--accent-dark); color: white;" title="Desbloquear Nivel Específico">Set Level</button>
+                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleResetProgress('${escapeHtml(userId)}')" style="background-color: var(--yellow); color: black;">Reset</button>
+                                            <button class="level-btn text-xs px-2 py-1" onclick="window.handleDeleteUser('${escapeHtml(userId)}')" style="background-color: var(--red); color: white;">Kill</button>
                                         </div>
                                     </td>
                                 </tr>
