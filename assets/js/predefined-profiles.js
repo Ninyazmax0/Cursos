@@ -10,7 +10,7 @@ import { collection, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebas
 const STEVEN_PROFILE = {
     id: 'steven',
     name: 'Steven',
-    password: 'admint123',
+    password: 'admin123',
     email: 'steven@statuscode418.dev',
     avatar: 'https://i.ibb.co/9HGqpf0B/Captura-de-pantalla-2025-06-21-205156.png',
     bio: 'Frontend perfectionist. Si hay un píxel fuera de lugar, no duermo hasta arreglarlo. Fundador de Status Code 418. 💙',
