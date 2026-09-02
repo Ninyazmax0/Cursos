@@ -1,214 +1,140 @@
 /* ═══════════════════════════════════════════════════════════
-   NEON CYBER ACADEMY — Verdadera Academia Redesign
-   app.js — Full Logic: Course Data, Navigation, Quiz, Firebase
+   ACADEMY QUEST MAP — app.js
+   Complete game logic: 9 levels, quiz, XP, Firebase, Monaco
    ═══════════════════════════════════════════════════════════ */
 
-// ─── Course Data (All 9 Levels) ───
+// ═══════════════════════════════════════════
+// COURSE DATA — All 9 Levels
+// ═══════════════════════════════════════════
 const courseData = [
   {
     title: "Logica de Programacion: El Inicio",
     lesson: [
-      {
-        title: "Que es un Algoritmo?",
-        dialogo: `<p>Un <strong>algoritmo</strong> es simplemente una serie de pasos logicos y precisos para resolver un problema. Piensa en una receta de cocina: lleva instrucciones exactas. Si alteras el orden y cocinas el huevo antes de romperlo... Desastre!</p>`
-      },
-      {
-        title: "Pseudocodigo y Lenguajes",
-        dialogo: `<p>El <strong>pseudocodigo</strong> es como estructuramos en lenguaje humano nuestras ideas antes de programar en un lenguaje formal (como Python, JavaScript o Ruby).</p><p>A lo largo de este curso de induccion, usaremos una sintaxis amigable para que te acostumbres al flujo y control de la informacion.</p>`
-      },
-      {
-        title: "Pensamiento Logico Computacional",
-        dialogo: `<p>A las computadoras no se les asume nada. Si les dices 'camina 5 pasos', no saben si detenerse en una pared a menos que se los detalles con anticipacion. Ese nivel de atencion al detalle es la Logica Computacional.</p>`
-      }
+      { title: "Que es un Algoritmo?", dialogo: `<p>Un <strong>algoritmo</strong> es simplemente una serie de pasos logicos y precisos para resolver un problema. Piensa en una receta de cocina: lleva instrucciones exactas. Si alteras el orden y cocinas el huevo antes de romperlo... Desastre!</p>` },
+      { title: "Pseudocodigo y Lenguajes", dialogo: `<p>El <strong>pseudocodigo</strong> es como estructuramos en lenguaje humano nuestras ideas antes de programar en un lenguaje formal (como Python, JavaScript o Ruby).</p><p>A lo largo de este curso de induccion, usaremos una sintaxis amigable para que te acostumbres al flujo y control de la informacion.</p>` },
+      { title: "Pensamiento Logico Computacional", dialogo: `<p>A las computadoras no se les asume nada. Si les dices 'camina 5 pasos', no saben si detenerse en una pared a menos que se los detalles con anticipacion. Ese nivel de atencion al detalle es la Logica Computacional.</p>` }
     ],
     quiz: [
-      { type: "multiple-choice", question: "Que es un algoritmo?", options: ["Un tipo de computadora", "Una serie de pasos logicos para resolver algo", "Un error del sistema", "Un lenguaje antiguo"], answer: "Una serie de pasos logicos para resolver algo" },
-      { type: "multiple-choice", question: "Que es el pseudocodigo?", options: ["Un codigo malicioso", "Un lenguaje de maquina solo de 0s y 1s", "Nuestra manera humana de estructurar pasos logicos antes de programar", "Un error"], answer: "Nuestra manera humana de estructurar pasos logicos antes de programar" },
-      { type: "multiple-choice", question: "Las computadoras tienen sentido comun?", options: ["Si, son muy inteligentes", "No, hacen exactamente y literalmente lo que les programas", "A veces, si tienen IA", "Si, pero se equivocan a menudo"], answer: "No, hacen exactamente y literalmente lo que les programas" }
+      { question: "Que es un algoritmo?", options: ["Un tipo de computadora", "Una serie de pasos logicos para resolver algo", "Un error del sistema", "Un lenguaje antiguo"], answer: "Una serie de pasos logicos para resolver algo" },
+      { question: "Que es el pseudocodigo?", options: ["Un codigo malicioso", "Un lenguaje de maquina solo de 0s y 1s", "Nuestra manera humana de estructurar pasos logicos antes de programar", "Un error"], answer: "Nuestra manera humana de estructurar pasos logicos antes de programar" },
+      { question: "Las computadoras tienen sentido comun?", options: ["Si, son muy inteligentes", "No, hacen exactamente y literalmente lo que les programas", "A veces, si tienen IA", "Si, pero se equivocan a menudo"], answer: "No, hacen exactamente y literalmente lo que les programas" }
     ]
   },
   {
     title: "Flujo y Toma de Decisiones",
     lesson: [
-      {
-        title: "El Concepto del Condicional (Si / Entonces)",
-        dialogo: `<p>La magia de todo software esta estructurada en decisiones logicas, conocidas como <strong>if / else</strong>. Todo es 'SI pasa esto, HAZ esto. SINO, HAZ lo otro'. Es la bifurcacion de realidades en nuestras recetas algoritmicas.</p>`
-      },
-      {
-        title: "El Concepto de Repeticion (Bucles)",
-        dialogo: `<p>Otra gran ventaja de la logica robotica es automatizar lo tedioso. Con los <strong>Bucles (Loops)</strong>, instruimos al algoritmo a repetir la misma accion o decision miles de veces de forma constante hasta que se cumpla algun freno logico.</p>`
-      }
+      { title: "El Concepto del Condicional (Si / Entonces)", dialogo: `<p>La magia de todo software esta estructurada en decisiones logicas, conocidas como <strong>if / else</strong>. Todo es 'SI pasa esto, HAZ esto. SINO, HAZ lo otro'. Es la bifurcacion de realidades en nuestras recetas algoritmicas.</p>` },
+      { title: "El Concepto de Repeticion (Bucles)", dialogo: `<p>Otra gran ventaja de la logica robotica es automatizar lo tedioso. Con los <strong>Bucles (Loops)</strong>, instruimos al algoritmo a repetir la misma accion o decision miles de veces de forma constante hasta que se cumpla algun freno logico.</p>` }
     ],
     quiz: [
-      { type: "multiple-choice", question: "Para que sirve un Condicional en Logica?", options: ["Para repetir codigo", "Para tomar decisiones bifurcando caminos (Si/Sino)", "Para guardar informacion", "Para borrar archivos"], answer: "Para tomar decisiones bifurcando caminos (Si/Sino)" },
-      { type: "multiple-choice", question: "Que estructura usamos para repetir algo tedioso?", options: ["Un bucle (Loop)", "Una variable", "Un if", "Un texto"], answer: "Un bucle (Loop)" },
-      { type: "multiple-choice", question: "Que elemento es fundamental evitar en un bucle logico?", options: ["Usar variables", "Saltarse turnos", "Crear ciclos infinitos sin condicion de salida", "Imprimir resultados cortos"], answer: "Crear ciclos infinitos sin condicion de salida" }
+      { question: "Para que sirve un Condicional en Logica?", options: ["Para repetir codigo", "Para tomar decisiones bifurcando caminos (Si/Sino)", "Para guardar informacion", "Para borrar archivos"], answer: "Para tomar decisiones bifurcando caminos (Si/Sino)" },
+      { question: "Que estructura usamos para repetir algo tedioso?", options: ["Un bucle (Loop)", "Una variable", "Un if", "Un texto"], answer: "Un bucle (Loop)" },
+      { question: "Que elemento es fundamental evitar en un bucle logico?", options: ["Usar variables", "Saltarse turnos", "Crear ciclos infinitos sin condicion de salida", "Imprimir resultados cortos"], answer: "Crear ciclos infinitos sin condicion de salida" }
     ]
   },
   {
     title: "Variables y Datos",
     lesson: [
-      {
-        title: "Que es una Variable?",
-        dialogo: `<p>Una <strong>variable</strong> es un espacio en memoria donde almacenamos informacion. Piensa en ella como una caja con una etiqueta: la etiqueta es el nombre de la variable, y lo que esta dentro es su valor.</p><p>Por ejemplo: si guardamos <strong>nombre = 'Ana'</strong>, la caja se llama 'nombre' y contiene el texto 'Ana'.</p>`
-      },
-      {
-        title: "Tipos de Datos",
-        dialogo: `<p>Los datos pueden ser de diferentes tipos:</p><ul><li><strong>Texto (String):</strong> 'Hola mundo', 'Ana', '123 Main St'</li><li><strong>Numero entero (Integer):</strong> 5, 100, -7</li><li><strong>Numero decimal (Float):</strong> 3.14, 0.5, -2.7</li><li><strong>Booleano:</strong> True o False (Verdadero o Falso)</li></ul><p>Es crucial conocer el tipo de dato porque no puedes sumar texto con numeros, por ejemplo.</p>`
-      },
-      {
-        title: "Asignacion y Cambio de Valores",
-        dialogo: `<p>Cuando creamos una variable, le <strong>asignamos</strong> un valor. Pero las variables pueden cambiar: si teniamos <strong>edad = 15</strong> y luego hacemos <strong>edad = 16</strong>, el valor anterior se pierde y se reemplaza por el nuevo.</p><p>Esto es fundamental para que los programas puedan 'recordar' y 'actualizar' informacion mientras se ejecutan.</p>`
-      }
+      { title: "Que es una Variable?", dialogo: `<p>Una <strong>variable</strong> es un espacio en memoria donde almacenamos informacion. Piensa en ella como una caja con una etiqueta: la etiqueta es el nombre de la variable, y lo que esta dentro es su valor.</p><p>Por ejemplo: si guardamos <strong>nombre = 'Ana'</strong>, la caja se llama 'nombre' y contiene el texto 'Ana'.</p>` },
+      { title: "Tipos de Datos", dialogo: `<p>Los datos pueden ser de diferentes tipos:</p><ul><li><strong>Texto (String):</strong> 'Hola mundo', 'Ana', '123 Main St'</li><li><strong>Numero entero (Integer):</strong> 5, 100, -7</li><li><strong>Numero decimal (Float):</strong> 3.14, 0.5, -2.7</li><li><strong>Booleano:</strong> True o False (Verdadero o Falso)</li></ul><p>Es crucial conocer el tipo de dato porque no puedes sumar texto con numeros, por ejemplo.</p>` },
+      { title: "Asignacion y Cambio de Valores", dialogo: `<p>Cuando creamos una variable, le <strong>asignamos</strong> un valor. Pero las variables pueden cambiar: si teniamos <strong>edad = 15</strong> y luego hacemos <strong>edad = 16</strong>, el valor anterior se pierde y se reemplaza por el nuevo.</p><p>Esto es fundamental para que los programas puedan 'recordar' y 'actualizar' informacion mientras se ejecutan.</p>` }
     ],
     quiz: [
-      { type: "multiple-choice", question: "Que es una variable?", options: ["Un error en el codigo", "Un espacio en memoria con un nombre para guardar datos", "Un tipo de computadora", "Un lenguaje de programacion"], answer: "Un espacio en memoria con un nombre para guardar datos" },
-      { type: "multiple-choice", question: "Cual de estos es un tipo de dato entero?", options: ["'Hola'", "3.14", "True", "42"], answer: "42" },
-      { type: "multiple-choice", question: "Que pasa cuando reasignas una variable?", options: ["Se crea una segunda variable", "El valor anterior se reemplaza por el nuevo", "El programa se detiene", "Nada, las variables no cambian"], answer: "El valor anterior se reemplaza por el nuevo" }
+      { question: "Que es una variable?", options: ["Un error en el codigo", "Un espacio en memoria con un nombre para guardar datos", "Un tipo de computadora", "Un lenguaje de programacion"], answer: "Un espacio en memoria con un nombre para guardar datos" },
+      { question: "Cual de estos es un tipo de dato entero?", options: ["'Hola'", "3.14", "True", "42"], answer: "42" },
+      { question: "Que pasa cuando reasignas una variable?", options: ["Se crea una segunda variable", "El valor anterior se reemplaza por el nuevo", "El programa se detiene", "Nada, las variables no cambian"], answer: "El valor anterior se reemplaza por el nuevo" }
     ]
   },
   {
     title: "Operadores y Expresiones",
     lesson: [
-      {
-        title: "Operadores Aritmeticos",
-        dialogo: `<p>Los <strong>operadores aritmeticos</strong> nos permiten hacer calculos:</p><ul><li><strong>+</strong> Suma: 5 + 3 = 8</li><li><strong>-</strong> Resta: 10 - 4 = 6</li><li><strong>*</strong> Multiplicacion: 3 * 7 = 21</li><li><strong>/</strong> Division: 15 / 3 = 5</li></ul><p>Estos operadores trabajan con numeros y siguen las reglas matematicas de precedencia (multiplicacion antes que suma).</p>`
-      },
-      {
-        title: "Operadores de Comparacion",
-        dialogo: `<p>Para tomar decisiones, necesitamos comparar valores:</p><ul><li><strong>==</strong> Igual a: 5 == 5 es True</li><li><strong>!=</strong> Distinto de: 5 != 3 es True</li><li><strong>&gt;</strong> Mayor que: 10 &gt; 7 es True</li><li><strong>&lt;</strong> Menor que: 3 &lt; 8 es True</li><li><strong>&gt;=</strong> Mayor o igual que</li><li><strong>&lt;=</strong> Menor o igual que</li></ul><p>El resultado de una comparacion siempre es un booleano: True o False.</p>`
-      },
-      {
-        title: "Operadores Logicos (AND, OR, NOT)",
-        dialogo: `<p>Cuando necesitamos combinar multiples condiciones, usamos operadores logicos:</p><ul><li><strong>AND:</strong> Ambas condiciones deben ser verdaderas. 'Tengo llave Y la puerta esta cerrada' = puedo abrir.</li><li><strong>OR:</strong> Al menos una condicion debe ser verdadera. 'Tengo tarjeta O tengo efectivo' = puedo pagar.</li><li><strong>NOT:</strong> Invierte el valor. 'NO esta lloviendo' = puedo salir.</li></ul>`
-      }
+      { title: "Operadores Aritmeticos", dialogo: `<p>Los <strong>operadores aritmeticos</strong> nos permiten hacer calculos:</p><ul><li><strong>+</strong> Suma: 5 + 3 = 8</li><li><strong>-</strong> Resta: 10 - 4 = 6</li><li><strong>*</strong> Multiplicacion: 3 * 7 = 21</li><li><strong>/</strong> Division: 15 / 3 = 5</li></ul><p>Estos operadores trabajan con numeros y siguen las reglas matematicas de precedencia (multiplicacion antes que suma).</p>` },
+      { title: "Operadores de Comparacion", dialogo: `<p>Para tomar decisiones, necesitamos comparar valores:</p><ul><li><strong>==</strong> Igual a: 5 == 5 es True</li><li><strong>!=</strong> Distinto de: 5 != 3 es True</li><li><strong>&gt;</strong> Mayor que: 10 &gt; 7 es True</li><li><strong>&lt;</strong> Menor que: 3 &lt; 8 es True</li><li><strong>&gt;=</strong> Mayor o igual que</li><li><strong>&lt;=</strong> Menor o igual que</li></ul><p>El resultado de una comparacion siempre es un booleano: True o False.</p>` },
+      { title: "Operadores Logicos (AND, OR, NOT)", dialogo: `<p>Cuando necesitamos combinar multiples condiciones, usamos operadores logicos:</p><ul><li><strong>AND:</strong> Ambas condiciones deben ser verdaderas. 'Tengo llave Y la puerta esta cerrada' = puedo abrir.</li><li><strong>OR:</strong> Al menos una condicion debe ser verdadera. 'Tengo tarjeta O tengo efectivo' = puedo pagar.</li><li><strong>NOT:</strong> Invierte el valor. 'NO esta lloviendo' = puedo salir.</li></ul>` }
     ],
     quiz: [
-      { type: "multiple-choice", question: "Cuanto es 5 + 3 * 2?", options: ["16", "11", "13", "10"], answer: "11" },
-      { type: "multiple-choice", question: "Que resultado da: 10 != 10?", options: ["True", "False", "Error", "10"], answer: "False" },
-      { type: "multiple-choice", question: "Si A=True y B=False, que da A AND B?", options: ["True", "False", "Error", "Depende"], answer: "False" }
+      { question: "Cuanto es 5 + 3 * 2?", options: ["16", "11", "13", "10"], answer: "11" },
+      { question: "Que resultado da: 10 != 10?", options: ["True", "False", "Error", "10"], answer: "False" },
+      { question: "Si A=True y B=False, que da A AND B?", options: ["True", "False", "Error", "Depende"], answer: "False" }
     ]
   },
   {
     title: "Condicionales en Profundidad",
     lesson: [
-      {
-        title: "La Estructura IF",
-        dialogo: `<p>El <strong>IF</strong> (SI) es la base de toda decision en un programa. Su logica es: 'SI esta condicion es verdadera, EJECUTA este bloque de instrucciones'.</p><p>Sin IF, los programas serian lineales: harian siempre lo mismo sin importar las circunstancias. Con IF, pueden adaptarse a diferentes situaciones.</p>`
-      },
-      {
-        title: "ELSE y ELIF (Sino y Sino Si)",
-        dialogo: `<p>Cuando la condicion del IF no se cumple, podemos usar:</p><ul><li><strong>ELSE:</strong> 'Si no se cumplio lo anterior, haz esto otro' (es el plan B por defecto)</li><li><strong>ELIF:</strong> 'Si no se cumplio lo anterior, PERO se cumple esta otra condicion, haz esto'</li></ul><p>Puedes tener multiples ELIF pero solo un ELSE al final de cada estructura.</p>`
-      },
-      {
-        title: "Anidar Condiciones",
-        dialogo: `<p>A veces necesitamos tomar decisiones DENTRO de otras decisiones. Esto se llama <strong>anidar condicionales</strong>:</p><p>SI tengo dinero > 100, ENTONCES SI quiero pizza, comprar pizza. SINO, comprar hamburguesa. SINO, comer en casa.</p><p>Cuidado con anidar demasiado: mas de 3 niveles de anidacion hace el codigo dificil de leer.</p>`
-      }
+      { title: "La Estructura IF", dialogo: `<p>El <strong>IF</strong> (SI) es la base de toda decision en un programa. Su logica es: 'SI esta condicion es verdadera, EJECUTA este bloque de instrucciones'.</p><p>Sin IF, los programas serian lineales: harian siempre lo mismo sin importar las circunstancias. Con IF, pueden adaptarse a diferentes situaciones.</p>` },
+      { title: "ELSE y ELIF (Sino y Sino Si)", dialogo: `<p>Cuando la condicion del IF no se cumple, podemos usar:</p><ul><li><strong>ELSE:</strong> 'Si no se cumplio lo anterior, haz esto otro' (es el plan B por defecto)</li><li><strong>ELIF:</strong> 'Si no se cumplio lo anterior, PERO se cumple esta otra condicion, haz esto'</li></ul><p>Puedes tener multiples ELIF pero solo un ELSE al final de cada estructura.</p>` },
+      { title: "Anidar Condiciones", dialogo: `<p>A veces necesitamos tomar decisiones DENTRO de otras decisiones. Esto se llama <strong>anidar condicionales</strong>:</p><p>SI tengo dinero > 100, ENTONCES SI quiero pizza, comprar pizza. SINO, comprar hamburguesa. SINO, comer en casa.</p><p>Cuidado con anidar demasiado: mas de 3 niveles de anidacion hace el codigo dificil de leer.</p>` }
     ],
     quiz: [
-      { type: "multiple-choice", question: "Que pasa si la condicion del IF es falsa y no hay ELSE?", options: ["El programa se detiene", "Se ejecuta el siguiente codigo despues del IF", "Da error", "Se repite el IF"], answer: "Se ejecuta el siguiente codigo despues del IF" },
-      { type: "multiple-choice", question: "Cuantos ELSE puede tener una estructura IF?", options: ["Ninguno", "Uno solo", "Ilimitados", "Dos"], answer: "Uno solo" },
-      { type: "multiple-choice", question: "Que es anidar condicionales?", options: ["Usar muchos operadores", "Poner un IF dentro de otro IF", "Eliminar condicionales", "Un error de logica"], answer: "Poner un IF dentro de otro IF" }
+      { question: "Que pasa si la condicion del IF es falsa y no hay ELSE?", options: ["El programa se detiene", "Se ejecuta el siguiente codigo despues del IF", "Da error", "Se repite el IF"], answer: "Se ejecuta el siguiente codigo despues del IF" },
+      { question: "Cuantos ELSE puede tener una estructura IF?", options: ["Ninguno", "Uno solo", "Ilimitados", "Dos"], answer: "Uno solo" },
+      { question: "Que es anidar condicionales?", options: ["Usar muchos operadores", "Poner un IF dentro de otro IF", "Eliminar condicionales", "Un error de logica"], answer: "Poner un IF dentro de otro IF" }
     ]
   },
   {
     title: "Bucles y Repeticion",
     lesson: [
-      {
-        title: "El Bucle WHILE (Mientras)",
-        dialogo: `<p>El <strong>WHILE</strong> (MIENTRAS) repite un bloque de instrucciones MIENTRAS su condicion sea verdadera.</p><p>Ejemplo: MIENTRAS haya cafe en la taza, sigue tomando. Cuando la taza este vacia (condicion falsa), para.</p><p>Peligro: Si la condicion nunca se vuelve falsa, tendras un <strong>bucle infinito</strong> que colgara tu programa.</p>`
-      },
-      {
-        title: "El Bucle FOR (Para cada)",
-        dialogo: `<p>El <strong>FOR</strong> (PARA CADA) repite un bloque de instrucciones un numero determinado de veces o para cada elemento en una coleccion.</p><p>Ejemplo: PARA CADA estudiante en el salon, imprime su nombre. Si hay 30 estudiantes, se repite 30 veces automaticamente.</p>`
-      },
-      {
-        title: "Control de Bucles: Break y Continue",
-        dialogo: `<p>A veces necesitamos controlar un bucle desde adentro:</p><ul><li><strong>Break (Romper):</strong> Detiene el bucle inmediatamente. Como un freno de emergencia.</li><li><strong>Continue (Continuar):</strong> Salta la iteracion actual y pasa a la siguiente. Como brincarte un escalon.</li></ul><p>Son herramientas poderosas pero deben usarse con cuidado para no hacer el codigo confuso.</p>`
-      }
+      { title: "El Bucle WHILE (Mientras)", dialogo: `<p>El <strong>WHILE</strong> (MIENTRAS) repite un bloque de instrucciones MIENTRAS su condicion sea verdadera.</p><p>Ejemplo: MIENTRAS haya cafe en la taza, sigue tomando. Cuando la taza este vacia (condicion falsa), para.</p><p>Peligro: Si la condicion nunca se vuelve falsa, tendras un <strong>bucle infinito</strong> que colgara tu programa.</p>` },
+      { title: "El Bucle FOR (Para cada)", dialogo: `<p>El <strong>FOR</strong> (PARA CADA) repite un bloque de instrucciones un numero determinado de veces o para cada elemento en una coleccion.</p><p>Ejemplo: PARA CADA estudiante en el salon, imprime su nombre. Si hay 30 estudiantes, se repite 30 veces automaticamente.</p>` },
+      { title: "Control de Bucles: Break y Continue", dialogo: `<p>A veces necesitamos controlar un bucle desde adentro:</p><ul><li><strong>Break (Romper):</strong> Detiene el bucle inmediatamente. Como un freno de emergencia.</li><li><strong>Continue (Continuar):</strong> Salta la iteracion actual y pasa a la siguiente. Como brincarte un escalon.</li></ul><p>Son herramientas poderosas pero deben usarse con cuidado para no hacer el codigo confuso.</p>` }
     ],
     quiz: [
-      { type: "multiple-choice", question: "Que es un bucle infinito?", options: ["Un bucle que se repite para siempre", "Un bucle muy rapido", "Un bucle que nunca empieza", "Un tipo de variable"], answer: "Un bucle que se repite para siempre" },
-      { type: "multiple-choice", question: "Que hace break dentro de un bucle?", options: ["Empieza el bucle de nuevo", "Salta una iteracion", "Detiene el bucle inmediatamente", "Nada"], answer: "Detiene el bucle inmediatamente" },
-      { type: "multiple-choice", question: "Cual es la diferencia entre WHILE y FOR?", options: ["No hay diferencia", "WHILE repite mientras sea verdad, FOR repite N veces o por cada elemento", "FOR es mas rapido", "WHILE es para numeros"], answer: "WHILE repite mientras sea verdad, FOR repite N veces o por cada elemento" }
+      { question: "Que es un bucle infinito?", options: ["Un bucle que se repite para siempre", "Un bucle muy rapido", "Un bucle que nunca empieza", "Un tipo de variable"], answer: "Un bucle que se repite para siempre" },
+      { question: "Que hace break dentro de un bucle?", options: ["Empieza el bucle de nuevo", "Salta una iteracion", "Detiene el bucle inmediatamente", "Nada"], answer: "Detiene el bucle inmediatamente" },
+      { question: "Cual es la diferencia entre WHILE y FOR?", options: ["No hay diferencia", "WHILE repite mientras sea verdad, FOR repite N veces o por cada elemento", "FOR es mas rapido", "WHILE es para numeros"], answer: "WHILE repite mientras sea verdad, FOR repite N veces o por cada elemento" }
     ]
   },
   {
     title: "Funciones y Modularidad",
     lesson: [
-      {
-        title: "Que es una Funcion?",
-        dialogo: `<p>Una <strong>funcion</strong> es un bloque de codigo reutilizable que hace una tarea especifica. Es como crear tu propio comando.</p><p>Ejemplo: En vez de escribir 10 lineas de codigo para calcular promedio cada vez que lo necesitas, creas una funcion 'calcular_promedio' y la usas donde quieras con una sola linea.</p>`
-      },
-      {
-        title: "Parametros y Argumentos",
-        dialogo: `<p>Las funciones pueden recibir datos de entrada llamados <strong>parametros</strong>:</p><ul><li><strong>Parametro:</strong> El nombre del dato que la funcion espera (ej: 'nombre', 'edad')</li><li><strong>Argumento:</strong> El valor real que le pasas cuando la llamas (ej: 'Ana', 25)</li></ul><p>Puedes tener funciones con 0, 1, 2 o mas parametros. Sin parametros, la funcion siempre hara lo mismo. Con parametros, se adapta a los datos que recibe.</p>`
-      },
-      {
-        title: "Valor de Retorno",
-        dialogo: `<p>Las funciones no solo ejecutan codigo, sino que pueden <strong>devolver un resultado</strong>:</p><p>La funcion 'calcular_promedio' recibe una lista de notas y DEVUELVE el promedio. Ese resultado se puede guardar en una variable o usar directamente.</p><p>Sin valor de retorno, la funcion ejecuta su codigo pero no da nada de vuelta (como un comando que solo imprime).</p>`
-      }
+      { title: "Que es una Funcion?", dialogo: `<p>Una <strong>funcion</strong> es un bloque de codigo reutilizable que hace una tarea especifica. Es como crear tu propio comando.</p><p>Ejemplo: En vez de escribir 10 lineas de codigo para calcular promedio cada vez que lo necesitas, creas una funcion 'calcular_promedio' y la usas donde quieras con una sola linea.</p>` },
+      { title: "Parametros y Argumentos", dialogo: `<p>Las funciones pueden recibir datos de entrada llamados <strong>parametros</strong>:</p><ul><li><strong>Parametro:</strong> El nombre del dato que la funcion espera (ej: 'nombre', 'edad')</li><li><strong>Argumento:</strong> El valor real que le pasas cuando la llamas (ej: 'Ana', 25)</li></ul><p>Puedes tener funciones con 0, 1, 2 o mas parametros. Sin parametros, la funcion siempre hara lo mismo. Con parametros, se adapta a los datos que recibe.</p>` },
+      { title: "Valor de Retorno", dialogo: `<p>Las funciones no solo ejecutan codigo, sino que pueden <strong>devolver un resultado</strong>:</p><p>La funcion 'calcular_promedio' recibe una lista de notas y DEVUELVE el promedio. Ese resultado se puede guardar en una variable o usar directamente.</p><p>Sin valor de retorno, la funcion ejecuta su codigo pero no da nada de vuelta (como un comando que solo imprime).</p>` }
     ],
     quiz: [
-      { type: "multiple-choice", question: "Para que sirve una funcion?", options: ["Para guardar datos", "Para crear bloques de codigo reutilizables", "Para borrar archivos", "Para mostrar colores"], answer: "Para crear bloques de codigo reutilizables" },
-      { type: "multiple-choice", question: "Que es un parametro?", options: ["El resultado de una funcion", "Un dato de entrada que recibe la funcion", "Un error en el codigo", "Un tipo de bucle"], answer: "Un dato de entrada que recibe la funcion" },
-      { type: "multiple-choice", question: "Que es un valor de retorno?", options: ["Lo que la funcion DEVUELVE despues de ejecutarse", "El nombre de la funcion", "Un parametro extra", "Un error"], answer: "Lo que la funcion DEVUELVE despues de ejecutarse" }
+      { question: "Para que sirve una funcion?", options: ["Para guardar datos", "Para crear bloques de codigo reutilizables", "Para borrar archivos", "Para mostrar colores"], answer: "Para crear bloques de codigo reutilizables" },
+      { question: "Que es un parametro?", options: ["El resultado de una funcion", "Un dato de entrada que recibe la funcion", "Un error en el codigo", "Un tipo de bucle"], answer: "Un dato de entrada que recibe la funcion" },
+      { question: "Que es un valor de retorno?", options: ["Lo que la funcion DEVUELVE despues de ejecutarse", "El nombre de la funcion", "Un parametro extra", "Un error"], answer: "Lo que la funcion DEVUELVE despues de ejecutarse" }
     ]
   },
   {
     title: "Listas y Colecciones",
     lesson: [
-      {
-        title: "Que es una Lista?",
-        dialogo: `<p>Una <strong>lista</strong> es una coleccion ordenada de elementos. Piensa en ella como una fila de cajas numeradas empezando desde 0.</p><p>Ejemplo: lista de compras [leche, pan, huevos]. El primer elemento (indice 0) es 'leche', el segundo (indice 1) es 'pan', y asi sucesivamente.</p>`
-      },
-      {
-        title: "Operaciones con Listas",
-        dialogo: `<p>Con las listas puedes hacer muchas operaciones:</p><ul><li><strong>Agregar:</strong> Anadir un elemento al final de la lista</li><li><strong>Eliminar:</strong> Quitar un elemento por su posicion o valor</li><li><strong>Acceder:</strong> Obtener un elemento por su indice</li><li><strong>Modificar:</strong> Cambiar el valor de un elemento en una posicion</li><li><strong>Buscar:</strong> Verificar si un elemento existe en la lista</li></ul>`
-      },
-      {
-        title: "Recorrer una Lista",
-        dialogo: `<p>Para procesar todos los elementos de una lista, la <strong>recorremos</strong> con un bucle FOR:</p><p>PARA CADA elemento en la lista, haz algo con ese elemento. Esto nos permite procesar 10, 100 o 10000 elementos con el mismo codigo.</p><p>Patron comun: el <strong>acumulador</strong> - recorrer una lista sumando o contando elementos para obtener un total.</p>`
-      }
+      { title: "Que es una Lista?", dialogo: `<p>Una <strong>lista</strong> es una coleccion ordenada de elementos. Piensa en ella como una fila de cajas numeradas empezando desde 0.</p><p>Ejemplo: lista de compras [leche, pan, huevos]. El primer elemento (indice 0) es 'leche', el segundo (indice 1) es 'pan', y asi sucesivamente.</p>` },
+      { title: "Operaciones con Listas", dialogo: `<p>Con las listas puedes hacer muchas operaciones:</p><ul><li><strong>Agregar:</strong> Anadir un elemento al final de la lista</li><li><strong>Eliminar:</strong> Quitar un elemento por su posicion o valor</li><li><strong>Acceder:</strong> Obtener un elemento por su indice</li><li><strong>Modificar:</strong> Cambiar el valor de un elemento en una posicion</li><li><strong>Buscar:</strong> Verificar si un elemento existe en la lista</li></ul>` },
+      { title: "Recorrer una Lista", dialogo: `<p>Para procesar todos los elementos de una lista, la <strong>recorremos</strong> con un bucle FOR:</p><p>PARA CADA elemento en la lista, haz algo con ese elemento. Esto nos permite procesar 10, 100 o 10000 elementos con el mismo codigo.</p><p>Patron comun: el <strong>acumulador</strong> - recorrer una lista sumando o contando elementos para obtener un total.</p>` }
     ],
     quiz: [
-      { type: "multiple-choice", question: "En una lista [A, B, C], cual es el indice de B?", options: ["0", "1", "2", "3"], answer: "1" },
-      { type: "multiple-choice", question: "Que significa recorrer una lista?", options: ["Borrarla", "Procesar cada elemento uno por uno", "Ordenarla alfabeticamente", "Copiarla"], answer: "Procesar cada elemento uno por uno" },
-      { type: "multiple-choice", question: "Que es un patron acumulador?", options: ["Un tipo de variable", "Recorrer una lista sumando o contando elementos", "Un error comun", "Un bucle infinito"], answer: "Recorrer una lista sumando o contando elementos" }
+      { question: "En una lista [A, B, C], cual es el indice de B?", options: ["0", "1", "2", "3"], answer: "1" },
+      { question: "Que significa recorrer una lista?", options: ["Borrarla", "Procesar cada elemento uno por uno", "Ordenarla alfabeticamente", "Copiarla"], answer: "Procesar cada elemento uno por uno" },
+      { question: "Que es un patron acumulador?", options: ["Un tipo de variable", "Recorrer una lista sumando o contando elementos", "Un error comun", "Un bucle infinito"], answer: "Recorrer una lista sumando o contando elementos" }
     ]
   },
   {
     title: "Proyecto Final: Logica Aplicada",
     lesson: [
-      {
-        title: "Resolviendo Problemas Reales",
-        dialogo: `<p>Todo lo que has aprendido se combina para resolver problemas del mundo real:</p><ol><li>Descomponer el problema en pasos pequenos (algoritmo)</li><li>Identificar que datos necesitamos (variables)</li><li>Tomar decisiones segun los datos (condicionales)</li><li>Repetir acciones cuando sea necesario (bucles)</li><li>Organizar codigo en bloques reutilizables (funciones)</li><li>Almacenar coleciones de datos (listas)</li></ol>`
-      },
-      {
-        title: "Ejemplo: Sistema de Calificaciones",
-        dialogo: `<p>Imagina crear un sistema que:</p><ol><li>Pide las notas de 5 materias (lista + bucle)</li><li>Calcula el promedio (funcion + acumulador)</li><li>Si el promedio >= 70: 'Aprobado' (condicional)</li><li>Si el promedio >= 50: 'Supletorio'</li><li>Sino: 'Reprobado'</li><li>Muestra las materias donde obtuvo menor nota (recorrer lista)</li></ol><p>Este es un ejemplo de como TODOS los conceptos trabajan juntos.</p>`
-      },
-      {
-        title: "Tu Camino como Programador",
-        dialogo: `<p>Felicidades! Has completado los fundamentos de logica de programacion. Ahora tienes las bases para aprender CUALQUIER lenguaje:</p><ul><li><strong>Python:</strong> El mas popular para principiantes y ciencia de datos</li><li><strong>JavaScript:</strong> El lenguaje de la web</li><li><strong>Ruby:</strong> Elegante y productivo</li><li><strong>SQL:</strong> Para bases de datos</li></ul><p>Los conceptos son los mismos, solo cambia la sintaxis. Ya eres un pensador logico!</p>`
-      }
+      { title: "Resolviendo Problemas Reales", dialogo: `<p>Todo lo que has aprendido se combina para resolver problemas del mundo real:</p><ol><li>Descomponer el problema en pasos pequenos (algoritmo)</li><li>Identificar que datos necesitamos (variables)</li><li>Tomar decisiones segun los datos (condicionales)</li><li>Repetir acciones cuando sea necesario (bucles)</li><li>Organizar codigo en bloques reutilizables (funciones)</li><li>Almacenar coleciones de datos (listas)</li></ol>` },
+      { title: "Ejemplo: Sistema de Calificaciones", dialogo: `<p>Imagina crear un sistema que:</p><ol><li>Pide las notas de 5 materias (lista + bucle)</li><li>Calcula el promedio (funcion + acumulador)</li><li>Si el promedio >= 70: 'Aprobado' (condicional)</li><li>Si el promedio >= 50: 'Supletorio'</li><li>Sino: 'Reprobado'</li><li>Muestra las materias donde obtuvo menor nota (recorrer lista)</li></ol><p>Este es un ejemplo de como TODOS los conceptos trabajan juntos.</p>` },
+      { title: "Tu Camino como Programador", dialogo: `<p>Felicidades! Has completado los fundamentos de logica de programacion. Ahora tienes las bases para aprender CUALQUIER lenguaje:</p><ul><li><strong>Python:</strong> El mas popular para principiantes y ciencia de datos</li><li><strong>JavaScript:</strong> El lenguaje de la web</li><li><strong>Ruby:</strong> Elegante y productivo</li><li><strong>SQL:</strong> Para bases de datos</li></ul><p>Los conceptos son los mismos, solo cambia la sintaxis. Ya eres un pensador logico!</p>` }
     ],
     quiz: [
-      { type: "multiple-choice", question: "Cual es el primer paso para resolver un problema?", options: ["Empezar a programar", "Descomponer el problema en pasos pequenos", "Buscar en internet", "Elegir un lenguaje"], answer: "Descomponer el problema en pasos pequenos" },
-      { type: "multiple-choice", question: "Para crear un sistema de calificaciones, que conceptos usarias?", options: ["Solo variables", "Variables, listas, condicionales, bucles y funciones", "Solo bucles", "Ninguno de los anteriores"], answer: "Variables, listas, condicionales, bucles y funciones" },
-      { type: "multiple-choice", question: "Que cambia entre lenguajes de programacion?", options: ["Los conceptos logicos", "Solo la sintaxis (como se escribe)", "La logica fundamental", "Todo cambia completamente"], answer: "Solo la sintaxis (como se escribe)" }
+      { question: "Cual es el primer paso para resolver un problema?", options: ["Empezar a programar", "Descomponer el problema en pasos pequenos", "Buscar en internet", "Elegir un lenguaje"], answer: "Descomponer el problema en pasos pequenos" },
+      { question: "Para crear un sistema de calificaciones, que conceptos usarias?", options: ["Solo variables", "Variables, listas, condicionales, bucles y funciones", "Solo bucles", "Ninguno de los anteriores"], answer: "Variables, listas, condicionales, bucles y funciones" },
+      { question: "Que cambia entre lenguajes de programacion?", options: ["Los conceptos logicos", "Solo la sintaxis (como se escribe)", "La logica fundamental", "Todo cambia completamente"], answer: "Solo la sintaxis (como se escribe)" }
     ]
   }
 ];
 
-// ─── Dictionary Data ───
+// ═══════════════════════════════════════════
+// KEYWORD DICTIONARY
+// ═══════════════════════════════════════════
 const keywordDocs = {
-  "print": { title: "Comando print()", desc: "<p>Es la funcion mas fundamental de Python. Su proposito es mostrar informacion en la terminal.</p><p>Puedes imprimir textos, variables e incluso calculos directamente separados por comas.</p>", example: "print('Hola Academia!')\nprint(5 + 10) # En consola saldra 15\nprint('Total:', 200)", ref: "Nivel 1" },
+  "print": { title: "Comando print()", desc: "<p>Es la funcion mas fundamental de Python. Su proposito es mostrar informacion en la terminal.</p>", example: "print('Hola Academia!')\nprint(5 + 10) # En consola saldra 15", ref: "Nivel 1" },
   "input": { title: "Comando input()", desc: "<p>Detiene el programa y espera que el usuario teclee algo y presione ENTER.</p><p>Cualquier entrada se registra siempre como <strong>Texto</strong>, nunca como numero.</p>", example: "poder = input('Mide tu nivel: ')\n# Si tecleas 9000 sera texto '9000'", ref: "Nivel 1" },
   "if": { title: "Bloque if (Si...)", desc: "<p>El guardia de seguridad. Evalua una condicion: si es verdadera, ejecuta el bloque indentado.</p>", example: "if energia < 20:\n    print('Tu bateria se agota')", ref: "Nivel 3" },
   "elif": { title: "Bloque elif (Sino, si...)", desc: "<p>Un if secundario. Se ejecuta si los anteriores fallaron.</p>", example: "if color == 'Rojo':\n    print('Peligro')\nelif color == 'Amarillo':\n    print('Precaucion')", ref: "Nivel 3" },
   "else": { title: "Bloque else (De lo contrario...)", desc: "<p>El plan de respaldo. Captura todo caso que rebot\u00f3 de los if.</p>", example: "if edad >= 18:\n    print('Acceso Total')\nelse:\n    print('Acceso Denegado')", ref: "Nivel 3" },
-  "while": { title: "Estructura while (Mientras...)", desc: "<p>Repite la secuencia mientras la condicion sea verdadera.</p><p>\u00a1Si olvidas cambiar la variable de control, el bucle sera infinito!</p>", example: "ciclos = 3\nwhile ciclos > 0:\n    print('Faltan:', ciclos)\n    ciclos = ciclos - 1", ref: "Nivel 4" },
+  "while": { title: "Estructura while (Mientras...)", desc: "<p>Repite la secuencia mientras la condicion sea verdadera.</p>", example: "ciclos = 3\nwhile ciclos > 0:\n    print('Faltan:', ciclos)\n    ciclos = ciclos - 1", ref: "Nivel 4" },
   "for": { title: "Estructura for (Para cada...)", desc: "<p>El bucle mas controlado. Recorre listas o textos de forma finita.</p>", example: "for persona in ['Steven', 'Kurumi']:\n    print('Te veo, ' + persona)", ref: "Nivel 5" },
   "range": { title: "Generador range()", desc: "<p>Crea una secuencia de numeros. Suele ir dentro de un for.</p>", example: "for numero in range(3):\n    print(numero) # 0, 1, 2", ref: "Nivel 5" },
   "int": { title: "Casting int()", desc: "<p>Convierte a numero entero. Elimina decimales.</p>", example: "base = int('200') # De Texto a Numero\nala = int(10.9) # Termina siendo 10", ref: "Nivel 2" },
@@ -218,72 +144,110 @@ const keywordDocs = {
   "False": { title: "Booleano False (Falso)", desc: "<p>Negacion absoluta.</p>", example: "vivo = False", ref: "Nivel 3" }
 };
 
-// ─── State ───
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
 let currentLevel = 0;
 let currentLessonStep = 0;
 let currentQuizQuestion = 0;
 let score = 0;
-let userProgress = { completedLevels: [], quizScores: {} };
-let currentQuizData = null;
-let currentQuizType = null;
-let userAnswers = {};
-let foundErrors = [];
-let lessonMainMonacoEditor = null;
+let totalXP = 0;
+let totalStars = 0;
+let userProgress = { completedLevels: [], quizScores: {}, xp: 0, stars: 0 };
+let lessonMonacoEditor = null;
 let originalLessonHTML = '';
 let tourDecorations = null;
 let monacoRequireConfigured = false;
 const COURSE_ID = 'intro';
 
-// ─── DOM References ───
+const COLORS = ['blue', 'purple', 'green', 'yellow', 'red', 'cyan', 'blue', 'purple', 'green'];
+
+// Node positions on the winding path (percentage-based for responsiveness)
+// Path: center -> left -> center -> right -> center -> left -> center -> right -> center
+const NODE_POSITIONS = [
+  { left: '50%', top: '100px' },    // L1: center
+  { left: '22%', top: '700px' },    // L2: left
+  { left: '50%', top: '1300px' },   // L3: center
+  { left: '78%', top: '1900px' },   // L4: right
+  { left: '50%', top: '2500px' },   // L5: center
+  { left: '22%', top: '3100px' },   // L6: left
+  { left: '50%', top: '3700px' },   // L7: center
+  { left: '78%', top: '4300px' },   // L8: right
+  { left: '50%', top: '4900px' },   // L9: center
+];
+
+// ═══════════════════════════════════════════
+// DOM CACHE
+// ═══════════════════════════════════════════
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
 const views = {};
 const els = {};
 
 function cacheDom() {
-  views.levelSelection = document.getElementById('view-levels');
-  views.lesson = document.getElementById('view-lesson');
-  views.quiz = document.getElementById('view-quiz');
-  views.results = document.getElementById('view-results');
+  views.map = $('#view-map');
+  views.lesson = $('#view-lesson');
+  views.quiz = $('#view-quiz');
+  views.results = $('#view-results');
 
-  els.loadingOverlay = document.getElementById('loading-overlay');
-  els.levelGrid = document.getElementById('level-grid');
-  els.progressRingFill = document.getElementById('ring-fill');
-  els.progressPercent = document.getElementById('ring-percent');
-  els.progressCompleted = document.getElementById('progress-completed');
-  els.lessonTitle = document.getElementById('lesson-title');
-  els.lessonContent = document.getElementById('lesson-content');
-  els.lessonCode = document.getElementById('lesson-code');
-  els.lessonCodeFilename = document.getElementById('lesson-code-filename');
-  els.monacoContainer = document.getElementById('monaco-container');
-  els.lessonProgress = document.getElementById('lesson-progress-fill');
-  els.lessonStep = document.getElementById('lesson-step');
-  els.prevBtn = document.getElementById('prev-btn');
-  els.nextBtn = document.getElementById('next-btn');
-  els.quizTitle = document.getElementById('quiz-title');
-  els.quizBadge = document.getElementById('quiz-badge');
-  els.quizTypeBadge = document.getElementById('quiz-type-badge');
-  els.quizQuestion = document.getElementById('quiz-question');
-  els.quizOptions = document.getElementById('quiz-options');
-  els.quizFeedback = document.getElementById('quiz-feedback');
-  els.resultsIcon = document.getElementById('results-icon');
-  els.resultsTitle = document.getElementById('results-title');
-  els.resultsScore = document.getElementById('results-score');
-  els.resultsMessage = document.getElementById('results-message');
-  els.nextLevelBtn = document.getElementById('next-level-btn');
-  els.explainBtn = document.getElementById('explain-btn');
-  els.dictContent = document.getElementById('dict-content');
+  els.loading = $('#loading-overlay');
+  els.levelNodes = $('#level-nodes');
+  els.hudXp = $('#hud-xp');
+  els.hudStars = $('#hud-stars');
+  els.hudProgressFill = $('#hud-progress-fill');
+  els.lessonTitle = $('#lesson-header-title');
+  els.lessonContent = $('#lesson-content');
+  els.lessonCode = $('#lesson-code');
+  els.lessonCodeFilename = $('#lesson-code-filename');
+  els.monacoContainer = $('#monaco-container');
+  els.lessonProgressFill = $('#lesson-progress-fill');
+  els.lessonStep = $('#lesson-step');
+  els.lessonDots = $('#lesson-dots');
+  els.prevBtn = $('#prev-btn');
+  els.nextBtn = $('#next-btn');
+  els.quizBadge = $('#quiz-badge');
+  els.quizQuestion = $('#quiz-question');
+  els.quizOptions = $('#quiz-options');
+  els.quizFeedback = $('#quiz-feedback');
+  els.resultsStars = $('#results-stars');
+  els.resultsIcon = $('#results-icon');
+  els.resultsTitle = $('#results-title');
+  els.resultsScore = $('#results-score');
+  els.resultsXp = $('#results-xp');
+  els.resultsMessage = $('#results-message');
+  els.nextLevelBtn = $('#next-level-btn');
+  els.explainBtn = $('#explain-btn');
 }
 
-// ─── Navigation ───
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
 function showView(name) {
   Object.values(views).forEach(v => { if (v) v.classList.remove('active'); });
   if (views[name]) views[name].classList.add('active');
   window.scrollTo(0, 0);
+  // Show/hide HUD elements based on view
+  const hudTop = $('#hud-top');
+  const hudBottom = $('#hud-bottom');
+  const hudProgress = $('#hud-progress-bar');
+  if (name === 'map') {
+    hudTop.style.display = '';
+    hudBottom.style.display = '';
+    hudProgress.style.display = '';
+  } else {
+    hudTop.style.display = 'none';
+    hudBottom.style.display = 'none';
+    hudProgress.style.display = 'none';
+  }
   lucide.createIcons();
 }
 
-// ─── Toast Notifications ───
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
 function showToast(message, type = 'info') {
-  const container = document.getElementById('toast-container');
+  const container = $('#toast-container');
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;
   const icons = { success: '&#10003;', error: '&#10007;', info: '&#9432;' };
@@ -295,11 +259,13 @@ function showToast(message, type = 'info') {
   }, 3000);
 }
 
-// ─── Confetti ───
+// ═══════════════════════════════════════════
+// CONFETTI
+// ═══════════════════════════════════════════
 function spawnConfetti() {
-  const container = document.getElementById('confetti-container');
+  const container = $('#confetti-container');
   const colors = ['#7aa2f7', '#bb9af7', '#9ece6a', '#f7768e', '#e0af68', '#73daca'];
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 50; i++) {
     const p = document.createElement('div');
     p.className = 'confetti-particle';
     p.style.left = Math.random() * 100 + '%';
@@ -315,57 +281,114 @@ function spawnConfetti() {
   setTimeout(() => { container.innerHTML = ''; }, 3000);
 }
 
-// ─── Progress Ring ───
-function updateProgressRing() {
-  const total = courseData.length;
-  const completed = userProgress.completedLevels ? userProgress.completedLevels.length : 0;
-  const pct = Math.round((completed / total) * 100);
-  const circumference = 283;
-  const offset = circumference - (pct / 100) * circumference;
-
-  if (els.progressRingFill) els.progressRingFill.style.strokeDashoffset = offset;
-  if (els.progressPercent) els.progressPercent.textContent = pct + '%';
-  if (els.progressCompleted) els.progressCompleted.textContent = `${completed}/${total}`;
+// ═══════════════════════════════════════════
+// XP ANIMATION
+// ═══════════════════════════════════════════
+function animateXP(from, to) {
+  const duration = 1000;
+  const start = performance.now();
+  function step(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(from + (to - from) * eased);
+    els.hudXp.textContent = current;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 }
 
-// ─── Level Selection ───
-function renderLevelSelection() {
-  if (!els.levelGrid) return;
-  els.levelGrid.innerHTML = '';
+// ═══════════════════════════════════════════
+// MAP RENDERING
+// ═══════════════════════════════════════════
+function renderMap() {
+  if (!els.levelNodes) return;
+  els.levelNodes.innerHTML = '';
 
   if (!userProgress.completedLevels) userProgress.completedLevels = [];
 
-  courseData.forEach((level, index) => {
-    const isUnlocked = index === 0 || userProgress.completedLevels.includes(index - 1);
-    const isCompleted = userProgress.completedLevels.includes(index);
+  courseData.forEach((level, i) => {
+    const isCompleted = userProgress.completedLevels.includes(i);
+    const isUnlocked = i === 0 || userProgress.completedLevels.includes(i - 1);
+    const isCurrent = isUnlocked && !isCompleted;
+    const state = isCompleted ? 'completed' : isUnlocked ? 'unlocked' : 'locked';
 
-    const card = document.createElement('div');
-    card.className = `level-card ${isUnlocked ? 'unlocked' : 'locked'} ${isCompleted ? 'completed' : ''}`;
-    card.style.animationDelay = (index * 0.08) + 's';
+    const stars = userProgress.quizScores[i] !== undefined
+      ? calcStars(userProgress.quizScores[i], level.quiz.length)
+      : 0;
 
-    const iconName = isCompleted ? 'check-circle' : isUnlocked ? 'play-circle' : 'lock';
+    const node = document.createElement('div');
+    node.className = `level-node ${state}`;
+    node.dataset.color = COLORS[i];
+    node.style.left = NODE_POSITIONS[i].left;
+    node.style.top = NODE_POSITIONS[i].top;
+    node.style.transform = 'translate(-50%, 0)';
 
-    card.innerHTML = `
-      <div class="level-icon"><i data-lucide="${iconName}"></i></div>
-      <div class="level-info">
-        <span class="level-number">Nivel ${index + 1}</span>
-        <div class="level-title">${level.title}</div>
-      </div>
-      ${isCompleted ? '<span class="level-badge">HECHO</span>' : ''}
-    `;
-
-    if (isUnlocked) {
-      card.addEventListener('click', () => startLevel(index));
+    let orbContent = `<span class="orb-num">${i + 1}</span>`;
+    if (isCompleted) {
+      orbContent += `<span class="orb-check"><i data-lucide="check" style="width:12px;height:12px;"></i></span>`;
+    }
+    if (state === 'locked') {
+      orbContent += `<span class="orb-lock"><i data-lucide="lock" style="width:16px;height:16px;"></i></span>`;
+    }
+    if (isCurrent) {
+      orbContent += `<span class="player-token">\u25B2</span>`;
     }
 
-    els.levelGrid.appendChild(card);
+    let starsHtml = '<div class="node-stars">';
+    for (let s = 0; s < 3; s++) {
+      starsHtml += `<svg class="node-star ${s < stars ? 'earned' : ''}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+    }
+    starsHtml += '</div>';
+
+    node.innerHTML = `
+      <div class="orb">${orbContent}</div>
+      <div class="node-label">${level.title.length > 30 ? level.title.substring(0, 28) + '...' : level.title}</div>
+      ${starsHtml}
+    `;
+
+    if (state === 'locked') {
+      node.addEventListener('click', () => {
+        node.style.animation = 'none';
+        node.offsetHeight; // reflow
+        node.style.animation = 'shakeCard 0.4s ease';
+        showToast('Completa el nivel anterior primero', 'error');
+      });
+    } else {
+      node.addEventListener('click', () => startLevel(i));
+    }
+
+    els.levelNodes.appendChild(node);
   });
 
-  updateProgressRing();
+  updateHUD();
   lucide.createIcons();
 }
 
-// ─── Start Level ───
+function calcStars(correctAnswers, total) {
+  const pct = (correctAnswers / total) * 100;
+  if (pct >= 100) return 3;
+  if (pct >= 75) return 2;
+  if (pct >= 50) return 1;
+  return 0;
+}
+
+// ═══════════════════════════════════════════
+// HUD UPDATE
+// ═══════════════════════════════════════════
+function updateHUD() {
+  const completed = userProgress.completedLevels ? userProgress.completedLevels.length : 0;
+  const total = courseData.length;
+  const pct = Math.round((completed / total) * 100);
+
+  els.hudXp.textContent = userProgress.xp || 0;
+  els.hudStars.textContent = userProgress.stars || 0;
+  els.hudProgressFill.style.width = pct + '%';
+}
+
+// ═══════════════════════════════════════════
+// START LEVEL
+// ═══════════════════════════════════════════
 function startLevel(levelIndex) {
   currentLevel = levelIndex;
   currentLessonStep = 0;
@@ -373,19 +396,22 @@ function startLevel(levelIndex) {
   setTimeout(() => renderLesson(), 50);
 }
 
-// ─── Render Lesson ───
+// ═══════════════════════════════════════════
+// RENDER LESSON
+// ═══════════════════════════════════════════
 function renderLesson() {
-  if (lessonMainMonacoEditor) {
-    lessonMainMonacoEditor.dispose();
-    lessonMainMonacoEditor = null;
+  if (lessonMonacoEditor) {
+    lessonMonacoEditor.dispose();
+    lessonMonacoEditor = null;
   }
 
   const levelData = courseData[currentLevel];
   const stepData = levelData.lesson[currentLessonStep];
 
-  els.lessonTitle.textContent = `Nivel ${currentLevel + 1}: ${stepData.title || 'Leccion'}`;
+  els.lessonTitle.textContent = `Nivel ${currentLevel + 1}: ${stepData.title}`;
   els.lessonContent.innerHTML = stepData.dialogo;
 
+  // Show code panel if lesson has code
   if (stepData.codigo) {
     els.lessonCode.classList.remove('hidden');
     els.lessonCodeFilename.textContent = stepData.filename || 'ejemplo.py';
@@ -396,14 +422,13 @@ function renderLesson() {
         els.explainBtn.onclick = () => startLessonTour(stepData.tourSteps);
       } else {
         els.explainBtn.classList.remove('visible');
-        els.explainBtn.onclick = null;
       }
     }
 
     setTimeout(() => {
       if (els.monacoContainer) {
         ensureMonacoLoaded(() => {
-          lessonMainMonacoEditor = monaco.editor.create(els.monacoContainer, {
+          lessonMonacoEditor = monaco.editor.create(els.monacoContainer, {
             value: stepData.codigo.trim(),
             language: 'python',
             theme: 'vs-dark',
@@ -416,9 +441,9 @@ function renderLesson() {
             automaticLayout: true
           });
 
-          lessonMainMonacoEditor.onMouseDown(function(e) {
+          lessonMonacoEditor.onMouseDown(function(e) {
             if (e.target.type === monaco.editor.MouseTargetType.CONTENT_TEXT) {
-              var word = lessonMainMonacoEditor.getModel().getWordAtPosition(e.target.position);
+              var word = lessonMonacoEditor.getModel().getWordAtPosition(e.target.position);
               if (word) showKeywordTooltip(word.word, e.target.position.lineNumber);
             }
           });
@@ -429,21 +454,33 @@ function renderLesson() {
     els.lessonCode.classList.add('hidden');
   }
 
+  // Progress
   const progress = ((currentLessonStep + 1) / levelData.lesson.length) * 100;
-  els.lessonProgress.style.width = progress + '%';
+  els.lessonProgressFill.style.width = progress + '%';
   els.lessonStep.textContent = `${currentLessonStep + 1} / ${levelData.lesson.length}`;
-  els.prevBtn.disabled = currentLessonStep === 0;
 
+  // Dots
+  els.lessonDots.innerHTML = '';
+  for (let i = 0; i < levelData.lesson.length; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'lesson-dot' + (i === currentLessonStep ? ' active' : i < currentLessonStep ? ' done' : '');
+    els.lessonDots.appendChild(dot);
+  }
+
+  // Buttons
+  els.prevBtn.disabled = currentLessonStep === 0;
   if (currentLessonStep === levelData.lesson.length - 1) {
-    els.nextBtn.innerHTML = 'Iniciar Quiz <i data-lucide="zap"></i>';
+    els.nextBtn.innerHTML = 'Iniciar Quiz <i data-lucide="zap" style="width:16px;height:16px;"></i>';
   } else {
-    els.nextBtn.innerHTML = 'Siguiente <i data-lucide="arrow-right"></i>';
+    els.nextBtn.innerHTML = 'Siguiente <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>';
   }
 
   lucide.createIcons();
 }
 
-// ─── Monaco Loader ───
+// ═══════════════════════════════════════════
+// MONACO LOADER
+// ═══════════════════════════════════════════
 function ensureMonacoLoaded(callback) {
   if (window.monaco) return callback();
   if (!monacoRequireConfigured) {
@@ -456,7 +493,9 @@ function ensureMonacoLoaded(callback) {
   });
 }
 
-// ─── Dictionary Tooltip ───
+// ═══════════════════════════════════════════
+// KEYWORD TOOLTIP
+// ═══════════════════════════════════════════
 function showKeywordTooltip(word, posLine) {
   const doc = keywordDocs[word];
   if (!doc) return;
@@ -465,14 +504,14 @@ function showKeywordTooltip(word, posLine) {
     originalLessonHTML = els.lessonContent.innerHTML;
   }
 
-  if (lessonMainMonacoEditor && posLine) {
+  if (lessonMonacoEditor && posLine) {
     const decorations = [{
       range: new monaco.Range(posLine, 1, posLine, 1),
       options: { isWholeLine: true, className: 'lineHighlight' }
     }];
-    if (!tourDecorations) tourDecorations = lessonMainMonacoEditor.createDecorationsCollection();
+    if (!tourDecorations) tourDecorations = lessonMonacoEditor.createDecorationsCollection();
     tourDecorations.set(decorations);
-    lessonMainMonacoEditor.revealLineInCenter(posLine);
+    lessonMonacoEditor.revealLineInCenter(posLine);
   }
 
   els.lessonContent.style.opacity = '0';
@@ -480,7 +519,7 @@ function showKeywordTooltip(word, posLine) {
     els.lessonContent.innerHTML = `
       <div class="dict-panel">
         <button class="dict-back" onclick="restoreLessonContent()">
-          <i data-lucide="arrow-left"></i> Regresar a la Leccion
+          <i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Regresar a la Leccion
         </button>
         <div class="dict-card">
           <div class="dict-word">${word}</div>
@@ -491,7 +530,7 @@ function showKeywordTooltip(word, posLine) {
             <pre><code>${doc.example}</code></pre>
           </div>
           <div class="dict-ref">
-            <i data-lucide="map-pin" class="ref-icon"></i>
+            <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--accent);"></i>
             Visto en ${doc.ref}
           </div>
         </div>
@@ -513,11 +552,13 @@ function restoreLessonContent() {
     }, 200);
   }
 }
+window.restoreLessonContent = restoreLessonContent;
 
-// ─── Code Explanation Tour ───
+// ═══════════════════════════════════════════
+// CODE EXPLANATION TOUR
+// ═══════════════════════════════════════════
 function startLessonTour(tourSteps) {
   if (!tourSteps || tourSteps.length === 0) return;
-
   if (originalLessonHTML === '') {
     originalLessonHTML = els.lessonContent.innerHTML;
   }
@@ -526,43 +567,39 @@ function startLessonTour(tourSteps) {
 
   function renderTourStep(index) {
     if (index >= tourSteps.length) { restoreLessonContent(); return; }
-
     const step = tourSteps[index];
 
-    if (lessonMainMonacoEditor && step.line) {
+    if (lessonMonacoEditor && step.line) {
       const decorations = [{
         range: new monaco.Range(step.line, 1, step.line, 1),
         options: { isWholeLine: true, className: 'lineHighlight' }
       }];
-      if (!tourDecorations) tourDecorations = lessonMainMonacoEditor.createDecorationsCollection();
+      if (!tourDecorations) tourDecorations = lessonMonacoEditor.createDecorationsCollection();
       tourDecorations.set(decorations);
-      lessonMainMonacoEditor.revealLineInCenter(step.line);
+      lessonMonacoEditor.revealLineInCenter(step.line);
     }
 
     const btnText = index === tourSteps.length - 1 ? 'Completar' : 'Siguiente Linea';
-    const iconName = index === tourSteps.length - 1 ? 'check-circle' : 'arrow-down-circle';
 
     els.lessonContent.style.opacity = '0';
     setTimeout(() => {
       els.lessonContent.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
-          <button class="btn-secondary" onclick="restoreLessonContent()" style="font-size:0.85rem;">
-            <i data-lucide="arrow-left"></i> Volver
+          <button class="dict-back" onclick="restoreLessonContent()">
+            <i data-lucide="arrow-left" style="width:14px;height:14px;"></i> Volver
           </button>
-          <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-muted);">Paso ${index+1} de ${tourSteps.length}</span>
+          <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);">Paso ${index+1} de ${tourSteps.length}</span>
         </div>
         <div style="padding:1.5rem;border-radius:14px;border:1px solid rgba(122,162,247,0.2);background:rgba(0,0,0,0.2);box-shadow:0 8px 32px rgba(0,0,0,0.2);">
-          <h3 style="font-size:1.15rem;font-weight:700;color:var(--text-primary);margin-bottom:0.75rem;">${step.title || 'Linea ' + step.line}</h3>
-          <div style="color:var(--text-secondary);line-height:1.7;margin-bottom:1.25rem;">${step.text}</div>
+          <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:0.75rem;">${step.title || 'Linea ' + step.line}</h3>
+          <div style="color:var(--text-dim);line-height:1.7;margin-bottom:1.25rem;">${step.text}</div>
           <div style="text-align:right;">
-            <button class="btn-primary" id="tour-next-btn" style="font-size:0.85rem;">${btnText} <i data-lucide="${iconName}"></i></button>
+            <button class="btn-primary" id="tour-next-btn" style="font-size:0.85rem;">${btnText} <i data-lucide="chevron-right" style="width:14px;height:14px;"></i></button>
           </div>
         </div>
-        <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:1rem;">Haz clic en palabras clave azules en el codigo para ver el diccionario</p>
       `;
       els.lessonContent.style.opacity = '1';
       lucide.createIcons();
-
       document.getElementById('tour-next-btn').addEventListener('click', () => renderTourStep(index + 1));
     }, 150);
   }
@@ -570,65 +607,66 @@ function startLessonTour(tourSteps) {
   renderTourStep(0);
 }
 
-// ─── Quiz ───
+// ═══════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════
 function startQuiz() {
   currentQuizQuestion = 0;
   score = 0;
-  renderQuizQuestion();
   showView('quiz');
+  setTimeout(() => renderQuizQuestion(), 50);
 }
 
 function renderQuizQuestion() {
   const levelData = courseData[currentLevel];
-  const questionData = levelData.quiz[currentQuizQuestion];
-  currentQuizData = questionData;
-  currentQuizType = questionData.type;
+  const q = levelData.quiz[currentQuizQuestion];
 
-  els.quizTitle.textContent = `Quiz - Nivel ${currentLevel + 1}`;
   els.quizBadge.textContent = `${currentQuizQuestion + 1}/${levelData.quiz.length}`;
-  els.quizQuestion.textContent = questionData.question;
-  els.quizTypeBadge.textContent = 'Seleccion multiple';
-  els.quizTypeBadge.style.display = 'inline-block';
-
-  renderMultipleChoice();
+  els.quizQuestion.textContent = q.question;
+  renderQuizOptions(q);
 }
 
-function renderMultipleChoice() {
+function renderQuizOptions(q) {
   els.quizOptions.innerHTML = '';
   const letters = ['a', 'b', 'c', 'd'];
-  const shuffled = [...currentQuizData.options].sort(() => Math.random() - 0.5);
+  const shuffled = [...q.options].sort(() => Math.random() - 0.5);
 
   shuffled.forEach((opt, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'quiz-option';
-    btn.dataset.answer = opt;
-    btn.dataset.isCorrect = opt === currentQuizData.answer ? 'true' : 'false';
-    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
-    btn.addEventListener('click', () => handleQuizAnswer(btn));
-    els.quizOptions.appendChild(btn);
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.dataset.answer = opt;
+    card.dataset.isCorrect = opt === q.answer ? 'true' : 'false';
+    card.innerHTML = `
+      <div class="quiz-card-inner">
+        <span class="opt-letter">${letters[i]}</span>
+        <span class="opt-text">${opt}</span>
+      </div>
+    `;
+    card.addEventListener('click', () => handleQuizAnswer(card));
+    els.quizOptions.appendChild(card);
   });
 
   els.quizFeedback.classList.add('hidden');
 }
 
-function handleQuizAnswer(btn) {
-  const isCorrect = btn.dataset.isCorrect === 'true';
-  const allBtns = els.quizOptions.querySelectorAll('.quiz-option');
+function handleQuizAnswer(card) {
+  const isCorrect = card.dataset.isCorrect === 'true';
+  const allCards = els.quizOptions.querySelectorAll('.quiz-card');
 
-  allBtns.forEach(b => {
-    b.classList.add('disabled');
-    if (b.dataset.isCorrect === 'true') b.classList.add('correct');
+  allCards.forEach(c => {
+    c.classList.add('disabled');
+    if (c.dataset.isCorrect === 'true') c.classList.add('correct');
   });
 
   if (isCorrect) {
-    btn.classList.add('correct');
+    card.classList.add('correct');
     score++;
     els.quizFeedback.className = 'quiz-feedback correct';
-    els.quizFeedback.textContent = '\u00a1Correcto! ' + (currentQuizData.explanation || 'Buen trabajo.');
+    els.quizFeedback.textContent = '\u00a1Correcto! Buen trabajo.';
   } else {
-    btn.classList.add('incorrect');
+    card.classList.add('incorrect');
     els.quizFeedback.className = 'quiz-feedback incorrect';
-    els.quizFeedback.textContent = 'Incorrecto. ' + (currentQuizData.explanation || 'La respuesta correcta estaba resaltada.');
+    els.quizFeedback.textContent = 'Incorrecto. La respuesta correcta estaba resaltada en verde.';
   }
   els.quizFeedback.classList.remove('hidden');
 
@@ -642,49 +680,83 @@ function handleQuizAnswer(btn) {
   }, 1500);
 }
 
-// ─── Results ───
+// ═══════════════════════════════════════════
+// RESULTS
+// ═══════════════════════════════════════════
 function showResults() {
-  const totalQuestions = courseData[currentLevel].quiz.length;
-  const passed = score >= Math.ceil(totalQuestions * 0.7);
-  const pct = Math.round((score / totalQuestions) * 100);
+  const totalQ = courseData[currentLevel].quiz.length;
+  const pct = Math.round((score / totalQ) * 100);
+  const stars = calcStars(score, totalQ);
+  const xpEarned = stars === 3 ? 300 : stars === 2 ? 200 : stars === 1 ? 100 : 50;
+  const passed = score >= Math.ceil(totalQ * 0.5);
 
+  // Update progress
   if (!userProgress.quizScores) userProgress.quizScores = {};
   if (userProgress.quizScores[currentLevel] === undefined || score > userProgress.quizScores[currentLevel]) {
     userProgress.quizScores[currentLevel] = score;
-    saveProgress();
   }
 
   if (passed) {
-    els.resultsIcon.setAttribute('data-lucide', 'award');
-    els.resultsIcon.style.color = 'var(--accent-green)';
+    if (!userProgress.completedLevels.includes(currentLevel)) {
+      userProgress.completedLevels.push(currentLevel);
+    }
+    // Update stars
+    const prevStars = userProgress.quizScores[currentLevel + '_stars'] || 0;
+    if (stars > prevStars) {
+      userProgress.stars = (userProgress.stars || 0) - prevStars + stars;
+      userProgress.quizScores[currentLevel + '_stars'] = stars;
+    } else if (prevStars === 0) {
+      userProgress.stars = (userProgress.stars || 0) + stars;
+      userProgress.quizScores[currentLevel + '_stars'] = stars;
+    }
+    // Update XP
+    const prevXp = userProgress.quizScores[currentLevel + '_xp'] || 0;
+    const xpDiff = xpEarned - prevXp;
+    userProgress.xp = (userProgress.xp || 0) + xpDiff;
+    userProgress.quizScores[currentLevel + '_xp'] = xpEarned;
+  }
+
+  saveProgress();
+
+  // Render stars
+  els.resultsStars.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    svg.classList.add('results-star');
+    if (i < stars) svg.classList.add('earned');
+    svg.innerHTML = '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>';
+    els.resultsStars.appendChild(svg);
+  }
+
+  if (passed) {
+    els.resultsIcon.style.color = 'var(--yellow)';
     els.resultsTitle.textContent = '\u00a1Felicidades!';
-    els.resultsTitle.style.color = 'var(--accent-green)';
-    els.resultsMessage.textContent = 'Has aprobado el cuestionario.';
+    els.resultsTitle.style.color = 'var(--yellow)';
     els.nextLevelBtn.classList.remove('hidden');
-    markLevelCompleted(currentLevel);
     spawnConfetti();
   } else {
-    els.resultsIcon.setAttribute('data-lucide', 'refresh-cw');
-    els.resultsIcon.style.color = 'var(--accent-red)';
+    els.resultsIcon.style.color = 'var(--red)';
     els.resultsTitle.textContent = '\u00a1Intentalo de nuevo!';
-    els.resultsTitle.style.color = 'var(--accent-red)';
-    els.resultsMessage.textContent = 'Necesitas al menos 70% para aprobar.';
+    els.resultsTitle.style.color = 'var(--red)';
     els.nextLevelBtn.classList.add('hidden');
   }
 
-  els.resultsScore.textContent = `Puntuacion: ${score}/${totalQuestions} (${pct}%)`;
-  lucide.createIcons();
+  els.resultsScore.textContent = `${score}/${totalQ} respuestas correctas (${pct}%)`;
+  els.resultsXp.textContent = `+${xpEarned} XP ganados`;
+  els.resultsMessage.textContent = passed ? 'Has completado este nivel.' : 'Necesitas al menos 50% para aprobar.';
+
   showView('results');
+
+  // Animate XP in HUD
+  const oldXP = userProgress.xp - xpEarned;
+  animateXP(oldXP, userProgress.xp);
 }
 
-// ─── Firebase / LocalStorage Sync ───
-function markLevelCompleted(levelIndex) {
-  if (!userProgress.completedLevels.includes(levelIndex)) {
-    userProgress.completedLevels.push(levelIndex);
-    saveProgress();
-  }
-}
-
+// ═══════════════════════════════════════════
+// FIREBASE / LOCAL STORAGE
+// ═══════════════════════════════════════════
 async function saveProgress() {
   const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
   if (currentUser.id && window.updateCourseProgress) {
@@ -693,21 +765,28 @@ async function saveProgress() {
     localStorage.setItem('currentUser', JSON.stringify(currentUser));
     try {
       await window.updateCourseProgress(currentUser.id, 'introProgress', progressPayload);
-      showToast('Progreso guardado', 'success');
     } catch (e) {
       console.error('Error saving progress:', e);
-      showToast('Error al guardar', 'error');
     }
   }
 }
 
-// ─── Hide Loading Overlay ───
-function hideLoadingOverlay() {
-  const overlay = document.getElementById('loading-overlay');
-  if (overlay) overlay.classList.add('hidden');
+function loadLocalProgress() {
+  const saved = localStorage.getItem('introCourseProgress');
+  if (saved) {
+    try {
+      userProgress = JSON.parse(saved);
+      if (!userProgress.completedLevels) userProgress.completedLevels = [];
+      if (!userProgress.quizScores) userProgress.quizScores = {};
+    } catch (e) {
+      userProgress = { completedLevels: [], quizScores: {}, xp: 0, stars: 0 };
+    }
+  }
 }
 
-// ─── Init ───
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', async () => {
   cacheDom();
 
@@ -718,13 +797,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (e) {
     console.warn('Firebase not available, running offline');
     loadLocalProgress();
-    renderLevelSelection();
-    showView('levelSelection');
-    hideLoadingOverlay();
+    renderMap();
+    showView('map');
+    if (els.loading) els.loading.classList.add('hidden');
     return;
   }
 
-  const { showLoading, hideLoading: fbHideLoading, checkConnection, getUserFromFirestore } = firebaseTools;
+  const { showLoading, hideLoading: fbHideLoading, getUserFromFirestore } = firebaseTools;
 
   const localSession = JSON.parse(localStorage.getItem('currentUser'));
   if (!localSession || !localSession.id) {
@@ -751,17 +830,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         userProgress = user.introProgress;
         if (!userProgress.completedLevels) userProgress.completedLevels = [];
         if (!userProgress.quizScores) userProgress.quizScores = {};
+        if (!userProgress.xp) userProgress.xp = 0;
+        if (!userProgress.stars) userProgress.stars = 0;
       } else {
-        userProgress = { completedLevels: [], quizScores: {} };
+        userProgress = { completedLevels: [], quizScores: {}, xp: 0, stars: 0 };
       }
 
       localStorage.setItem('currentUser', JSON.stringify(firestoreUser));
     }
 
-    renderLevelSelection();
-    showView('levelSelection');
+    renderMap();
+    showView('map');
     if (fbHideLoading) fbHideLoading();
-    hideLoadingOverlay();
+    if (els.loading) els.loading.classList.add('hidden');
 
     try {
       const ach = await import('../assets/js/achievements.js');
@@ -771,24 +852,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (e) {
     console.error('Init error:', e);
     loadLocalProgress();
-    renderLevelSelection();
-    showView('levelSelection');
+    renderMap();
+    showView('map');
     if (fbHideLoading) fbHideLoading();
-    hideLoadingOverlay();
+    if (els.loading) els.loading.classList.add('hidden');
   }
 });
 
-function loadLocalProgress() {
-  const saved = localStorage.getItem('introCourseProgress');
-  if (saved) {
-    try { userProgress = JSON.parse(saved); } catch (e) {
-      userProgress = { completedLevels: [], quizScores: {} };
-    }
-  }
-}
-
-// ─── Event Listeners ───
+// ═══════════════════════════════════════════
+// EVENT LISTENERS
+// ═══════════════════════════════════════════
 document.addEventListener('click', (e) => {
+  // Lesson navigation
   if (e.target.closest('#prev-btn')) {
     if (currentLessonStep > 0) { currentLessonStep--; renderLesson(); }
   }
@@ -800,9 +875,13 @@ document.addEventListener('click', (e) => {
       startQuiz();
     }
   }
-  if (e.target.closest('#close-lesson-btn')) {
-    renderLevelSelection();
-    showView('levelSelection');
+  if (e.target.closest('#lesson-close')) {
+    renderMap();
+    showView('map');
+  }
+  if (e.target.closest('#quiz-close')) {
+    renderMap();
+    showView('map');
   }
   if (e.target.closest('#retry-btn')) {
     startLevel(currentLevel);
@@ -811,8 +890,18 @@ document.addEventListener('click', (e) => {
     if (currentLevel + 1 < courseData.length) {
       startLevel(currentLevel + 1);
     } else {
-      renderLevelSelection();
-      showView('levelSelection');
+      renderMap();
+      showView('map');
+    }
+  }
+  // Tab bar
+  if (e.target.closest('.tab-btn')) {
+    const tab = e.target.closest('.tab-btn');
+    $$('.tab-btn').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    if (tab.dataset.tab === 'map') {
+      renderMap();
+      showView('map');
     }
   }
 });
