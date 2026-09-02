@@ -3809,7 +3809,8 @@ function restoreLessonContent() {
 function showKeywordTooltip(word, posLine) {
     // Use global dictionary for the correct course language
     const langDict = (window.globalDictionary && window.globalDictionary['web']) || {};
-    const doc = langDict[word] || (typeof keywordDocs !== 'undefined' ? keywordDocs[word] : null);
+    const localDocs = (typeof keywordDocs !== 'undefined') ? keywordDocs : {};
+const doc = localDocs[word] || langDict[word];
     if (!doc) return; 
 
     const contentDiv = document.getElementById('lesson-content');

@@ -1176,11 +1176,11 @@
                 const user = users.find(u => u.id === userId || u.name === userId);
                 if (!user || !user.id) throw new Error('Usuario no encontrado');
 
-                const courses = ['webProgress', 'pythonProgress', 'rubyProgress', 'databaseProgress'];
+                const courses = ['webProgress', 'pythonProgress', 'rubyProgress', 'databaseProgress', 'introProgress'];
                 courses.forEach(course => {
                     if (!user[course]) user[course] = {};
-                    user[course].unlockedLevel = 21; 
-                    user[course].completedLevels = Array.from({length: 20}, (_, i) => i);
+                    user[course].unlockedLevel = course === 'introProgress' ? 10 : 21; 
+                    user[course].completedLevels = Array.from({length: course === 'introProgress' ? 9 : 20}, (_, i) => i);
                 });
                 
                 await syncUserToFirestore(user);

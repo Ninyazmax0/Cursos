@@ -526,7 +526,8 @@
                 url: "desafios_hub.html", 
                 color: "bg-pink-500/20",
                 iconColor: "text-pink-400",
-                key: "arcadia"
+                key: "arcadia",
+                totalLevels: 0
             },
             intro: { 
                 title: "Introducción a la Programación", 
@@ -535,7 +536,8 @@
                 url: "intro_course.html", 
                 color: "bg-purple-500/20",
                 iconColor: "text-purple-400",
-                key: "intro"
+                key: "intro",
+                totalLevels: 9
             },
             web: { 
                 title: "Desarrollo Web", 
@@ -544,7 +546,8 @@
                 url: "web_course.html", 
                 color: "bg-blue-500/20",
                 iconColor: "text-blue-400",
-                key: "web"
+                key: "web",
+                totalLevels: 20
             },
             python: { 
                 title: "Python", 
@@ -553,7 +556,8 @@
                 url: "python_course.html", 
                 color: "bg-yellow-500/20",
                 iconColor: "text-yellow-400",
-                key: "python"
+                key: "python",
+                totalLevels: 20
             },
             ruby: { 
                 title: "Ruby on Rails", 
@@ -562,7 +566,8 @@
                 url: "ruby_course.html", 
                 color: "bg-red-500/20",
                 iconColor: "text-red-400",
-                key: "ruby"
+                key: "ruby",
+                totalLevels: 20
             },
             db: { 
                 title: "Bases de Datos", 
@@ -571,7 +576,8 @@
                 url: "database_course.html", 
                 color: "bg-green-500/20",
                 iconColor: "text-green-400",
-                key: "db"
+                key: "db",
+                totalLevels: 20
             }
         };
 
@@ -705,7 +711,7 @@
                 
                 // Count completed levels
                 let completedCount = progressObj.completedLevels ? progressObj.completedLevels.length : 0;
-                const totalLevels = 20;
+                const totalLevels = course.totalLevels || 20;
                 
                 if (completedCount > totalLevels) completedCount = totalLevels;
                 
