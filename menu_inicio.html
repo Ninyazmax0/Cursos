@@ -174,6 +174,7 @@
             padding: 2rem;
             transition: all 0.3s;
             position: relative;
+            z-index: 1;
             overflow: hidden;
         }
 
@@ -596,19 +597,26 @@
                     return;
                 }
                 
-                localStorage.setItem('currentUser', JSON.stringify(freshUser));
+                // Apply Admin Privileges for Founders
+                const { applyAdminPrivileges } = await import('./assets/js/predefined-profiles.js');
+                const privilegedUser = applyAdminPrivileges(freshUser, localSession.id);
                 
-                renderUserProfile(freshUser);
-                renderCourses(freshUser);
+                localStorage.setItem('currentUser', JSON.stringify(privilegedUser));
+                
+                renderUserProfile(privilegedUser);
+                renderCourses(privilegedUser);
                 startRealTimeUpdates();
                 startUnreadMessagesListener(freshUser.id);
 
                 document.getElementById('loading-overlay').style.display = 'none';
                 document.getElementById('app-container').classList.remove('hidden');
                 
-                // Achievements
+                // Achievements Audit
                 if (window.checkAchievement) {
                     setTimeout(() => window.checkAchievement('first_login'), 1000);
+                }
+                if (window.auditUserAchievements) {
+                    setTimeout(() => window.auditUserAchievements(), 1500);
                 }
 
                 // Logout
@@ -977,6 +985,10 @@
                 preview.style.backgroundImage = `url('${window.backgroundManager.getCustomBackground()}')`;
             } else {
                 const isDark = document.documentElement.classList.contains('dark');
+                window.DEFAULT_BACKGROUNDS = window.DEFAULT_BACKGROUNDS || {
+                    dark: 'https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif',
+                    light: 'https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif'
+                };
                 const defaultBg = isDark ? window.DEFAULT_BACKGROUNDS.dark : window.DEFAULT_BACKGROUNDS.light;
                 preview.style.backgroundImage = `url('${defaultBg}')`;
             }

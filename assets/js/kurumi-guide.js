@@ -92,7 +92,7 @@ export function initKurumiGuide(force = false) {
     const overlay = document.createElement('div');
     overlay.id = 'guide-overlay';
     overlay.style.cssText = `
-        position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999;
+        position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2147483646;
         opacity: 0; transition: opacity 0.3s; pointer-events: auto;
     `;
 
@@ -125,7 +125,7 @@ export function initKurumiGuide(force = false) {
             width: 380px;
             max-width: 90vw;
             box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            z-index: 10000;
+            z-index: 2147483647;
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -203,7 +203,7 @@ export function initKurumiGuide(force = false) {
         /* Highlight Logic */
         .guide-highlight {
             position: relative;
-            z-index: 10001 !important;
+            z-index: 2147483647 !important;
             box-shadow: 0 0 0 2px #3b82f6, 0 0 0 4px rgba(59, 130, 246, 0.3) !important;
             border-radius: 6px;
             background: #1f2937; /* Ensure readability against dark overlay if transparent */

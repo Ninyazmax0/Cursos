@@ -61,6 +61,7 @@
         .background-night { background-image: url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif'); }
         .dark .background-night { opacity: 1; }
         .background-day { opacity: 1; }
+        .dark .background-day { opacity: 0; }
 
         /* ========== CONTENT BOX ========== */
         .content-box {
@@ -505,6 +506,16 @@
         @keyframes spin { 
             to { transform: rotate(360deg); } 
         }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
     </style>
 </head>
 <body>
@@ -770,15 +781,20 @@
                 
                 let htmlTemplate = game.template;
                 Object.keys(game.holes).forEach(holeKey => {
-                    htmlTemplate = htmlTemplate.replace(`{${holeKey}}`, `<span class="hole" data-hole="${holeKey}">___</span>`);
+                    htmlTemplate = htmlTemplate.replaceAll(`{${holeKey}}`, `<span class="hole" data-hole="${holeKey}">___</span>`);
                 });
                 
                 htmlTemplate = htmlTemplate.replace(/\n/g, '<br>').replace(/    /g, '&nbsp;&nbsp;&nbsp;&nbsp;');
                 codeArea.innerHTML = htmlTemplate;
                 
-                toolsList.innerHTML = game.tools.map(tool => 
-                    `<button class="tool-btn" data-tool="${tool}" onclick="selectTool('${tool}')">${tool}</button>`
-                ).join('');
+                toolsList.innerHTML = game.tools.map(tool => {
+                    const safeTool = tool.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                    return `<button class="tool-btn" data-tool="${safeTool}">${tool}</button>`;
+                }).join('');
+                
+                document.querySelectorAll('.tool-btn').forEach(btn => {
+                    btn.onclick = () => selectTool(btn.getAttribute('data-tool'));
+                });
                 
                 document.querySelectorAll('.hole').forEach(el => {
                     el.onclick = () => {
@@ -825,26 +841,71 @@
             lucide.createIcons();
         };
 
+        function showToastGlobal(message, type = 'info') {
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-green-600 border-green-500',
+                error: 'bg-red-600 border-red-500', 
+                warning: 'bg-yellow-600 border-yellow-500',
+                info: 'bg-blue-600 border-blue-500'
+            };
+            toast.className = `fixed top-6 right-6 ${colors[type] || colors.info} text-white px-4 py-2 rounded-lg shadow-xl flex items-center gap-2 text-sm font-medium z-[9999]`;
+            toast.style.animation = 'panelFade 0.3s ease forwards';
+            toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle' : type === 'error' ? 'x-circle' : type === 'warning' ? 'alert-triangle' : 'info'}" class="w-4 h-4"></i> ${message}`;
+            document.body.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+
         window.selectTool = (tool) => {
-            if (!activeHole) return;
-            
-            document.querySelectorAll('.tool-btn').forEach(e => e.classList.remove('selected'));
-            event.target.classList.add('selected');
+            if (!activeHole) {
+                showToastGlobal('Selecciona un hueco primero', 'warning');
+                return;
+            }
             
             userState.holes[activeHole] = tool;
             
             const holeEl = document.querySelector(`.hole[data-hole="${activeHole}"]`);
-            holeEl.innerText = tool;
-            holeEl.classList.remove('active');
-            holeEl.classList.add('filled');
+            const toolBtn = Array.from(document.querySelectorAll('.tool-btn')).find(btn => btn.getAttribute('data-tool') === tool);
+            
+            if (holeEl) {
+                holeEl.innerText = tool;
+                holeEl.classList.remove('active');
+                holeEl.classList.add('filled');
+                
+                holeEl.style.transform = 'scale(1.1)';
+                holeEl.style.boxShadow = '0 0 20px rgba(158, 206, 106, 0.5)';
+                setTimeout(() => {
+                    holeEl.style.transform = '';
+                    holeEl.style.boxShadow = '';
+                }, 300);
+            }
+            
+            if (toolBtn) {
+                toolBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => toolBtn.style.transform = '', 150);
+            }
+            
             activeHole = null;
             
-            document.querySelectorAll('.tool-btn').forEach(e => e.classList.remove('selected'));
+            showToastGlobal(`"${tool}" agregado`, 'success');
+            lucide.createIcons();
         };
 
         window.evaluateGame = async () => {
-            if (currentLevel.type === 'bug_hunter' && userState.bug_line === null) return;
-            if (currentLevel.type === 'output' && userState.selected_option === undefined) return;
+            if (currentLevel.type === 'bug_hunter' && userState.bug_line === null) {
+                showToastGlobal('Selecciona una línea de código primero.', 'warning');
+                return;
+            }
+            if (currentLevel.type === 'output' && userState.selected_option === undefined) {
+                showToastGlobal('Selecciona una respuesta primero.', 'warning');
+                return;
+            }
             
             attempts++;
             document.getElementById('game-attempts').innerText = attempts;
@@ -863,13 +924,22 @@
                 isCorrect = (userState.selected_option === currentLevel.solution);
                 
                 document.querySelectorAll('.output-option').forEach((btn, idx) => {
-                    btn.disabled = true;
-                    if (idx === currentLevel.solution) {
-                        btn.classList.add('correct');
-                        btn.querySelector('span').textContent = '✓';
-                    } else if (idx === userState.selected_option && !isCorrect) {
-                        btn.classList.add('incorrect');
-                        btn.querySelector('span').textContent = '✗';
+                    if (isCorrect) {
+                        btn.disabled = true;
+                        if (idx === currentLevel.solution) {
+                            btn.classList.add('correct');
+                            btn.querySelector('span').textContent = '✓';
+                        }
+                    } else {
+                        if (idx === userState.selected_option) {
+                            btn.classList.add('incorrect');
+                            btn.querySelector('span').textContent = '✗';
+                            setTimeout(() => {
+                                btn.classList.remove('incorrect');
+                                btn.querySelector('span').textContent = '►';
+                                userState.selected_option = undefined;
+                            }, 1500);
+                        }
                     }
                 });
             }
@@ -887,6 +957,7 @@
                     completedLevels.add(currentLevel.level);
                 }
             } else {
+                showWrongFeedback();
                 const ce = document.getElementById('code-area');
                 ce.style.borderColor = "var(--tokyo-red)";
                 setTimeout(() => ce.style.borderColor = "rgba(65, 72, 104, 0.4)", 500);
@@ -922,7 +993,46 @@
                 xpEl.parentElement.style.borderColor = "rgba(255, 158, 100, 0.3)";
             }
             
+            const btn = overlay.querySelector('.btn-success');
+            btn.innerHTML = '<i data-lucide="grid-3x3" class="w-4 h-4"></i> VOLVER AL MAPA';
+            btn.onclick = returnToGrid;
             overlay.style.display = 'flex';
+        }
+
+        function showWrongFeedback() {
+            const overlay = document.getElementById('grade-overlay');
+            overlay.style.display = 'flex';
+            const gradeEl = document.getElementById('grade-number');
+            gradeEl.innerText = '?';
+            gradeEl.style.color = "var(--tokyo-red)";
+            const wrongMessages = [
+                "¡No es correcto! Intenta de nuevo.",
+                "¡Casi! Pero esa no es la respuesta.",
+                "Intenta otra opción.",
+                "Revisa bien el código."
+            ];
+            document.getElementById('grade-feedback').innerText = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+            document.getElementById('grade-xp').innerText = "INTENTA DE NUEVO";
+            document.getElementById('grade-xp').style.color = "var(--tokyo-red)";
+            document.getElementById('grade-xp').parentElement.style.borderColor = "rgba(247, 118, 142, 0.3)";
+            const btn = overlay.querySelector('.btn-success');
+            btn.innerHTML = '<i data-lucide="rotate-ccw" class="w-4 h-4"></i> REINTENTAR';
+            btn.onclick = () => {
+                document.getElementById('grade-overlay').style.display = 'none';
+                if (currentLevel.type === 'output') {
+                    document.querySelectorAll('.output-option').forEach(btn => {
+                        btn.classList.remove('correct', 'incorrect');
+                        btn.disabled = false;
+                        btn.querySelector('span').textContent = '►';
+                    });
+                    userState.selected_option = undefined;
+                }
+                if (currentLevel.type === 'bug_hunter') {
+                    document.querySelectorAll('.bug-line').forEach(el => el.classList.remove('selected'));
+                    userState.bug_line = null;
+                }
+            };
+            lucide.createIcons();
         }
 
         window.returnToGrid = async () => {

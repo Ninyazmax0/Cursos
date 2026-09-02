@@ -13,12 +13,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <!-- Firebase SDK (Eliminado - usando assets/js/firebase-config.js) -->
-</head>
-
     <link rel="stylesheet" href="assets/css/theme.css">
     <script type="module" src="assets/js/ui-utils.js"></script>
-
-    /* --- CONTENEDOR PRINCIPAL MEJORADO --- */
+    <style>
+        /* --- CONTENEDOR PRINCIPAL MEJORADO --- */
     .content-box {
         background-color: rgba(36, 40, 59, 0.85); /* Semi-transparente para ver el fondo */
         border: 1px solid var(--border);
@@ -180,6 +178,7 @@
         color: white;
     }
 </style>
+</head>
 
 <body>
     <!-- Capas de Fondo -->
@@ -202,8 +201,9 @@
         <!-- Panel de Login Admin -->
         <div id="admin-login-panel" class="panel active">
             <h1 class="main-title mt-8">Panel de Administrador</h1>
-            <p class="main-subtitle">Ingresa tu contraseña de administrador</p>
+            <p class="main-subtitle">Ingresa credenciales de administrador</p>
             <div class="w-full max-w-md mx-auto">
+                <input type="email" id="admin-email" placeholder="Email de Admin" class="w-full p-3 rounded-lg mb-4" style="background-color: var(--card-background); border: 1px solid var(--border); color: var(--foreground);">
                 <input type="password" id="admin-password" placeholder="Contraseña" class="w-full p-3 rounded-lg mb-4" style="background-color: var(--card-background); border: 1px solid var(--border); color: var(--foreground);">
                 <button id="admin-login-btn" class="btn-action w-full">Acceder</button>
             </div>
@@ -354,6 +354,10 @@
                             <label class="block text-sm font-medium mb-2" style="color: var(--foreground);">Avatar (URL)</label>
                             <input type="url" id="user-avatar" required class="w-full p-2 rounded" style="background-color: var(--card-background); border: 1px solid var(--border); color: var(--foreground);">
                         </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium mb-2" style="color: var(--foreground);">Email</label>
+                            <input type="email" id="user-email" class="w-full p-2 rounded" style="background-color: var(--card-background); border: 1px solid var(--border); color: var(--foreground);">
+                        </div>
                         <div class="flex gap-2 pt-4">
                             <button type="submit" class="btn-action flex-1">Guardar</button>
                             <button type="button" id="cancel-btn" class="btn-secondary flex-1">Cancelar</button>
@@ -461,21 +465,16 @@
     <script type="module">
         // Importar configuración centralizada y UI Utils
         import { showGlobalToast } from './assets/js/ui-utils.js';
-        import { listenToUsers, deleteUserFromFirestore, syncUserToFirestore, checkFirestoreConnection, db } from './assets/js/firebase-config.js';
-        import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { listenToUsers, deleteUserFromFirestore, syncUserToFirestore, checkFirestoreConnection, db, collection, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from './assets/js/firebase-config.js';
         
         // --- CLEANUP SCRIPT (Local fallbacks) ---
         (function cleanupUsers() {
             try {
                 let allUsers = JSON.parse(localStorage.getItem('allUsers') || '[]');
-                const originalLength = allUsers.length;
                 allUsers = allUsers.filter(user => {
                     const name = (user.name || '').toLowerCase();
                     return !(name.includes('airi') || name.includes('ana') || name.includes('aria'));
                 });
-                if (allUsers.length !== originalLength) {
-                    localStorage.setItem('allUsers', JSON.stringify(allUsers));
-                }
             } catch (e) { console.error(e); }
         })();
 
@@ -499,26 +498,61 @@
             updateTheme(isDark ? 'light' : 'dark');
         });
 
+        // --- PASSWORD HASHING ---
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
         // --- LÓGICA DE ADMIN ---
-        const ADMIN_PASSWORD = "admin123"; // Contraseña de Admin Panel
         let users = []; // Se llenará desde Firebase
 
-        document.getElementById('admin-login-btn').addEventListener('click', () => {
+        document.getElementById('admin-login-btn').addEventListener('click', async () => {
             const password = document.getElementById('admin-password').value;
-            if (password === ADMIN_PASSWORD) {
-                document.getElementById('admin-login-panel').classList.remove('active');
-                document.getElementById('admin-dashboard-panel').classList.add('active');
-                initDashboard();
-            } else {
-                showGlobalToast('Acceso Denegado', 'Contraseña incorrecta', 'error');
+            const email = document.getElementById('admin-email').value;
+            if (!email || !password) {
+                showGlobalToast('Campos Requeridos', 'Ingresa email y contraseña de admin.', 'error');
+                return;
+            }
+            try {
+                const adminRef = doc(db, 'admin', 'credentials');
+                const adminSnap = await getDoc(adminRef);
+                if (adminSnap.exists()) {
+                    const adminData = adminSnap.data();
+                    const inputHash = await hashPassword(password);
+                    const isLegacy = !adminData.password || adminData.password.length < 40 || !/^[a-f0-9]+$/.test(adminData.password);
+                    const validPassword = isLegacy
+                        ? password === adminData.password
+                        : inputHash === adminData.password;
+                    if (email === adminData.email && validPassword) {
+                        // Upgrade legacy password to hash
+                        if (isLegacy && adminData.password) {
+                            await updateDoc(adminRef, { password: inputHash });
+                        }
+                        document.getElementById('admin-login-panel').classList.remove('active');
+                        document.getElementById('admin-dashboard-panel').classList.add('active');
+                        initDashboard();
+                    } else {
+                        showGlobalToast('Acceso Denegado', 'Credenciales incorrectas', 'error');
+                    }
+                } else {
+                    showGlobalToast('Error', 'No hay admin configurado en Firestore.', 'error');
+                }
+            } catch (e) {
+                showGlobalToast('Error', 'No se pudo verificar credenciales: ' + e.message, 'error');
             }
         });
 
         // Permitir login con Enter
-        document.getElementById('admin-password').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                document.getElementById('admin-login-btn').click();
-            }
+        ['admin-email', 'admin-password'].forEach(id => {
+            document.getElementById(id).addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    document.getElementById('admin-login-btn').click();
+                }
+            });
         });
 
         // --- DASHBOARD REAL-TIME ---
@@ -538,9 +572,6 @@
             listenToUsers((updatedUsers) => {
                 users = updatedUsers;
                 renderDashboard();
-                
-                // Actualizar fallback local por si acaso
-                localStorage.setItem('allUsers', JSON.stringify(users));
             });
 
             fetchActiveEvents();
@@ -549,7 +580,6 @@
         async function fetchActiveEvents() {
             const container = document.getElementById('active-events-list');
             try {
-                const { collection, getDocs, orderBy, query } = await import("https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js");
                 const q = query(collection(db, "daily_challenges"), orderBy("id", "desc"));
                 const querySnapshot = await getDocs(q);
                 
@@ -565,10 +595,10 @@
                     html += `
                         <div class="bg-tokyo-dark/50 border border-gray-800 p-3 rounded-lg flex justify-between items-center ${isToday ? 'ring-1 ring-tokyo-green/30' : ''}">
                             <div>
-                                <h4 class="text-sm font-bold text-gray-200">${data.title} ${isToday ? '<span class="text-[10px] bg-tokyo-green/20 text-tokyo-green px-1 rounded ml-1">HOY</span>' : ''}</h4>
-                                <p class="text-[10px] text-gray-500">${data.language.toUpperCase()} • Diff: ${data.difficulty}/5 • ID: ${doc.id}</p>
+                                <h4 class="text-sm font-bold text-gray-200">${escapeHtml(data.title)} ${isToday ? '<span class="text-[10px] bg-tokyo-green/20 text-tokyo-green px-1 rounded ml-1">HOY</span>' : ''}</h4>
+                                <p class="text-[10px] text-gray-500">${escapeHtml(data.language).toUpperCase()} • Diff: ${escapeHtml(data.difficulty)}/5 • ID: ${escapeHtml(doc.id)}</p>
                             </div>
-                            <button onclick="deleteEvent('${doc.id}')" class="text-tokyo-red hover:bg-tokyo-red/10 p-1 rounded transition">
+                            <button onclick="deleteEvent('${escapeHtml(doc.id)}')" class="text-tokyo-red hover:bg-tokyo-red/10 p-1 rounded transition">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -577,14 +607,13 @@
                 container.innerHTML = html;
                 lucide.createIcons();
             } catch (e) {
-                container.innerHTML = `<p class="text-xs text-red-500">Error: ${e.message}</p>`;
+                container.innerHTML = `<p class="text-xs text-red-500">Error: ${escapeHtml(e.message)}</p>`;
             }
         }
 
         window.deleteEvent = async (id) => {
             if (!confirm('¿Seguro que deseas eliminar este evento?')) return;
             try {
-                const { doc, deleteDoc } = await import("https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js");
                 await deleteDoc(doc(db, "daily_challenges", id));
                 fetchActiveEvents();
             } catch (e) { alert('Error: ' + e.message); }
@@ -721,15 +750,15 @@
                 
                 item.innerHTML = `
                     <div class="flex items-center gap-3">
-                        <img src="${sub.userAvatar || 'assets/default-avatar.png'}" class="w-10 h-10 rounded-full object-cover border border-border">
+                        <img src="${escapeHtml(sub.userAvatar) || 'https://ui-avatars.com/api/?name=User&background=random'}" class="w-10 h-10 rounded-full object-cover border border-border">
                         <div>
-                            <p class="font-bold text-sm" style="color: var(--foreground);">${sub.userName}</p>
-                            <p class="text-xs capitalize" style="color: var(--accent);">${sub.courseName} <span class="text-gray-500">• Nivel ${sub.level}</span></p>
+                            <p class="font-bold text-sm" style="color: var(--foreground);">${escapeHtml(sub.userName)}</p>
+                            <p class="text-xs capitalize" style="color: var(--accent);">${escapeHtml(sub.courseName)} <span class="text-gray-500">• Nivel ${escapeHtml(sub.level)}</span></p>
                         </div>
                     </div>
                     <div class="text-right">
-                         <span class="block text-xs font-bold ${sub.score >= 7 ? 'text-green-400' : 'text-red-400'}">Nota: ${sub.score}</span>
-                         <span class="text-xs text-gray-500">${sub.originalDate.toLocaleDateString()}</span>
+                         <span class="block text-xs font-bold ${sub.score >= 7 ? 'text-green-400' : 'text-red-400'}">Nota: ${escapeHtml(sub.score)}</span>
+                         <span class="text-xs text-gray-500">${escapeHtml(sub.originalDate.toLocaleDateString())}</span>
                     </div>
                 `;
                 item.onclick = () => window.openReviewModal(sub);
@@ -842,6 +871,7 @@
         const userIndexInput = document.getElementById('user-index');
         const userNameInput = document.getElementById('user-name');
         const userAvatarInput = document.getElementById('user-avatar');
+        const userEmailInput = document.getElementById('user-email');
         const addUserBtn = document.getElementById('add-user-btn');
         const cancelBtn = document.getElementById('cancel-btn');
 
@@ -952,12 +982,12 @@
                 }
 
                 listContainer.innerHTML = pending.map(sub => `
-                    <div class="user-item hover:border-accent cursor-pointer transition-colors" onclick="window.openReviewModal('${sub.docId}')">
+                    <div class="user-item hover:border-accent cursor-pointer transition-colors" onclick="window.openChallengeReviewModal('${escapeHtml(sub.docId)}')">
                         <div class="flex items-center gap-3">
                             <div class="w-2 h-2 rounded-full bg-yellow-400"></div>
                             <div>
-                                <p class="font-bold text-sm text-white">${sub.courseId?.toUpperCase()} - ${sub.challengeId}</p>
-                                <p class="text-xs text-gray-400">Por: ${sub.userName} • ${new Date(sub.timestamp).toLocaleDateString()}</p>
+                                <p class="font-bold text-sm text-white">${escapeHtml(sub.courseId?.toUpperCase())} - ${escapeHtml(sub.challengeId)}</p>
+                                <p class="text-xs text-gray-400">Por: ${escapeHtml(sub.userName)} • ${escapeHtml(new Date(sub.timestamp).toLocaleDateString())}</p>
                             </div>
                         </div>
                         <button class="btn-secondary text-xs px-2 py-1">Revisar</button>
@@ -975,7 +1005,7 @@
             }
         }
 
-        window.openReviewModal = (docId) => {
+        window.openChallengeReviewModal = (docId) => {
             const sub = submissions.find(s => s.docId === docId);
             if (!sub) return;
             

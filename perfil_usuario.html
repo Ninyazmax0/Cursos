@@ -150,6 +150,27 @@
             border-color: var(--accent);
             transform: translateY(-2px);
         }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: rgba(36, 40, 59, 0.8);
+            border: 1px solid rgba(65, 72, 104, 0.5);
+            color: #a9b1d6;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: rgba(122, 162, 247, 0.2);
+            border-color: var(--accent);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(122, 162, 247, 0.3);
+        }
     </style>
 </head>
 <body>
@@ -336,6 +357,13 @@
             return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
         }
 
+        function sanitizeUrl(url) {
+            if (!url) return '';
+            url = url.trim();
+            if (url.startsWith('javascript:')) return '';
+            return escapeHtml(url);
+        }
+
         function renderProfile(user) {
             // Apply Avatar Frames/Auras
             import('./assets/js/predefined-profiles.js').then(({ PROFILE_AURAS }) => {
@@ -375,11 +403,33 @@
             const socialEl = document.getElementById('user-social-links');
             if (user.socialLinks) {
                 const links = [];
-                if (user.socialLinks.github) links.push(`<a href="https://github.com/${user.socialLinks.github}" target="_blank" class="text-gray-400 hover:text-white transition"><i data-lucide="github" class="w-5 h-5"></i></a>`);
-                if (user.socialLinks.instagram) links.push(`<a href="https://instagram.com/${user.socialLinks.instagram}" target="_blank" class="text-gray-400 hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>`);
-                if (user.socialLinks.twitter) links.push(`<a href="https://twitter.com/${user.socialLinks.twitter}" target="_blank" class="text-gray-400 hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>`);
-                if (user.socialLinks.linkedin) links.push(`<a href="https://linkedin.com/in/${user.socialLinks.linkedin}" target="_blank" class="text-gray-400 hover:text-white transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>`);
-                if (user.socialLinks.website) links.push(`<a href="${user.socialLinks.website}" target="_blank" class="text-gray-400 hover:text-white transition"><i data-lucide="link" class="w-5 h-5"></i></a>`);
+                const socialConfig = [
+                    { key: 'github', icon: 'github', url: 'https://github.com/' },
+                    { key: 'instagram', icon: 'instagram', url: 'https://instagram.com/' },
+                    { key: 'twitter', icon: 'twitter', url: 'https://twitter.com/' },
+                    { key: 'linkedin', icon: 'linkedin', url: 'https://linkedin.com/in/' }
+                ];
+                socialConfig.forEach(({ key, icon, url }) => {
+                    const val = user.socialLinks[key];
+                    if (val) {
+                        let cleanVal = val.trim();
+                        // Si el usuario pegó la URL completa, extraer solo el username
+                        if (cleanVal.startsWith('http://') || cleanVal.startsWith('https://')) {
+                            try {
+                                const parsed = new URL(cleanVal);
+                                cleanVal = parsed.pathname.replace(/^\//, '').replace(/\/$/, '');
+                            } catch(e) {}
+                        }
+                        cleanVal = cleanVal.replace(/^@+/, '');
+                        if (cleanVal) {
+                            links.push(`<a href="${url}${encodeURIComponent(cleanVal)}" target="_blank" rel="noopener noreferrer" class="social-link group" title="${key}"><i data-lucide="${icon}" class="w-5 h-5"></i></a>`);
+                        }
+                    }
+                });
+                if (user.socialLinks.website) {
+                    const site = sanitizeUrl(user.socialLinks.website);
+                    if (site) links.push(`<a href="${site}" target="_blank" rel="noopener noreferrer" class="social-link group" title="website"><i data-lucide="link" class="w-5 h-5"></i></a>`);
+                }
                 socialEl.innerHTML = links.join('');
             } else {
                 socialEl.innerHTML = '';
@@ -542,8 +592,8 @@
             }
             
             const { openEditProfileModal, initializeModalTags } = await import('./assets/js/profile-editor.js');
-            initializeModalTags(currentUser.tags || []);
             openEditProfileModal(currentUser);
+            initializeModalTags(currentUser.tags || []);
         };
 
         window.openMarcosModal = async function() {
@@ -571,11 +621,11 @@
                             <div class="grid grid-cols-2 sm:grid-cols-3 gap-6" id="marcos-grid-selection">
                                 <!-- Sin Marco -->
                                 <div onclick="selectAndEquipFrame('aura-none')" 
-                                     class="group p-4 bg-white/5 border-2 ${equippedId === 'aura-none' ? 'border-accent bg-accent/10' : 'border-transparent'} rounded-2xl flex flex-col items-center gap-3 cursor-pointer hover:bg-white/10 transition-all">
-                                    <div class="w-16 h-16 rounded-full border-2 border-dashed border-gray-600 flex items-center justify-center">
-                                        <i data-lucide="ban" class="text-gray-600"></i>
+                                     class="group p-4 bg-white/5 border-2 ${equippedId === 'aura-none' ? 'border-accent bg-accent/10 shadow-[0_0_15px_rgba(122,162,247,0.3)]' : 'border-transparent hover:border-gray-500'} rounded-2xl flex flex-col items-center gap-3 cursor-pointer hover:bg-white/10 hover:scale-[1.05] transition-all duration-300">
+                                    <div class="w-16 h-16 rounded-full border-2 border-dashed border-gray-600 flex items-center justify-center group-hover:border-accent/50 group-hover:scale-110 transition-all duration-300">
+                                        <i data-lucide="ban" class="w-6 h-6 text-gray-600 group-hover:text-accent/70 transition-colors"></i>
                                     </div>
-                                    <span class="text-xs font-bold text-gray-400">Sin Marco</span>
+                                    <span class="text-xs font-bold text-gray-400 group-hover:text-white transition-colors">Sin Marco</span>
                                 </div>
 
                                 ${PROFILE_AURAS.map(aura => {
@@ -584,11 +634,12 @@
 
                                     return `
                                         <div onclick="selectAndEquipFrame('${aura.id}')" 
-                                             class="group p-4 bg-white/5 border-2 ${equippedId === aura.id ? 'border-accent bg-accent/10' : 'border-transparent'} rounded-2xl flex flex-col items-center gap-3 cursor-pointer hover:bg-white/10 transition-all">
-                                            <div class="w-16 h-16 rounded-full flex items-center justify-center avatar-aura-container ${aura.cssClass}">
-                                                <img src="${currentUser.avatar || 'assets/default-avatar.png'}" class="w-12 h-12 rounded-full object-cover">
+                                             class="group p-4 bg-white/5 border-2 ${equippedId === aura.id ? 'border-accent bg-accent/10 shadow-[0_0_15px_rgba(122,162,247,0.3)]' : 'border-transparent hover:border-gray-500'} rounded-2xl flex flex-col items-center gap-3 cursor-pointer hover:bg-white/10 hover:scale-[1.05] transition-all duration-300">
+                                            <div class="w-16 h-16 rounded-full flex items-center justify-center avatar-aura-container ${aura.cssClass} group-hover:scale-110 transition-transform duration-300">
+                                                <img src="${currentUser.avatar || 'https://ui-avatars.com/api/?name=User&background=random'}" class="w-12 h-12 rounded-full object-cover">
                                             </div>
-                                            <span class="text-xs font-bold text-white truncate w-full text-center">${aura.name}</span>
+                                            <span class="text-xs font-bold text-white/80 group-hover:text-white transition-colors truncate w-full text-center">${aura.name}</span>
+                                            <span class="text-[10px] text-gray-500 italic opacity-0 group-hover:opacity-100 transition-opacity">${aura.rarity}</span>
                                         </div>
                                     `;
                                 }).join('')}
@@ -672,7 +723,7 @@
                                 id="new-name-input" 
                                 type="text" 
                                 placeholder="Tu nuevo nombre..." 
-                                value="${currentUser.name || ''}"
+                                value="${escapeHtml(currentUser.name || '')}"
                                 maxlength="30"
                                 class="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-purple-400 transition-colors font-medium text-lg"
                             >

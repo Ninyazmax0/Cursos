@@ -454,6 +454,12 @@
         let currentUser = null;
         let allUsers = [];
 
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
         // Initialize
         async function init() {
             const localSession = JSON.parse(localStorage.getItem('currentUser'));
@@ -530,19 +536,27 @@
                 const medals = ['🥇', '🥈', '🥉'];
                 
                 return `
-                    <div class="podium-place rank-${rank}" onclick="window.location.href='perfil_usuario.html?id=${user.id}'" style="cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                        <div class="podium-avatar avatar-aura-container ${user.equippedAura || ''}">
-                            <img src="${user.avatar || 'https://ui-avatars.com/api/?name=' + user.name}" alt="${user.name}">
+                    <div class="podium-place rank-${rank}" data-userid="${escapeHtml(user.id)}" style="cursor: pointer; transition: transform 0.2s;">
+                        <div class="podium-avatar avatar-aura-container ${escapeHtml(user.equippedAura || '')}">
+                            <img src="${escapeHtml(user.avatar || 'https://ui-avatars.com/api/?name=' + user.name)}" alt="${escapeHtml(user.name)}">
                         </div>
                         <div class="podium-card">
                             <div class="rank-badge">${rank}</div>
                             <div class="medal">${medals[i]}</div>
-                            <div class="text-white font-bold text-lg mb-1">${user.name}</div>
+                            <div class="text-white font-bold text-lg mb-1">${escapeHtml(user.name)}</div>
                             <div class="text-success font-bold text-xl">${user.totalXP.toLocaleString()} XP</div>
                         </div>
                     </div>
                 `;
             }).join('');
+
+            podium.querySelectorAll('.podium-place').forEach(el => {
+                el.addEventListener('click', () => {
+                    window.location.href = 'perfil_usuario.html?id=' + encodeURIComponent(el.dataset.userid);
+                });
+                el.addEventListener('mouseenter', () => el.style.transform = 'scale(1.05)');
+                el.addEventListener('mouseleave', () => el.style.transform = 'scale(1)');
+            });
 
             lucide.createIcons();
         }
@@ -559,19 +573,25 @@
                 const isCurrentUser = currentUser && user.id === currentUser.id;
                 
                 return `
-                    <div class="leaderboard-item ${isCurrentUser ? 'border-accent' : ''}" onclick="window.location.href='perfil_usuario.html?id=${user.id}'" style="cursor: pointer;">
+                    <div class="leaderboard-item ${isCurrentUser ? 'border-accent' : ''}" data-userid="${escapeHtml(user.id)}" style="cursor: pointer;">
                         <div class="rank-number">${rank}</div>
-                        <div class="user-avatar avatar-aura-container ${user.equippedAura || ''}">
-                            <img src="${user.avatar || 'https://ui-avatars.com/api/?name=' + user.name}" alt="${user.name}">
+                        <div class="user-avatar avatar-aura-container ${escapeHtml(user.equippedAura || '')}">
+                            <img src="${escapeHtml(user.avatar || 'https://ui-avatars.com/api/?name=' + user.name)}" alt="${escapeHtml(user.name)}">
                         </div>
                         <div class="user-info">
-                            <div class="user-name">${user.name} ${isCurrentUser ? '(Tú)' : ''}</div>
-                            <div class="user-level">${user.rank || 'Estudiante'}</div>
+                            <div class="user-name">${escapeHtml(user.name)} ${isCurrentUser ? '(Tú)' : ''}</div>
+                            <div class="user-level">${escapeHtml(user.rank || 'Estudiante')}</div>
                         </div>
                         <div class="user-xp">${user.totalXP.toLocaleString()} XP</div>
                     </div>
                 `;
             }).join('');
+
+            list.querySelectorAll('.leaderboard-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    window.location.href = 'perfil_usuario.html?id=' + encodeURIComponent(el.dataset.userid);
+                });
+            });
 
             lucide.createIcons();
         }

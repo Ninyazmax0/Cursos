@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "read": "allow"
+  },
+  "mcp": {
+    "firebase": {
+      "type": "local",
+      "command": ["npx", "firebase-tools@latest", "mcp", "--only", "firestore,auth,hosting"],
+      "cwd": "."
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "@playwright/mcp@latest"]
+    }
+  }
+}

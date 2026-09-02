@@ -56,6 +56,7 @@
         .background-night { background-image: url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif'); }
         .dark .background-night { opacity: 1; }
         .background-day { opacity: 1; }
+        .dark .background-day { opacity: 0; }
 
         /* ========== OVERLAY Y TOPBAR ========== */
         .page-wrapper {
@@ -116,6 +117,7 @@
             margin-bottom: 0.5rem;
             background: linear-gradient(135deg, #fff 0%, var(--magenta) 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .header-title p {

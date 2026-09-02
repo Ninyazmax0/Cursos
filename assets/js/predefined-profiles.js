@@ -10,7 +10,6 @@ import { collection, doc, setDoc, getDoc } from 'https://www.gstatic.com/firebas
 const STEVEN_PROFILE = {
     id: 'steven',
     name: 'Steven',
-    password: 'admin123',
     email: 'steven@statuscode418.dev',
     avatar: 'https://i.ibb.co/9HGqpf0B/Captura-de-pantalla-2025-06-21-205156.png',
     bio: 'Frontend perfectionist. Si hay un píxel fuera de lugar, no duermo hasta arreglarlo. Fundador de Status Code 418. 💙',
@@ -36,12 +35,11 @@ const STEVEN_PROFILE = {
 const AMELIA_PROFILE = {
     id: 'amelia',
     name: 'Amelia',
-    password: 'admin123',
     email: 'amelia@statuscode418.dev',
     avatar: 'https://cdn.myanimelist.net/images/characters/8/239523.jpg',
     bio: 'Backend wizard. Drama queen con 5 copias de seguridad de tus copias de seguridad. Coffee addict. Co-fundadora de Status Code 418. 💜',
-    tags: ['Backend', 'Firebase', 'Architecture', 'Coffee', 'TypeScript'],
-    socialLinks: { github: '', instagram: '', twitter: '', linkedin: '', website: '' },
+    tags: ['Backend', 'Firebase', 'Architecture', 'Coffee', 'TypeScript', 'react', 'monster'],
+    socialLinks: { github: '', instagram: '', twitter: '', linkedin: '', website: 'https://ninyazmax0.github.io/Cursos' },
     isAdmin: true,
     isOnline: false,
     rank: 'Co-Owner',
@@ -85,16 +83,55 @@ export async function initializePredefinedProfiles() {
 
         // Check Steven
         const stevenSnap = await getDoc(stevenRef);
+        let needsRestoreSteven = false;
+        
         if (!stevenSnap.exists()) {
-            console.log('✨ Inicializando perfil de Steven...');
-            await setDoc(stevenRef, { ...STEVEN_PROFILE, id: 'steven' });
+            needsRestoreSteven = true;
+        } else {
+            const data = stevenSnap.data();
+            // Si es Steven pero no tiene niveles completados o el rank es incorrecto, restaurar
+            if (!data.webProgress || (data.webProgress.completedLevels && data.webProgress.completedLevels.length === 0) || data.rank !== 'Owner') {
+                console.warn('⚠️ Perfil de Steven detectado con datos incompletos. Restaurando privilegios...');
+                needsRestoreSteven = true;
+            }
+        }
+
+        if (needsRestoreSteven) {
+            console.log('✨ Inicializando/Restaurando perfil de Steven...');
+            const existingData = stevenSnap.exists() ? stevenSnap.data() : {};
+            // Preservar la contraseña real del usuario en Firestore (nunca resetearla desde código fuente)
+            const restoreData = { ...STEVEN_PROFILE, id: 'steven' };
+            if (existingData.password) restoreData.password = existingData.password;
+            if (!stevenSnap.exists()) {
+                console.warn('⚠️ Steven no existe en Firestore todavía. Debe registrarse con su propia contraseña para obtener privilegios de Owner.');
+            }
+            await setDoc(stevenRef, restoreData);
         }
 
         // Check Amelia
         const ameliaSnap = await getDoc(ameliaRef);
+        let needsRestoreAmelia = false;
+
         if (!ameliaSnap.exists()) {
-            console.log('✨ Inicializando perfil de Amelia...');
-            await setDoc(ameliaRef, { ...AMELIA_PROFILE, id: 'amelia' });
+            needsRestoreAmelia = true;
+        } else {
+            const data = ameliaSnap.data();
+            if (!data.webProgress || (data.webProgress.completedLevels && data.webProgress.completedLevels.length === 0) || data.rank !== 'Co-Owner') {
+                console.warn('⚠️ Perfil de Amelia detectado con datos incompletos. Restaurando privilegios...');
+                needsRestoreAmelia = true;
+            }
+        }
+
+        if (needsRestoreAmelia) {
+            console.log('✨ Inicializando/Restaurando perfil de Amelia...');
+            const existingData = ameliaSnap.exists() ? ameliaSnap.data() : {};
+            // Preservar la contraseña real del usuario en Firestore (nunca resetearla desde código fuente)
+            const restoreData = { ...AMELIA_PROFILE, id: 'amelia' };
+            if (existingData.password) restoreData.password = existingData.password;
+            if (!ameliaSnap.exists()) {
+                console.warn('⚠️ Amelia no existe en Firestore todavía. Debe registrarse con su propia contraseña para obtener privilegios de Co-Owner.');
+            }
+            await setDoc(ameliaRef, restoreData);
         }
         
     } catch (e) {
@@ -178,13 +215,13 @@ export function applyAdminPrivileges(userData, username) {
 
     if (idToCheck === 'steven' || idToCheck === 'steven-founder') {
         const base = STEVEN_PROFILE;
-        // Merge but keep user password if changed
-        return { ...userData, ...base, password: userData.password || base.password, equippedAura: 'aura-founder-steven' };
+        // Merge but keep user password if changed, and preserve their selected aura
+        return { ...userData, ...base, password: userData.password || base.password, equippedAura: userData.equippedAura || base.equippedAura };
     }
     
     if (idToCheck === 'amelia' || idToCheck === 'amelia-founder') {
         const base = AMELIA_PROFILE;
-        return { ...userData, ...base, password: userData.password || base.password, equippedAura: 'aura-founder-amelia' };
+        return { ...userData, ...base, password: userData.password || base.password, equippedAura: userData.equippedAura || base.equippedAura };
     }
 
     return userData;

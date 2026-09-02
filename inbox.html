@@ -547,11 +547,11 @@
                             : '';
                         
                         chatItem.innerHTML = `
-                            <img src="${otherUser.avatar || 'https://ui-avatars.com/api/?name=' + otherUser.name}" 
+                            <img src="${escapeHtml(otherUser.avatar || 'https://ui-avatars.com/api/?name=' + otherUser.name)}" 
                                  class="chat-avatar" 
-                                 alt="${otherUser.name}">
+                                 alt="${escapeHtml(otherUser.name)}">
                             <div class="chat-info">
-                                <div class="chat-name">${otherUser.name}</div>
+                                <div class="chat-name">${escapeHtml(otherUser.name)}</div>
                                 <div class="chat-preview">${latestMessage.senderId === currentUser.id ? 'Tú: ' : ''}${escapeHtml(latestMessage.text)}</div>
                             </div>
                             <div class="chat-meta">

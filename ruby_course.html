@@ -19,7 +19,7 @@
     <script src="assets/js/dictionaries.js"></script>
     
     <!-- Monaco Editor Loader -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs/loader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.min.js"></script>
     <!-- Theme Manager -->
     <script src="assets/js/theme-manager.js"></script>
     <style>
@@ -87,6 +87,7 @@
 
      .dark .background-night { opacity: 1; }
      .background-day { opacity: 1; }
+     .dark .background-day { opacity: 0; }
 
      /* ========== CONTENEDOR PRINCIPAL GLASSMORPHISM ========== */
      .content-box {
@@ -1643,9 +1644,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             const firestoreUser = await getUserFromFirestore(localSession.id);
             if (!firestoreUser) throw new Error('Usuario no encontrado en DB.');
             
+            // Apply Admin Privileges for Founders
+            const { applyAdminPrivileges } = await import('./assets/js/predefined-profiles.js');
+            const privilegedUser = applyAdminPrivileges(firestoreUser, localSession.id);
+            
             // Sync Local State
-            if (firestoreUser.rubyProgress) {
-                userProgress = firestoreUser.rubyProgress;
+            if (privilegedUser.rubyProgress) {
+                userProgress = privilegedUser.rubyProgress;
                 // Defaults
                 if (!userProgress.completedLevels) userProgress.completedLevels = [];
                 if (!userProgress.quizScores) userProgress.quizScores = {};
@@ -1666,6 +1671,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         
         if (hideLoading) hideLoading();
+
+        // Audit achievements
+        import('./assets/js/achievements.js').then(m => {
+            setTimeout(() => m.auditUserAchievements(), 1000);
+        }).catch(() => {});
         
     } catch (e) {
         console.error(' Error Init ruby:', e);
@@ -1721,27 +1731,8 @@ function markLevelCompleted(levelIndex) {
     if (!userProgress.completedLevels.includes(levelIndex)) {
         userProgress.completedLevels.push(levelIndex);
         saveProgress();
-        showLevelUpNotification();
     }
     renderLevelSelection();
-}
-
-function showLevelUpNotification() {
-    const notification = document.createElement('div');
-    notification.id = 'level-up-notification';
-    notification.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50';
-    notification.innerHTML = `
-        <div class="bg-green-600 text-white px-6 py-4 rounded-lg shadow-xl text-center animate-bounce">
-            <div class="text-4xl mb-2">🎉</div>
-            <div class="text-xl font-bold">¡Nivel Completado!</div>
-            <div class="text-lg">+1 Nivel</div>
-        </div>
-    `;
-    document.body.appendChild(notification);
-
-    setTimeout(() => {
-        if (notification.parentNode) notification.parentNode.removeChild(notification);
-    }, 3000);
 }
 
 // ================= LÓGICA DEL TOUR EN LECCIONES =================
@@ -1753,7 +1744,7 @@ window.originalLessonHTML = ''; // Guardará el contenido original de la lecció
 function ensureMonacoLoaded(callback) {
     if (window.monaco) return callback();
     if (!window.monacoRequireConfigured) {
-        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs' }});
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs' }});
         window.monacoRequireConfigured = true;
     }
     require(['vs/editor/editor.main'], function() {
@@ -2720,8 +2711,54 @@ function showResults() {
     }
     
     lucide.createIcons();
-    switchPanel('results-panel');
+    showPanel('results');
+
+    // Show Next Level Button via course_system.js
+    if (window.showNextLevelButton) showNextLevelButton(currentLevel);
 }
+
+// ================= EVENT LISTENERS DE NAVEGACIÓN =================
+document.getElementById('next-btn').addEventListener('click', () => {
+    if (currentLessonStep < courseData[currentLevel].lesson.length - 1) {
+        currentLessonStep++;
+        renderLesson();
+    } else {
+        startQuiz();
+    }
+});
+
+document.getElementById('prev-btn').addEventListener('click', () => {
+    if (currentLessonStep > 0) {
+        currentLessonStep--;
+        renderLesson();
+    }
+});
+
+document.getElementById('close-lesson-btn').addEventListener('click', () => {
+    renderLevelSelection();
+    showPanel('levelSelection');
+});
+
+document.getElementById('retry-lesson-btn').addEventListener('click', () => startLevel(currentLevel));
+
+document.getElementById('next-level-btn').addEventListener('click', () => {
+    if (currentLevel + 1 < courseData.length) {
+        startLevel(currentLevel + 1);
+    } else {
+        renderLevelSelection();
+        showPanel('levelSelection');
+    }
+});
+
+// Theme toggle
+document.getElementById('theme-toggle').addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    const icon = document.querySelector('#theme-toggle i');
+    icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    lucide.createIcons();
+});
+
 let currentInputResolver = null;
 window.monacoEditors = {}; // Store editor instances
 let monacoRequireConfigured = false;
@@ -2799,7 +2836,7 @@ function createInteractiveConsole(codeOrBase64, containerId, isBase64 = false) {
 
     // Inicializar Monaco Editor
     if (!monacoRequireConfigured) {
-        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs' }});
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs' }});
         monacoRequireConfigured = true;
     }
     require(['vs/editor/editor.main'], function() {
@@ -2852,8 +2889,9 @@ function initializeCodeBlockMonaco() {
         block.setAttribute('data-monaco-initialized', 'true');
 
         // Detectar lenguaje
-        let language = 'python';
-        if (codeElement.className.includes('language-html')) language = 'html';
+        let language = 'ruby';
+        if (codeElement.className.includes('language-python')) language = 'python';
+        else if (codeElement.className.includes('language-html')) language = 'html';
         else if (codeElement.className.includes('language-css')) language = 'css';
         else if (codeElement.className.includes('language-javascript')) language = 'javascript';
 

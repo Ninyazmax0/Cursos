@@ -619,14 +619,15 @@
             .input-bar { padding: 0.6rem 0.75rem; }
         }
 
+        /* Hidden utility */
+        .hidden { display: none !important; }
+    </style>
+    <script>
         function toggleSidebar() {
             const sidebar = document.querySelector('.chat-sidebar');
             sidebar.classList.toggle('open');
         }
-
-        /* Hidden utility */
-        .hidden { display: none !important; }
-    </style>
+    </script>
 </head>
 <body>
     <!-- Loading Overlay -->
@@ -807,6 +808,32 @@
             const d = document.createElement('div');
             d.textContent = text;
             return d.innerHTML;
+        }
+
+        // MIME permitidos para archivos/data URIs (bloquea HTML/SVG/JS que puedan ejecutar código)
+        const SAFE_DATA_MIMES = [
+            'text/plain', 'text/csv', 'text/markdown',
+            'application/pdf', 'application/json', 'application/zip',
+            'application/msword',
+            'application/vnd.ms-excel', 'application/vnd.ms-powerpoint',
+            'image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/bmp'
+        ];
+        function isSafeImageSrc(src) {
+            const s = String(src || '');
+            if (s.startsWith('http://') || s.startsWith('https://')) return true;
+            const m = /^data:([^;,]+);/i.exec(s);
+            if (!m) return false;
+            const mime = m[1].toLowerCase();
+            return mime === 'image/png' || mime === 'image/jpeg' || mime === 'image/gif' || mime === 'image/webp' || mime === 'image/bmp';
+        }
+        function isSafeFileData(data) {
+            const s = String(data || '');
+            if (s.startsWith('http://') || s.startsWith('https://')) return true;
+            const m = /^data:([^;,]+);base64,/i.exec(s);
+            if (!m) return false;
+            const mime = m[1].toLowerCase();
+            if (mime.includes('application/vnd.openxmlformats-officedocument')) return true;
+            return SAFE_DATA_MIMES.includes(mime);
         }
 
         function formatTime(timestamp) {
@@ -1019,23 +1046,28 @@
             group.className = `msg-group ${isSent ? 'sent' : 'received'}`;
             group.dataset.msgId = msg.id;
 
-            const avatar = `<img src="${sender.avatar || `https://ui-avatars.com/api/?name=${sender.name}`}" class="msg-avatar" alt="">`;
+            const avatarSrc = sender.avatar ? escapeHtml(sender.avatar) : `https://ui-avatars.com/api/?name=${escapeHtml(sender.name)}`;
+            const avatar = `<img src="${avatarSrc}" class="msg-avatar" alt="">`;
 
             let bubbleContent = '';
 
             if (msg.deleted) {
                 bubbleContent = `<div class="msg-bubble deleted">🚫 Mensaje eliminado</div>`;
             } else if (msg.type === 'image') {
+                const fileData = String(msg.fileData || '');
+                // Solo permitir URLs http(s) o data URI de imagen segura
+                const safeImageSrc = isSafeImageSrc(fileData) ? fileData : '';
                 bubbleContent = `
-                    <img src="${msg.fileData}" class="msg-image" alt="Imagen" onclick="document.getElementById('preview-image').src=this.src;document.getElementById('image-preview-overlay').classList.add('open')">
+                    <img src="${escapeHtml(safeImageSrc)}" class="msg-image" alt="Imagen" onclick="document.getElementById('preview-image').src=this.src;document.getElementById('image-preview-overlay').classList.add('open')">
                 `;
             } else if (msg.type === 'file') {
+                const fileName = String(msg.fileName || 'descarga');
                 bubbleContent = `
                     <div class="msg-bubble">
-                        <div class="msg-file-card" onclick="downloadFile('${msg.fileData}', '${escapeHtml(msg.fileName)}')">
+                        <div class="msg-file-card">
                             <i data-lucide="file-text" class="msg-file-icon" style="width:24px;height:24px"></i>
                             <div>
-                                <div class="msg-file-name">${escapeHtml(msg.fileName)}</div>
+                                <div class="msg-file-name">${escapeHtml(fileName)}</div>
                                 <div class="msg-file-size">${formatFileSize(msg.fileSize || 0)}</div>
                             </div>
                         </div>
@@ -1046,7 +1078,7 @@
             }
 
             const deleteBtn = (isSent && !msg.deleted)
-                ? `<button class="msg-delete-btn" onclick="deleteMessage('${msg.id}')" title="Eliminar"><i data-lucide="trash-2" style="width:13px;height:13px"></i></button>`
+                ? `<button class="msg-delete-btn" onclick="deleteMessage('${escapeHtml(msg.id)}')" title="Eliminar"><i data-lucide="trash-2" style="width:13px;height:13px"></i></button>`
                 : '';
 
             group.innerHTML = `
@@ -1060,6 +1092,14 @@
                     </div>
                 </div>
             `;
+
+            // Asociar descarga de archivos de forma segura (sin onclick inline)
+            const fileCard = group.querySelector('.msg-file-card');
+            if (fileCard && msg.type === 'file') {
+                const fileData = msg.fileData;
+                const fileName = String(msg.fileName || 'descarga');
+                fileCard.addEventListener('click', () => downloadFile(fileData, fileName));
+            }
 
             return group;
         }
@@ -1180,9 +1220,13 @@
 
         // Download file
         window.downloadFile = function(base64Data, fileName) {
+            if (!isSafeFileData(base64Data)) {
+                showGlobalToast('Archivo bloqueado', 'Este tipo de archivo no se puede descargar.', 'error');
+                return;
+            }
             const link = document.createElement('a');
             link.href = base64Data;
-            link.download = fileName;
+            link.download = fileName || 'descarga';
             link.click();
         };
 

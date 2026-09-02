@@ -64,12 +64,12 @@ function showNextLevelButton(currentLevelIndex) {
         
         // Disparar logro de curso maestro al ver este boton 
         try {
-            if (window.COURSE_ID) {
+            if (typeof COURSE_ID !== 'undefined') {
                 import('./achievements.js').then(m => {
-                    if (window.COURSE_ID === 'python') m.checkAchievement('python_master');
-                    if (window.COURSE_ID === 'ruby') m.checkAchievement('ruby_master');
-                    if (window.COURSE_ID === 'web') m.checkAchievement('web_master');
-                    if (window.COURSE_ID === 'database') m.checkAchievement('db_master');
+                    if (COURSE_ID === 'python') m.checkAchievement('python_master');
+                    if (COURSE_ID === 'ruby') m.checkAchievement('ruby_master');
+                    if (COURSE_ID === 'web') m.checkAchievement('web_master');
+                    if (COURSE_ID === 'database') m.checkAchievement('db_master');
                 });
             }
         } catch(e){}
@@ -81,9 +81,9 @@ function showNextLevelButton(currentLevelIndex) {
             if (currentLevelIndex === 4) m.checkAchievement('novice_dev');
             if (currentLevelIndex === 9) m.checkAchievement('half_way');
             if (currentLevelIndex === 14) {
-                if (window.COURSE_ID === 'ruby') m.checkAchievement('ruby_expert');
-                if (window.COURSE_ID === 'web') m.checkAchievement('web_expert');
-                if (window.COURSE_ID === 'database') m.checkAchievement('db_expert');
+                if (typeof COURSE_ID !== 'undefined' && COURSE_ID === 'ruby') m.checkAchievement('ruby_expert');
+                if (typeof COURSE_ID !== 'undefined' && COURSE_ID === 'web') m.checkAchievement('web_expert');
+                if (typeof COURSE_ID !== 'undefined' && COURSE_ID === 'database') m.checkAchievement('db_expert');
             }
         });
     } catch(e){}

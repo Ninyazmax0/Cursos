@@ -1,4 +1,4 @@
-const courseData = [
+window.courseData = [
     {
         "title": "Nivel 1: Fundamentos de Bases de Datos",
         "lesson": [
@@ -81,7 +81,7 @@ const courseData = [
                 "dialogo": "<p><code>set()</code> crea un documento nuevo o reemplaza uno existente. Si no especificas ID, crea uno automático.</p>",
                 "codigo": "import { doc, setDoc } from 'firebase/firestore';\n\n// Con ID personalizado\nawait setDoc(doc(db, 'usuarios', 'ana001'), {\n  nombre: 'Ana García',\n  edad: 25,\n  email: 'ana@test.com',\n  activa: true\n});\n\n// Con ID automático (push)\nimport { addDoc, collection } from 'firebase/firestore';\nawait addDoc(collection(db, 'usuarios'), {\n  nombre: 'Carlos',\n  edad: 30\n});",
                 "tourSteps": [
-                    { "text": "doc()指向 documento específico.", "line": 3 },
+                    { "text": "doc() apunta a un documento específico.", "line": 3 },
                     { "text": "setDoc() escribe datos.", "line": 4 },
                     { "text": "addDoc() genera ID automático.", "line": 10 }
                 ]
@@ -101,7 +101,7 @@ const courseData = [
                 "codigo": "import { doc, deleteDoc } from 'firebase/firestore';\n\n// Borrar documento completo\nawait deleteDoc(doc(db, 'usuarios', 'ana001'));\n\n// Borrar campo específico\nimport { updateDoc, deleteField } from 'firebase/firestore';\nawait updateDoc(doc(db, 'usuarios', 'ana001'), {\n  telefono: deleteField()\n});",
                 "tourSteps": [
                     { "text": "deleteDoc() borra documento.", "line": 3 },
-                    { "text": "deleteField()_REMUEVE campo.", "line": 8 }
+                    { "text": "deleteField() remueve un campo.", "line": 8 }
                 ]
             }
         ],
@@ -126,7 +126,7 @@ const courseData = [
                 "dialogo": "<p><code>get()</code> lee datos una vez. Muy útil para perfiles que no cambian seguido.</p>",
                 "codigo": "import { doc, getDoc } from 'firebase/firestore';\n\nconst docRef = doc(db, 'usuarios', 'ana001');\nconst docSnap = await getDoc(docRef);\n\nif (docSnap.exists()) {\n  const datos = docSnap.data();\n  console.log(datos.nombre);  // Ana\n} else {\n  console.log('No existe');\n}",
                 "tourSteps": [
-                    { "text": "doc()指向 documento.", "line": 3 },
+                    { "text": "doc() apunta a un documento.", "line": 3 },
                     { "text": "getDoc() lo obtiene.", "line": 4 },
                     { "text": "data() extrae campos.", "line": 7 }
                 ]
@@ -425,7 +425,7 @@ const courseData = [
             {
                 "title": "Primary Key y Foreign Key",
                 "dialogo": "<p><strong>Primary Key (PK)</strong> identifica cada fila única. <strong>Foreign Key (FK)</strong> relaciona tablas entre sí.</p>",
-                "codigo": "-- Tabla之父 (sin FK)\nCREATE TABLE categorias (\n  id INT PRIMARY KEY,\n  nombre VARCHAR(50)\n);\n\n-- Tabla hijo (con FK)\nCREATE TABLE productos (\n  id INT PRIMARY KEY,\n  nombre VARCHAR(100),\n  categoria_id INT,\n  FOREIGN KEY (categoria_id) REFERENCES categorias(id)\n);",
+                "codigo": "-- Tabla padre (sin FK)\nCREATE TABLE categorias (\n  id INT PRIMARY KEY,\n  nombre VARCHAR(50)\n);\n\n-- Tabla hijo (con FK)\nCREATE TABLE productos (\n  id INT PRIMARY KEY,\n  nombre VARCHAR(100),\n  categoria_id INT,\n  FOREIGN KEY (categoria_id) REFERENCES categorias(id)\n);",
                 "tourSteps": [
                     { "text": "PRIMARY KEY = identificador único.", "line": 3 },
                     { "text": "FOREIGN KEY = referencia a otra tabla.", "line": 11 }
@@ -437,7 +437,7 @@ const courseData = [
                 "codigo": "-- 1-a-1 (un usuario tiene un perfil)\nCREATE TABLE perfiles (\n  usuario_id INT PRIMARY KEY,\n  bio TEXT,\n  FOREIGN KEY (usuario_id) REFERENCES usuarios(id)\n);\n\n-- 1-a-muchos (una categoría tiene muchos productos)\ncategorias --1 --> productos --muchos\n\n-- Muchos-a-muchos (estudiantes-cursos)\nCREATE TABLE inscripciones (\n  estudiante_id INT,\n  curso_id INT,\n  PRIMARY KEY (estudiante_id, curso_id)\n);",
                 "tourSteps": [
                     { "text": "1-a-1: PK en ambas tablas.", "line": 2 },
-                    { "text": "1-a-muchos: FK en tabla много.", "line": 9 }
+                    { "text": "1-a-muchos: FK en tabla muchos.", "line": 9 }
                 ]
             },
             {
@@ -446,7 +446,7 @@ const courseData = [
                 "codigo": "-- Al borrar categoría, borrar productos\nCREATE TABLE productos (\n  categoria_id INT,\n  FOREIGN KEY (categoria_id) \n  REFERENCES categorias(id) \n  ON DELETE CASCADE\n);\n\n-- O setear null\nFOREIGN KEY (categoria_id) \nREFERENCES categorias(id) \nON DELETE SET NULL;",
                 "tourSteps": [
                     { "text": "CASCADE = borra hijos.", "line": 5 },
-                    { "text": "SET NULL = hijossin padre.", "line": 10 }
+                    { "text": "SET NULL = hijos sin padre.", "line": 10 }
                 ]
             }
         ],
@@ -555,7 +555,7 @@ const courseData = [
                 "dialogo": "<p>Un índice es como el índice de un libro: accelerate encontrar datos sin leer todo.</p>",
                 "codigo": "-- Crear índice básico\nCREATE INDEX idx_usuarios_email \nON usuarios(email);\n\n-- Índice compuesto\nCREATE INDEX idx_pedidos_fecha_estado\nON pedidos(fecha DESC, estado);\n\n-- Índices únicos\nCREATE UNIQUE INDEX idx_usuarios_dni \nON usuarios(dni);",
                 "tourSteps": [
-                    { "text": "CREATE INDEX acelerabúsquedas.", "line": 2 }
+                    { "text": "CREATE INDEX acelera búsquedas.", "line": 2 }
                 ]
             },
             {
@@ -652,7 +652,7 @@ const courseData = [
             },
             {
                 "title": "Segunda y Tercera Forma Normal",
-                "dialogo": "<p>2FN: Todo no-key依赖于 toda la clave primaria. 3FN: Sin dependencias transitivas.</p>",
+                "dialogo": "<p>2FN: Todo no-key depende de toda la clave primaria. 3FN: Sin dependencias transitivas.</p>",
                 "codigo": "-- Tabla con dependencias parciales (MALO)\nCREATE TABLE pedidos_malo (\n  pedido_id INT PRIMARY KEY,\n  cliente_id INT,\n  cliente_nombre TEXT  -- depende solo de cliente_id\n);\n\n-- Divide en tablas (CUMPLE)\nCREATE TABLE clientes (id PK, nombre);\nCREATE TABLE pedidos (id PK, cliente_id FK);",
                 "tourSteps": [
                     { "text": "2FN: cada tabla con PK.", "line": 2 }
@@ -825,4 +825,3 @@ const courseData = [
         ]
     }
 ];
-window.courseData = courseData;

@@ -1,5 +1,6 @@
 # Secrets
-# env.js se subirá sin la llave de Gemini
+assets/js/env.js
+assets/js/firebase-secondary.js
 
 # System
 .DS_Store

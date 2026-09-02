@@ -18,7 +18,7 @@
     <script src="assets/js/course_system.js"></script>
     <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
     <!-- Monaco Editor Loader -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs/loader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.min.js"></script>
     <!-- Theme Manager -->
     <script src="assets/js/theme-manager.js"></script>
     <style>
@@ -86,6 +86,7 @@
 
      .dark .background-night { opacity: 1; }
      .background-day { opacity: 1; }
+     .dark .background-day { opacity: 0; }
 
      /* ========== CONTENEDOR PRINCIPAL GLASSMORPHISM ========== */
      .content-box {
@@ -1702,9 +1703,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             const firestoreUser = await getUserFromFirestore(localSession.id);
             if (!firestoreUser) throw new Error('Usuario no encontrado en DB.');
             
+            // Apply Admin Privileges for Founders
+            const { applyAdminPrivileges } = await import('./assets/js/predefined-profiles.js');
+            const privilegedUser = applyAdminPrivileges(firestoreUser, localSession.id);
+            
             // Sync Local State
-            if (firestoreUser.introProgress) {
-                userProgress = firestoreUser.introProgress;
+            if (privilegedUser.introProgress) {
+                userProgress = privilegedUser.introProgress;
                 // Defaults
                 if (!userProgress.completedLevels) userProgress.completedLevels = [];
                 if (!userProgress.quizScores) userProgress.quizScores = {};
@@ -1725,6 +1730,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         
         if (hideLoading) hideLoading();
+
+        // Audit achievements
+        import('./assets/js/achievements.js').then(m => {
+            setTimeout(() => m.auditUserAchievements(), 1000);
+        }).catch(() => {});
         
     } catch (e) {
         console.error('❌ Error Init Introducción:', e);
@@ -1780,27 +1790,8 @@ function markLevelCompleted(levelIndex) {
     if (!userProgress.completedLevels.includes(levelIndex)) {
         userProgress.completedLevels.push(levelIndex);
         saveProgress();
-        showLevelUpNotification();
     }
     renderLevelSelection();
-}
-
-function showLevelUpNotification() {
-    const notification = document.createElement('div');
-    notification.id = 'level-up-notification';
-    notification.className = 'fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50';
-    notification.innerHTML = `
-        <div class="bg-green-600 text-white px-6 py-4 rounded-lg shadow-xl text-center animate-bounce">
-            <div class="text-4xl mb-2">🎉</div>
-            <div class="text-xl font-bold">¡Nivel Completado!</div>
-            <div class="text-lg">+1 Nivel</div>
-        </div>
-    `;
-    document.body.appendChild(notification);
-
-    setTimeout(() => {
-        if (notification.parentNode) notification.parentNode.removeChild(notification);
-    }, 3000);
 }
 
 // ================= LÓGICA DEL TOUR EN LECCIONES =================
@@ -1812,7 +1803,7 @@ window.originalLessonHTML = ''; // Guardará el contenido original de la lecció
 function ensureMonacoLoaded(callback) {
     if (window.monaco) return callback();
     if (!window.monacoRequireConfigured) {
-        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs' }});
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs' }});
         window.monacoRequireConfigured = true;
     }
     require(['vs/editor/editor.main'], function() {
@@ -2788,6 +2779,14 @@ function showResults() {
         nextLevelBtn.classList.remove('hidden');
         markLevelCompleted(currentLevel);
 
+        // Achievements
+        try {
+            import('./assets/js/achievements.js').then(m => {
+                if (currentLevel === 0) m.checkAchievement('first_blood');
+                if (score === courseData[currentLevel].quiz.length) m.checkAchievement('quiz_genius');
+            });
+        } catch(e) {}
+
     } else {
         resultsTitle.textContent = 'Intentalo de nuevo!';
         resultsTitle.style.color = 'var(--red)';
@@ -3216,7 +3215,7 @@ function createInteractiveConsole(codeOrBase64, containerId, isBase64 = false) {
 
     // Inicializar Monaco Editor
     if (!monacoRequireConfigured) {
-        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.36.1/min/vs' }});
+        require.config({ paths: { 'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs' }});
         monacoRequireConfigured = true;
     }
     require(['vs/editor/editor.main'], function() {

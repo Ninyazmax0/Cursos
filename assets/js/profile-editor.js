@@ -6,159 +6,190 @@
 import { db } from './firebase-config.js';
 import { doc, updateDoc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js';
 
+// Escapado HTML para prevenir XSS (texto de usuario insertado en el DOM)
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str ?? '';
+    return div.innerHTML;
+}
+
 // Mostrar modal de edición
 export function openEditProfileModal(userData) {
     const modalHTML = `
-        <div id="edit-profile-modal" class="fixed inset-0 bg-[#0f1016]/80 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-            <div class="bg-[#1a1b26]/90 border border-[#414868] rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative">
+        <div id="edit-profile-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+            <div class="bg-[#1a1b2e] border border-[#2f3350] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.8)] flex flex-col">
                 
-                <!-- Header with Glass Effect -->
-                <div class="sticky top-0 z-10 bg-[#1a1b26]/95 backdrop-blur-xl border-b border-[#414868] p-6 flex justify-between items-center">
-                    <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
-                        Editar Identidad
-                    </h2>
-                    <button onclick="closeEditProfileModal()" class="p-2 hover:bg-white/5 rounded-full text-gray-400 hover:text-white transition-colors">
-                        <i data-lucide="x" class="w-6 h-6"></i>
-                    </button>
+                <!-- Header -->
+                <div class="relative px-6 pt-6 pb-4 border-b border-[#2f3350] bg-[#1a1b2e]">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500/25 to-pink-500/25 border border-purple-500/40 flex items-center justify-center">
+                                <i data-lucide="pen-line" class="w-5 h-5 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-bold text-white">Editar Identidad</h2>
+                                <p class="text-xs text-gray-500">Personaliza tu perfil</p>
+                            </div>
+                        </div>
+                        <button onclick="closeEditProfileModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
                 
-                <form id="edit-profile-form" class="p-8 space-y-8">
-                    <!-- Bio Section -->
+                <!-- Scrollable Content -->
+                <form id="edit-profile-form" class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+                    
+                    <!-- Bio -->
                     <div class="space-y-2">
-                        <label class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Tu Historia (Bio)</label>
-                        <div class="relative group">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-4 h-4 text-purple-400"></i>
+                            <label class="text-xs font-bold text-gray-300 uppercase tracking-wider">Tu Historia</label>
+                        </div>
+                        <div class="relative">
                             <textarea
                                 id="edit-bio"
                                 maxlength="200"
                                 rows="3"
-                                class="w-full px-5 py-4 bg-[#24283b] border border-[#414868] rounded-xl text-gray-200 resize-none focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all placeholder-gray-600"
+                                class="w-full px-4 py-3 bg-[#24283b] border border-[#3b4060] rounded-xl text-sm text-gray-200 resize-none focus:outline-none focus:border-purple-500/60 focus:shadow-[0_0_12px_rgba(168,85,247,0.1)] transition-all placeholder-gray-600"
                                 placeholder="Escribe algo legendario..."
-                            >${userData.bio || ''}</textarea>
-                            <div class="absolute bottom-3 right-3 text-xs text-gray-500 font-mono bg-[#1a1b26] px-2 py-1 rounded ml-auto">
+                            >${escapeHtml(userData.bio || '')}</textarea>
+                            <div class="absolute bottom-2 right-3 text-[10px] text-gray-600 font-mono">
                                 <span id="bio-count">0</span>/200
                             </div>
                         </div>
                     </div>
                     
-                    <!-- Tags Section -->
+                    <!-- Tags -->
                     <div class="space-y-2">
-                        <div class="flex justify-between items-end">
-                            <label class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Etiquetas</label>
-                            <span class="text-xs text-gray-500">Máx. 5 habilidades</span>
-                        </div>
-                        
-                        <div class="bg-[#24283b] border border-[#414868] rounded-xl p-4 transition-all focus-within:border-purple-500/50">
-                            <div id="tags-container" class="flex flex-wrap gap-2 mb-3 min-h-[32px]">
-                                <!-- Dynamic Tags Injected Here -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="tag" class="w-4 h-4 text-purple-400"></i>
+                                <label class="text-xs font-bold text-gray-300 uppercase tracking-wider">Habilidades</label>
                             </div>
-                            <div class="flex gap-2">
+                            <span class="text-[10px] text-gray-600">Max 5</span>
+                        </div>
+                        <div class="bg-[#24283b] border border-[#3b4060] rounded-xl p-3 focus-within:border-purple-500/40 transition-all">
+                            <div id="tags-container" class="flex flex-wrap gap-2 mb-2"></div>
+                            <div class="flex items-center gap-2">
                                 <input
                                     type="text"
                                     id="new-tag-input"
                                     maxlength="20"
-                                    class="flex-1 bg-transparent border-none text-gray-200 placeholder-gray-600 focus:ring-0 p-0"
-                                    placeholder="Agrega una skill (ej. React, Python)..."
+                                    class="flex-1 bg-transparent border-none text-sm text-gray-200 placeholder-gray-600 focus:ring-0 p-0"
+                                    placeholder="Escribe y presiona Enter..."
                                 >
-                                <button type="button" onclick="addTag()" class="text-purple-400 hover:text-purple-300 transition-colors font-medium text-sm">
+                                <button type="button" onclick="addTag()" class="text-[11px] font-bold text-purple-400 hover:text-purple-300 transition-colors px-2 py-1 rounded-lg hover:bg-purple-500/10">
                                     + AGREGAR
                                 </button>
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Visual Identity -->
-                    <div class="space-y-4">
-                        <label class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Identidad Visual</label>
+
+                    <!-- Avatar -->
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="image" class="w-4 h-4 text-purple-400"></i>
+                            <label class="text-xs font-bold text-gray-300 uppercase tracking-wider">Avatar</label>
+                        </div>
                         
-                        <!-- Avatar Selection -->
-                        <div class="bg-[#24283b] p-4 rounded-xl border border-[#414868]">
-                            <label class="text-xs text-gray-500 mb-2 block">Seleccionar Avatar</label>
-                            <div class="flex gap-2 overflow-x-auto pb-2 mb-3" id="avatar-selector">
-                                <!-- Injected via JS -->
+                        <div class="bg-[#24283b] border border-[#3b4060] rounded-xl p-4 space-y-3">
+                            <!-- Predefined avatars -->
+                            <div class="flex gap-2 overflow-x-auto pb-1" id="avatar-selector"></div>
+                            
+                            <!-- Upload -->
+                            <div class="flex items-center gap-3">
+                                <label for="avatar-upload" class="cursor-pointer flex items-center gap-2 px-3 py-2 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-400 rounded-lg text-xs font-medium transition-all">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    Subir imagen
+                                </label>
+                                <input type="file" id="avatar-upload" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                                <span id="upload-status" class="text-[11px] text-gray-500"></span>
                             </div>
                             
-                            <div class="space-y-3">
-                                <!-- Subir imagen desde dispositivo -->
-                                <div class="flex items-center gap-2">
-                                    <label for="avatar-upload" class="cursor-pointer px-3 py-2 bg-accent/20 hover:bg-accent/30 text-accent rounded-lg text-sm font-medium flex items-center gap-2 transition-colors">
-                                        <i data-lucide="upload" class="w-4 h-4"></i>
-                                        Subir imagen
-                                    </label>
-                                    <input type="file" id="avatar-upload" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
-                                    <span id="upload-status" class="text-xs text-gray-500"></span>
-                                </div>
-                                
-                                <!-- Preview de imagen subida -->
-                                <div id="avatar-preview-container" class="hidden items-center gap-3 p-2 bg-[#1a1b26] rounded-lg">
-                                    <img id="avatar-preview" class="w-12 h-12 rounded-full object-cover border-2 border-accent">
-                                    <div class="flex-1">
-                                        <p class="text-xs text-gray-400">Vista previa</p>
-                                        <button type="button" onclick="clearAvatarUpload()" class="text-xs text-red-400 hover:text-red-300">Eliminar</button>
-                                    </div>
-                                </div>
-                                
-                                <!-- URL manual -->
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xs text-gray-500 whitespace-nowrap">O URL propia:</span>
-                                    <input
-                                        type="url"
-                                        id="edit-avatar-url"
-                                        value="${userData.avatar && userData.avatar.startsWith('http') ? userData.avatar : ''}"
-                                        class="w-full bg-transparent border-none text-sm text-gray-300 placeholder-gray-600 focus:ring-0 p-0"
-                                        placeholder="https://..."
-                                    >
+                            <!-- Preview -->
+                            <div id="avatar-preview-container" class="hidden items-center gap-3 p-2 bg-[#1a1b2e] rounded-lg border border-[#3b4060]">
+                                <img id="avatar-preview" class="w-10 h-10 rounded-full object-cover border-2 border-purple-500/50">
+                                <div class="flex-1">
+                                    <p class="text-[11px] text-gray-400">Vista previa</p>
+                                    <button type="button" onclick="clearAvatarUpload()" class="text-[11px] text-red-400 hover:text-red-300">Eliminar</button>
                                 </div>
                             </div>
+                            
+                            <!-- URL -->
+                            <div class="flex items-center gap-2 bg-[#1a1b2e] border border-[#3b4060] rounded-lg px-3 py-2 focus-within:border-purple-500/40 transition-all">
+                                <i data-lucide="link" class="w-3.5 h-3.5 text-gray-600"></i>
+                                <input
+                                    type="url"
+                                    id="edit-avatar-url"
+                                    value="${escapeHtml(userData.avatar && userData.avatar.startsWith('http') ? userData.avatar : '')}"
+                                    class="flex-1 bg-transparent border-none text-xs text-gray-300 placeholder-gray-600 focus:ring-0 p-0"
+                                    placeholder="https://..."
+                                >
+                            </div>
                         </div>
-
-                        <div class="p-3 bg-purple-500/10 border border-purple-500/30 rounded-xl flex items-center justify-between">
-                            <span class="text-xs text-purple-300">Los marcos se cambian desde el botón "Mis Marcos" en tu perfil.</span>
-                            <i data-lucide="info" class="w-4 h-4 text-purple-400"></i>
+                        
+                        <div class="flex items-center gap-2 px-1">
+                            <i data-lucide="info" class="w-3 h-3 text-gray-600"></i>
+                            <span class="text-[10px] text-gray-600">Los marcos se cambian desde "Mis Marcos"</span>
                         </div>
+                        <input type="hidden" id="edit-frame-input" value="${escapeHtml(userData.equippedAura || 'aura-none')}">
                     </div>
 
-                    <!-- Social Grid -->
-                    <div class="space-y-4">
-                        <label class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Conexiones (Social)</label>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            ${Object.entries({
-                                github: 'github',
-                                instagram: 'instagram',
-                                twitter: 'twitter',
-                                linkedin: 'linkedin',
-                                website: 'link'
-                            }).map(([key, icon]) => `
-                                <div class="flex items-center gap-3 bg-[#24283b] p-3 rounded-lg border border-[#414868] focus-within:border-blue-500/50 transition-colors group">
-                                    <i data-lucide="${icon}" class="w-5 h-5 text-gray-500 group-focus-within:text-blue-400"></i>
-                                    <input
-                                        type="text"
-                                        id="edit-${key}"
-                                        value="${userData.socialLinks?.[key] || ''}"
-                                        class="w-full bg-transparent border-none text-sm text-gray-300 focus:ring-0 p-0 placeholder-gray-600"
-                                        placeholder="${key}"
-                                    >
+                    <!-- Social Links -->
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-purple-400"></i>
+                            <label class="text-xs font-bold text-gray-300 uppercase tracking-wider">Redes Sociales</label>
+                        </div>
+                        <div class="space-y-2">
+                            ${[
+                                { key: 'github', icon: 'github', label: 'GitHub', ph: 'usuario' },
+                                { key: 'instagram', icon: 'instagram', label: 'Instagram', ph: '@usuario' },
+                                { key: 'twitter', icon: 'twitter', label: 'Twitter / X', ph: '@usuario' },
+                                { key: 'linkedin', icon: 'linkedin', label: 'LinkedIn', ph: 'usuario' },
+                                { key: 'website', icon: 'link', label: 'Sitio Web', ph: 'https://...' }
+                            ].map(({ key, icon, label, ph }) => `
+                                <div class="flex items-center gap-3 bg-[#24283b] border border-[#3b4060] rounded-xl px-3 py-2.5 focus-within:border-purple-500/50 focus-within:shadow-[0_0_10px_rgba(168,85,247,0.08)] transition-all group">
+                                    <div class="w-8 h-8 rounded-lg bg-[#1a1b2e] border border-[#3b4060] flex items-center justify-center flex-shrink-0 group-focus-within:border-purple-500/40 transition-colors">
+                                        <i data-lucide="${icon}" class="w-4 h-4 text-gray-500 group-focus-within:text-purple-400 transition-colors"></i>
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-[10px] text-gray-600 font-medium mb-0.5">${label}</p>
+                                        <input
+                                            type="text"
+                                            id="edit-${key}"
+                                            value="${escapeHtml(userData.socialLinks?.[key] || '')}"
+                                            class="w-full bg-transparent border-none text-sm text-gray-200 focus:ring-0 p-0 placeholder-gray-600 truncate"
+                                            placeholder="${ph}"
+                                        >
+                                    </div>
                                 </div>
                             `).join('')}
                         </div>
                     </div>
                     
-                    <!-- Footer Actions -->
-                    <div class="flex gap-4 pt-6 mt-8 border-t border-[#414868]">
+                </form>
+                
+                <!-- Footer -->
+                <div class="px-6 py-4 border-t border-[#2f3350] bg-[#1a1b2e]">
+                    <div class="flex gap-3">
                         <button
                             type="button"
                             onclick="closeEditProfileModal()"
-                            class="px-6 py-3 rounded-xl font-bold text-gray-400 hover:text-white hover:bg-white/5 transition-all text-sm"
+                            class="px-5 py-2.5 rounded-xl text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 border border-[#3b4060] transition-all"
                         >
-                            CANCELAR
+                            Cancelar
                         </button>
                         <button
                             type="submit"
-                            class="flex-1 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-bold hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:scale-[1.02] transition-all text-sm tracking-wide"
+                            form="edit-profile-form"
+                            class="flex-1 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl text-sm font-bold hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:brightness-110 transition-all"
                         >
-                            GUARDAR CAMBIOS
+                            Guardar Cambios
                         </button>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     `;
@@ -185,24 +216,24 @@ export function openEditProfileModal(userData) {
             const inventory = userData.inventory?.auras || [];
             
             frameSelector.innerHTML = PROFILE_AURAS.map(aura => {
-                const isOwned = inventory.includes(aura.id) || aura.price === 0; // 0 price are usually achievements/defaults
+                const isOwned = inventory.includes(aura.id) || aura.price === 0;
                 if (!isOwned && aura.id !== 'aura-none') return '';
 
                 if(aura.id === 'aura-none') {
                      return `
                         <div onclick="selectFrame('${aura.id}')" 
-                             class="group relative w-16 h-16 rounded-xl border border-gray-700 hover:border-purple-500 cursor-pointer flex flex-col items-center justify-center gap-1 transition-all ${userData.equippedAura === aura.id ? 'ring-2 ring-purple-500 bg-purple-500/20' : ''}"
+                             class="group relative w-20 h-20 rounded-xl border border-gray-700 hover:border-purple-500 cursor-pointer flex flex-col items-center justify-center gap-1 transition-all duration-300 hover:scale-110 hover:shadow-[0_0_12px_rgba(168,85,247,0.3)] ${userData.equippedAura === aura.id ? 'ring-2 ring-purple-500 bg-purple-500/20 shadow-[0_0_12px_rgba(168,85,247,0.3)]' : ''}"
                              id="frame-option-${aura.id}">
-                            <i data-lucide="ban" class="w-6 h-6 text-gray-500"></i>
-                            <span class="text-[10px] text-gray-400">Sin Marco</span>
+                            <i data-lucide="ban" class="w-5 h-5 text-gray-500 group-hover:text-purple-400 transition-colors"></i>
+                            <span class="text-[10px] text-gray-400 group-hover:text-white transition-colors">Sin Marco</span>
                         </div>`;
                 }
                 return `
                 <div onclick="selectFrame('${aura.id}')" 
-                     class="group relative w-16 h-16 rounded-xl border border-gray-700 hover:border-purple-500 cursor-pointer flex flex-col items-center justify-center gap-1 transition-all ${userData.equippedAura === aura.id ? 'ring-2 ring-purple-500 bg-purple-500/20' : ''}"
+                     class="group relative w-20 h-20 rounded-xl border border-gray-700 hover:border-purple-500 cursor-pointer flex flex-col items-center justify-center gap-1 transition-all duration-300 hover:scale-110 hover:shadow-[0_0_12px_rgba(168,85,247,0.3)] ${userData.equippedAura === aura.id ? 'ring-2 ring-purple-500 bg-purple-500/20 shadow-[0_0_12px_rgba(168,85,247,0.3)]' : ''}"
                      id="frame-option-${aura.id}">
-                    <div class="w-8 h-8 rounded-full border-2 border-gray-500 flex items-center justify-center overflow-hidden avatar-aura-container ${aura.cssClass}">
-                        <div class="w-4 h-4 bg-gray-600 rounded-full"></div>
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center overflow-hidden avatar-aura-container ${aura.cssClass} group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-5 h-5 bg-gray-600 rounded-full"></div>
                     </div>
                     <span class="text-[10px] text-gray-400 group-hover:text-white truncate max-w-full px-1">${aura.name}</span>
                 </div>
@@ -216,16 +247,23 @@ export function openEditProfileModal(userData) {
 
                 // Visual Feedback
                 document.querySelectorAll('[id^="frame-option-"]').forEach(el => {
-                    el.classList.remove('ring-2', 'ring-purple-500', 'bg-purple-500/20');
+                    el.classList.remove('ring-2', 'ring-purple-500', 'bg-purple-500/20', 'shadow-[0_0_12px_rgba(168,85,247,0.3)]');
                 });
                 const selected = document.getElementById(`frame-option-${id}`);
-                if(selected) selected.classList.add('ring-2', 'ring-purple-500', 'bg-purple-500/20');
+                if(selected) selected.classList.add('ring-2', 'ring-purple-500', 'bg-purple-500/20', 'shadow-[0_0_12px_rgba(168,85,247,0.3)]');
             };
         }
     });
 
     document.body.insertAdjacentHTML('beforeend', modalHTML);
 
+    // Re-init lucide icons inside modal
+    setTimeout(() => {
+        if (typeof lucide !== 'undefined') {
+            const modal = document.getElementById('edit-profile-modal');
+            if (modal) lucide.createIcons({ nodes: [modal] });
+        }
+    }, 50);
     
     // Contador de bio
     const bioTextarea = document.getElementById('edit-bio');
@@ -240,11 +278,6 @@ export function openEditProfileModal(userData) {
         e.preventDefault();
         await saveProfileChanges(userData.id);
     });
-    
-    // Re-init lucide icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
 }
 
 // Cerrar modal
@@ -285,17 +318,26 @@ export function renderTags() {
     const container = document.getElementById('tags-container');
     if (!container) return console.warn('Tags container not found');
 
-    container.innerHTML = currentTags.map(tag => `
-        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-sm flex items-center gap-2">
-            ${tag}
-            <button type="button" onclick="removeTag('${tag}')" class="hover:text-red-400">
-                <i data-lucide="x" class="w-3 h-3"></i>
-            </button>
-        </span>
-    `).join('');
+    container.innerHTML = ''; // Limpiar
+
+    currentTags.forEach(tag => {
+        const chip = document.createElement('span');
+        chip.className = 'px-3 py-1 bg-accent/20 text-accent rounded-full text-sm flex items-center gap-2';
+        chip.textContent = tag;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hover:text-red-400';
+        btn.setAttribute('aria-label', `Eliminar etiqueta ${tag}`);
+        btn.innerHTML = '<i data-lucide="x" class="w-3 h-3"></i>';
+        btn.addEventListener('click', () => removeTag(tag));
+
+        chip.appendChild(btn);
+        container.appendChild(chip);
+    });
 
     if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
+        lucide.createIcons({ nodes: [container] });
     }
 }
 

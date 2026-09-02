@@ -375,6 +375,14 @@
             justify-content: center;
             flex-direction: column;
         }
+
+        @keyframes spin-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .animate-spin-reverse {
+            animation: spin-reverse 1s linear infinite;
+        }
     </style>
 </head>
 <body>
@@ -524,6 +532,12 @@
         import { showGlobalToast } from './assets/js/ui-utils.js';
         window.showGlobalToast = showGlobalToast;
 
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
         // Arcadia Games Data
         const arcadiaCourses = {
             python: { 
@@ -548,12 +562,13 @@
             },
             ruby: {
                 title: "Ruby Ninja",
-                subtitle: "Próximamente...",
+                subtitle: "Orientación a Objetos y Bloques (20 Niveles)",
                 icon: "gem",
                 color: "bg-[rgba(244,63,94,0.1)]",
                 iconColor: "text-rose-400",
                 locked: false,
-                url: "challenge_ruby.html"
+                url: "challenge_ruby.html",
+                key: "ruby"
             },
             db: { 
                 title: "Data Master", 
@@ -752,11 +767,14 @@
                 onlineUsers.forEach(user => {
                     const avatar = document.createElement('div');
                     avatar.className = 'text-center';
+                    const safeName = escapeHtml(user.name || '');
+                    const firstWord = escapeHtml((user.name || '').split(' ')[0]);
+                    const safeAvatar = escapeHtml(user.avatar || 'https://ui-avatars.com/api/?name=' + (user.name || ''));
                     avatar.innerHTML = `
-                        <img src="${user.avatar || 'https://ui-avatars.com/api/?name=' + user.name}" 
+                        <img src="${safeAvatar}" 
                              class="student-avatar-circle" 
-                             title="${user.name}">
-                        <p class="text-xs text-gray-400 mt-1">${user.name.split(' ')[0]}</p>
+                             title="${safeName}">
+                        <p class="text-xs text-gray-400 mt-1">${firstWord}</p>
                     `;
                     classmatesGrid.appendChild(avatar);
                 });
@@ -966,6 +984,10 @@
                 preview.style.backgroundImage = `url('${window.backgroundManager.getCustomBackground()}')`;
             } else {
                 const isDark = document.documentElement.classList.contains('dark');
+                window.DEFAULT_BACKGROUNDS = window.DEFAULT_BACKGROUNDS || {
+                    dark: 'https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif',
+                    light: 'https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif'
+                };
                 const defaultBg = isDark ? window.DEFAULT_BACKGROUNDS.dark : window.DEFAULT_BACKGROUNDS.light;
                 preview.style.backgroundImage = `url('${defaultBg}')`;
             }
