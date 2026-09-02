@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   ACADEMY QUEST MAP — app.js
+   ACADEMY QUEST MAP — Hexagonal Node Design — app.js
    Complete game logic: 9 levels, quiz, XP, Firebase, Monaco
    ═══════════════════════════════════════════════════════════ */
 
@@ -133,16 +133,28 @@ const keywordDocs = {
   "input": { title: "Comando input()", desc: "<p>Detiene el programa y espera que el usuario teclee algo y presione ENTER.</p><p>Cualquier entrada se registra siempre como <strong>Texto</strong>, nunca como numero.</p>", example: "poder = input('Mide tu nivel: ')\n# Si tecleas 9000 sera texto '9000'", ref: "Nivel 1" },
   "if": { title: "Bloque if (Si...)", desc: "<p>El guardia de seguridad. Evalua una condicion: si es verdadera, ejecuta el bloque indentado.</p>", example: "if energia < 20:\n    print('Tu bateria se agota')", ref: "Nivel 3" },
   "elif": { title: "Bloque elif (Sino, si...)", desc: "<p>Un if secundario. Se ejecuta si los anteriores fallaron.</p>", example: "if color == 'Rojo':\n    print('Peligro')\nelif color == 'Amarillo':\n    print('Precaucion')", ref: "Nivel 3" },
-  "else": { title: "Bloque else (De lo contrario...)", desc: "<p>El plan de respaldo. Captura todo caso que rebot\u00f3 de los if.</p>", example: "if edad >= 18:\n    print('Acceso Total')\nelse:\n    print('Acceso Denegado')", ref: "Nivel 3" },
+  "else": { title: "Bloque else (De lo contrario...)", desc: "<p>El plan de respaldo. Captura todo caso que rebotó de los if.</p>", example: "if edad >= 18:\n    print('Acceso Total')\nelse:\n    print('Acceso Denegado')", ref: "Nivel 3" },
   "while": { title: "Estructura while (Mientras...)", desc: "<p>Repite la secuencia mientras la condicion sea verdadera.</p>", example: "ciclos = 3\nwhile ciclos > 0:\n    print('Faltan:', ciclos)\n    ciclos = ciclos - 1", ref: "Nivel 4" },
   "for": { title: "Estructura for (Para cada...)", desc: "<p>El bucle mas controlado. Recorre listas o textos de forma finita.</p>", example: "for persona in ['Steven', 'Kurumi']:\n    print('Te veo, ' + persona)", ref: "Nivel 5" },
   "range": { title: "Generador range()", desc: "<p>Crea una secuencia de numeros. Suele ir dentro de un for.</p>", example: "for numero in range(3):\n    print(numero) # 0, 1, 2", ref: "Nivel 5" },
   "int": { title: "Casting int()", desc: "<p>Convierte a numero entero. Elimina decimales.</p>", example: "base = int('200') # De Texto a Numero\nala = int(10.9) # Termina siendo 10", ref: "Nivel 2" },
-  "float": { title: "Casting float()", desc: "<p>Convierte a numero decimal con precisi\u00f3n.</p>", example: "peso = float('68.5') # Texto a Decimal", ref: "Nivel 2" },
+  "float": { title: "Casting float()", desc: "<p>Convierte a numero decimal con precisión.</p>", example: "peso = float('68.5') # Texto a Decimal", ref: "Nivel 2" },
   "str": { title: "Casting str()", desc: "<p>Convierte cualquier cosa en texto.</p>", example: "resultado = 500\nprint('Lograste ' + str(resultado))", ref: "Nivel 2" },
   "True": { title: "Booleano True (Verdadero)", desc: "<p>Absoluta verdad en el procesador.</p>", example: "es_mayor = True", ref: "Nivel 3" },
   "False": { title: "Booleano False (Falso)", desc: "<p>Negacion absoluta.</p>", example: "vivo = False", ref: "Nivel 3" }
 };
+
+// ═══════════════════════════════════════════
+// SECTION DEFINITIONS
+// ═══════════════════════════════════════════
+const SECTIONS = [
+  { label: "Introduccion", levels: [0, 1] },
+  { label: "Variables y Datos", levels: [2, 3] },
+  { label: "Condicionales", levels: [4] },
+  { label: "Bucles", levels: [5] },
+  { label: "Funciones", levels: [6, 7] },
+  { label: "Proyecto Final", levels: [8] }
+];
 
 // ═══════════════════════════════════════════
 // STATE
@@ -161,20 +173,6 @@ let monacoRequireConfigured = false;
 const COURSE_ID = 'intro';
 
 const COLORS = ['blue', 'purple', 'green', 'yellow', 'red', 'cyan', 'blue', 'purple', 'green'];
-
-// Node positions on the winding path (percentage-based for responsiveness)
-// Path: center -> left -> center -> right -> center -> left -> center -> right -> center
-const NODE_POSITIONS = [
-  { left: '50%', top: '100px' },    // L1: center
-  { left: '22%', top: '700px' },    // L2: left
-  { left: '50%', top: '1300px' },   // L3: center
-  { left: '78%', top: '1900px' },   // L4: right
-  { left: '50%', top: '2500px' },   // L5: center
-  { left: '22%', top: '3100px' },   // L6: left
-  { left: '50%', top: '3700px' },   // L7: center
-  { left: '78%', top: '4300px' },   // L8: right
-  { left: '50%', top: '4900px' },   // L9: center
-];
 
 // ═══════════════════════════════════════════
 // DOM CACHE
@@ -227,7 +225,6 @@ function showView(name) {
   Object.values(views).forEach(v => { if (v) v.classList.remove('active'); });
   if (views[name]) views[name].classList.add('active');
   window.scrollTo(0, 0);
-  // Show/hide HUD elements based on view
   const hudTop = $('#hud-top');
   const hudBottom = $('#hud-bottom');
   const hudProgress = $('#hud-progress-bar');
@@ -264,7 +261,7 @@ function showToast(message, type = 'info') {
 // ═══════════════════════════════════════════
 function spawnConfetti() {
   const container = $('#confetti-container');
-  const colors = ['#7aa2f7', '#bb9af7', '#9ece6a', '#f7768e', '#e0af68', '#73daca'];
+  const colors = ['#73daca', '#7aa2f7', '#bb9af7', '#9ece6a', '#f7768e', '#e0af68'];
   for (let i = 0; i < 50; i++) {
     const p = document.createElement('div');
     p.className = 'confetti-particle';
@@ -299,7 +296,7 @@ function animateXP(from, to) {
 }
 
 // ═══════════════════════════════════════════
-// MAP RENDERING
+// MAP RENDERING — Hexagonal Vertical
 // ═══════════════════════════════════════════
 function renderMap() {
   if (!els.levelNodes) return;
@@ -307,58 +304,125 @@ function renderMap() {
 
   if (!userProgress.completedLevels) userProgress.completedLevels = [];
 
-  courseData.forEach((level, i) => {
-    const isCompleted = userProgress.completedLevels.includes(i);
-    const isUnlocked = i === 0 || userProgress.completedLevels.includes(i - 1);
-    const isCurrent = isUnlocked && !isCompleted;
-    const state = isCompleted ? 'completed' : isUnlocked ? 'unlocked' : 'locked';
+  let nodeIndex = 0;
 
-    const stars = userProgress.quizScores[i] !== undefined
-      ? calcStars(userProgress.quizScores[i], level.quiz.length)
-      : 0;
+  SECTIONS.forEach((section, sIdx) => {
+    // Section header
+    const header = document.createElement('div');
+    header.className = 'section-header';
+    header.innerHTML = `<span>${section.label}</span>`;
+    els.levelNodes.appendChild(header);
 
-    const node = document.createElement('div');
-    node.className = `level-node ${state}`;
-    node.dataset.color = COLORS[i];
-    node.style.left = NODE_POSITIONS[i].left;
-    node.style.top = NODE_POSITIONS[i].top;
-    node.style.transform = 'translate(-50%, 0)';
+    section.levels.forEach((levelIdx, lIdx) => {
+      // Connector line before each node (except the first ever node)
+      if (nodeIndex > 0) {
+        const connector = document.createElement('div');
+        connector.className = 'connector-line';
+        els.levelNodes.appendChild(connector);
+      }
 
-    let orbContent = `<span class="orb-num">${i + 1}</span>`;
-    if (isCompleted) {
-      orbContent += `<span class="orb-check"><i data-lucide="check" style="width:12px;height:12px;"></i></span>`;
-    }
-    if (state === 'locked') {
-      orbContent += `<span class="orb-lock"><i data-lucide="lock" style="width:16px;height:16px;"></i></span>`;
-    }
-    if (isCurrent) {
-      orbContent += `<span class="player-token">\u25B2</span>`;
-    }
+      const isCompleted = userProgress.completedLevels.includes(levelIdx);
+      const isUnlocked = levelIdx === 0 || userProgress.completedLevels.includes(levelIdx - 1);
+      const isCurrent = isUnlocked && !isCompleted;
+      const state = isCompleted ? 'completed' : isUnlocked ? 'unlocked' : 'locked';
 
-    let starsHtml = '<div class="node-stars">';
-    for (let s = 0; s < 3; s++) {
-      starsHtml += `<svg class="node-star ${s < stars ? 'earned' : ''}" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
-    }
-    starsHtml += '</div>';
+      const stars = userProgress.quizScores[levelIdx] !== undefined
+        ? calcStars(userProgress.quizScores[levelIdx], courseData[levelIdx].quiz.length)
+        : 0;
 
-    node.innerHTML = `
-      <div class="orb">${orbContent}</div>
-      <div class="node-label">${level.title.length > 30 ? level.title.substring(0, 28) + '...' : level.title}</div>
-      ${starsHtml}
-    `;
+      const node = document.createElement('div');
+      node.className = `level-node ${state}`;
+      node.dataset.color = COLORS[levelIdx];
 
-    if (state === 'locked') {
-      node.addEventListener('click', () => {
-        node.style.animation = 'none';
-        node.offsetHeight; // reflow
-        node.style.animation = 'shakeCard 0.4s ease';
-        showToast('Completa el nivel anterior primero', 'error');
-      });
-    } else {
-      node.addEventListener('click', () => startLevel(i));
-    }
+      // CONTINUAR button above active node
+      if (isCurrent) {
+        const continuarBtn = document.createElement('button');
+        continuarBtn.className = 'continuar-btn';
+        continuarBtn.innerHTML = `<i data-lucide="play" style="width:14px;height:14px;"></i> CONTINUAR`;
+        continuarBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startLevel(levelIdx);
+        });
+        node.appendChild(continuarBtn);
+      }
 
-    els.levelNodes.appendChild(node);
+      // Hexagon wrapper
+      const hexWrap = document.createElement('div');
+      hexWrap.className = 'hex-wrap';
+
+      const hex = document.createElement('div');
+      hex.className = 'hex';
+
+      // Hex content
+      const numSpan = document.createElement('span');
+      numSpan.className = 'hex-num';
+      numSpan.textContent = levelIdx + 1;
+      hex.appendChild(numSpan);
+
+      // Lock icon for locked
+      if (state === 'locked') {
+        const lockSpan = document.createElement('span');
+        lockSpan.className = 'hex-lock';
+        lockSpan.innerHTML = '<i data-lucide="lock" style="width:16px;height:16px;"></i>';
+        hex.appendChild(lockSpan);
+      }
+
+      hexWrap.appendChild(hex);
+
+      // Check badge for completed
+      if (isCompleted) {
+        const checkSpan = document.createElement('span');
+        checkSpan.className = 'hex-check';
+        checkSpan.innerHTML = '<i data-lucide="check" style="width:12px;height:12px;"></i>';
+        hexWrap.appendChild(checkSpan);
+      }
+
+      // Player token for current
+      if (isCurrent) {
+        const token = document.createElement('span');
+        token.className = 'player-token';
+        token.textContent = '\u25B2';
+        hexWrap.appendChild(token);
+      }
+
+      node.appendChild(hexWrap);
+
+      // Label
+      const label = document.createElement('div');
+      label.className = 'node-label';
+      const title = courseData[levelIdx].title;
+      label.textContent = title.length > 28 ? title.substring(0, 26) + '...' : title;
+      node.appendChild(label);
+
+      // Stars
+      const starsDiv = document.createElement('div');
+      starsDiv.className = 'node-stars';
+      for (let s = 0; s < 3; s++) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'currentColor');
+        svg.classList.add('node-star');
+        if (s < stars) svg.classList.add('earned');
+        svg.innerHTML = '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>';
+        starsDiv.appendChild(svg);
+      }
+      node.appendChild(starsDiv);
+
+      // Click handler
+      if (state === 'locked') {
+        node.addEventListener('click', () => {
+          node.style.animation = 'none';
+          node.offsetHeight;
+          node.style.animation = 'shakeCard 0.4s ease';
+          showToast('Completa el nivel anterior primero', 'error');
+        });
+      } else {
+        node.addEventListener('click', () => startLevel(levelIdx));
+      }
+
+      els.levelNodes.appendChild(node);
+      nodeIndex++;
+    });
   });
 
   updateHUD();
@@ -411,7 +475,6 @@ function renderLesson() {
   els.lessonTitle.textContent = `Nivel ${currentLevel + 1}: ${stepData.title}`;
   els.lessonContent.innerHTML = stepData.dialogo;
 
-  // Show code panel if lesson has code
   if (stepData.codigo) {
     els.lessonCode.classList.remove('hidden');
     els.lessonCodeFilename.textContent = stepData.filename || 'ejemplo.py';
@@ -454,12 +517,10 @@ function renderLesson() {
     els.lessonCode.classList.add('hidden');
   }
 
-  // Progress
   const progress = ((currentLessonStep + 1) / levelData.lesson.length) * 100;
   els.lessonProgressFill.style.width = progress + '%';
   els.lessonStep.textContent = `${currentLessonStep + 1} / ${levelData.lesson.length}`;
 
-  // Dots
   els.lessonDots.innerHTML = '';
   for (let i = 0; i < levelData.lesson.length; i++) {
     const dot = document.createElement('div');
@@ -467,7 +528,6 @@ function renderLesson() {
     els.lessonDots.appendChild(dot);
   }
 
-  // Buttons
   els.prevBtn.disabled = currentLessonStep === 0;
   if (currentLessonStep === levelData.lesson.length - 1) {
     els.nextBtn.innerHTML = 'Iniciar Quiz <i data-lucide="zap" style="width:16px;height:16px;"></i>';
@@ -530,7 +590,7 @@ function showKeywordTooltip(word, posLine) {
             <pre><code>${doc.example}</code></pre>
           </div>
           <div class="dict-ref">
-            <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--accent);"></i>
+            <i data-lucide="map-pin" style="width:14px;height:14px;color:var(--cyan);"></i>
             Visto en ${doc.ref}
           </div>
         </div>
@@ -590,7 +650,7 @@ function startLessonTour(tourSteps) {
           </button>
           <span style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);">Paso ${index+1} de ${tourSteps.length}</span>
         </div>
-        <div style="padding:1.5rem;border-radius:14px;border:1px solid rgba(122,162,247,0.2);background:rgba(0,0,0,0.2);box-shadow:0 8px 32px rgba(0,0,0,0.2);">
+        <div style="padding:1.5rem;border-radius:14px;border:1px solid rgba(115,218,202,0.2);background:rgba(0,0,0,0.2);box-shadow:0 8px 32px rgba(0,0,0,0.2);">
           <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:0.75rem;">${step.title || 'Linea ' + step.line}</h3>
           <div style="color:var(--text-dim);line-height:1.7;margin-bottom:1.25rem;">${step.text}</div>
           <div style="text-align:right;">
@@ -690,7 +750,6 @@ function showResults() {
   const xpEarned = stars === 3 ? 300 : stars === 2 ? 200 : stars === 1 ? 100 : 50;
   const passed = score >= Math.ceil(totalQ * 0.5);
 
-  // Update progress
   if (!userProgress.quizScores) userProgress.quizScores = {};
   if (userProgress.quizScores[currentLevel] === undefined || score > userProgress.quizScores[currentLevel]) {
     userProgress.quizScores[currentLevel] = score;
@@ -700,7 +759,6 @@ function showResults() {
     if (!userProgress.completedLevels.includes(currentLevel)) {
       userProgress.completedLevels.push(currentLevel);
     }
-    // Update stars
     const prevStars = userProgress.quizScores[currentLevel + '_stars'] || 0;
     if (stars > prevStars) {
       userProgress.stars = (userProgress.stars || 0) - prevStars + stars;
@@ -709,7 +767,6 @@ function showResults() {
       userProgress.stars = (userProgress.stars || 0) + stars;
       userProgress.quizScores[currentLevel + '_stars'] = stars;
     }
-    // Update XP
     const prevXp = userProgress.quizScores[currentLevel + '_xp'] || 0;
     const xpDiff = xpEarned - prevXp;
     userProgress.xp = (userProgress.xp || 0) + xpDiff;
@@ -718,7 +775,6 @@ function showResults() {
 
   saveProgress();
 
-  // Render stars
   els.resultsStars.innerHTML = '';
   for (let i = 0; i < 3; i++) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -749,7 +805,6 @@ function showResults() {
 
   showView('results');
 
-  // Animate XP in HUD
   const oldXP = userProgress.xp - xpEarned;
   animateXP(oldXP, userProgress.xp);
 }
@@ -790,7 +845,6 @@ function loadLocalProgress() {
 document.addEventListener('DOMContentLoaded', async () => {
   cacheDom();
 
-  // Try loading Firebase
   let firebaseTools;
   try {
     firebaseTools = await import('../assets/js/firebase-config.js');
@@ -863,7 +917,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 // EVENT LISTENERS
 // ═══════════════════════════════════════════
 document.addEventListener('click', (e) => {
-  // Lesson navigation
   if (e.target.closest('#prev-btn')) {
     if (currentLessonStep > 0) { currentLessonStep--; renderLesson(); }
   }
@@ -894,7 +947,6 @@ document.addEventListener('click', (e) => {
       showView('map');
     }
   }
-  // Tab bar
   if (e.target.closest('.tab-btn')) {
     const tab = e.target.closest('.tab-btn');
     $$('.tab-btn').forEach(t => t.classList.remove('active'));

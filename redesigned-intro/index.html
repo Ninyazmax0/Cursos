@@ -14,7 +14,7 @@
 </head>
 <body>
 
-  <!-- Floating Code Symbols (background decoration) -->
+  <!-- Floating Code Symbols -->
   <div class="floating-symbols" aria-hidden="true">
     <span class="float-sym" style="left:5%;top:10%;animation-delay:0s;animation-duration:18s">{ }</span>
     <span class="float-sym" style="left:15%;top:25%;animation-delay:2s;animation-duration:22s">&lt; &gt;</span>
@@ -44,13 +44,13 @@
     <p class="loading-text">CARGANDO QUEST...</p>
   </div>
 
-  <!-- ═══════════════ HUD: Top Bar ═══════════════ -->
+  <!-- HUD: Top Bar -->
   <header class="hud-top" id="hud-top">
     <a href="../menu_inicio.html" class="hud-back" title="Volver al Hub">
       <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
     </a>
     <div class="hud-title">
-      <i data-lucide="terminal" style="width:18px;height:18px;color:var(--accent);"></i>
+      <i data-lucide="terminal" style="width:18px;height:18px;color:var(--cyan);"></i>
       <span>Introduccion a la Programacion</span>
     </div>
     <div class="hud-stats">
@@ -65,37 +65,19 @@
     </div>
   </header>
 
-  <!-- Progress Bar (under HUD) -->
+  <!-- Progress Bar -->
   <div class="hud-progress" id="hud-progress-bar">
     <div class="hud-progress-fill" id="hud-progress-fill"></div>
   </div>
 
-  <!-- ═══════════════ VIEW: MAP ═══════════════ -->
+  <!-- VIEW: MAP -->
   <section id="view-map" class="view active">
     <div class="map-container" id="map-container">
-      <!-- SVG Winding Path -->
-      <svg class="quest-path-svg" id="quest-path-svg" viewBox="0 0 500 5400" preserveAspectRatio="xMidYMin meet">
-        <defs>
-          <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#414868"/>
-            <stop offset="30%" stop-color="#7aa2f7"/>
-            <stop offset="60%" stop-color="#bb9af7"/>
-            <stop offset="100%" stop-color="#9ece6a"/>
-          </linearGradient>
-          <filter id="pathGlow">
-            <feGaussianBlur stdDeviation="4" result="blur"/>
-            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        <path id="quest-path-line" d="M250,100 C420,100 420,450 250,500 C80,550 80,900 250,950 C420,1000 420,1350 250,1400 C80,1450 80,1800 250,1850 C420,1900 420,2250 250,2300 C80,2350 80,2700 250,2750 C420,2800 420,3150 250,3200 C80,3250 80,3600 250,3650 C420,3700 420,4050 250,4100 C80,4150 80,4500 250,4550 C370,4590 420,4800 250,4900 C150,4960 200,5200 250,5300" fill="none" stroke="url(#pathGrad)" stroke-width="8" stroke-linecap="round" filter="url(#pathGlow)"/>
-      </svg>
-
-      <!-- Level Nodes Container (positioned absolutely over the SVG) -->
       <div class="level-nodes" id="level-nodes"></div>
     </div>
   </section>
 
-  <!-- ═══════════════ VIEW: LESSON ═══════════════ -->
+  <!-- VIEW: LESSON -->
   <section id="view-lesson" class="view overlay-view">
     <div class="lesson-panel">
       <div class="lesson-header">
@@ -139,7 +121,7 @@
     </div>
   </section>
 
-  <!-- ═══════════════ VIEW: QUIZ ═══════════════ -->
+  <!-- VIEW: QUIZ -->
   <section id="view-quiz" class="view overlay-view">
     <div class="quiz-panel">
       <div class="quiz-header">
@@ -159,7 +141,7 @@
     </div>
   </section>
 
-  <!-- ═══════════════ VIEW: RESULTS ═══════════════ -->
+  <!-- VIEW: RESULTS -->
   <section id="view-results" class="view overlay-view">
     <div class="results-panel">
       <div class="results-stars" id="results-stars"></div>
@@ -181,7 +163,7 @@
     </div>
   </section>
 
-  <!-- ═══════════════ HUD: Bottom Tab Bar ═══════════════ -->
+  <!-- HUD: Bottom Tab Bar -->
   <nav class="hud-bottom" id="hud-bottom">
     <button class="tab-btn active" data-tab="map" id="tab-map">
       <i data-lucide="map" style="width:20px;height:20px;"></i>
