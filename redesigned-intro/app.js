@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   ACADEMY QUEST MAP — Hexagonal Node Design — app.js
+   ACADEMY QUEST MAP — Coddy.tech 3-Layer SVG Hexagon System
    Complete game logic: 9 levels, quiz, XP, Firebase, Monaco
    ═══════════════════════════════════════════════════════════ */
 
@@ -172,7 +172,56 @@ let tourDecorations = null;
 let monacoRequireConfigured = false;
 const COURSE_ID = 'intro';
 
-const COLORS = ['blue', 'purple', 'green', 'yellow', 'red', 'cyan', 'blue', 'purple', 'green'];
+// ═══════════════════════════════════════════
+// CODDY.TECH 3-LAYER SVG HEXAGON TEMPLATES
+// ═══════════════════════════════════════════
+
+// Level color HSL values
+const LEVEL_COLORS = [
+  { h: 198, s: 71, l: 43 },  // 1: blue
+  { h: 270, s: 67, l: 67 },  // 2: purple
+  { h: 85,  s: 58, l: 55 },  // 3: green
+  { h: 36,  s: 71, l: 60 },  // 4: yellow/orange
+  { h: 348, s: 83, l: 67 },  // 5: pink/red
+  { h: 172, s: 56, l: 60 },  // 6: cyan
+  { h: 198, s: 71, l: 43 },  // 7: blue
+  { h: 270, s: 67, l: 67 },  // 8: purple
+  { h: 85,  s: 58, l: 55 },  // 9: green
+];
+
+// SVG path templates
+const SHADOW_PATH = 'M24.8779 0.720114C26.1312 0.248359 27.5528 0 29 0C30.4472 0 31.8688 0.248359 33.1221 0.720114L53.8779 8.53107C55.1311 9.00281 56.1718 9.68132 56.8954 10.4984C57.619 11.3155 58 12.2423 58 13.1858V28.812C58 29.7555 57.619 30.6824 56.8954 31.4995C56.1718 32.3165 55.1311 32.995 53.8779 33.4668L33.1221 41.2799C31.8688 41.7516 30.4472 42 29 42C27.5528 42 26.1312 41.7516 24.8779 41.2799L4.12213 33.4668C2.86887 32.995 1.82816 32.3165 1.10457 31.4995C0.380991 30.6824 3.73414e-05 29.7555 5.78469e-07 28.812V13.188C-0.000541663 12.2441 0.380137 11.3168 1.10375 10.4993C1.82736 9.68184 2.86839 9.00299 4.12213 8.53107L24.8779 0.720114Z';
+
+const BASE_PATH_OUTER = 'M30.8829 10.9944C32.4387 10.343 34.2035 10 36 10C37.7965 10 39.5613 10.343 41.1171 10.9944L66.8829 21.781C68.4386 22.4325 69.7306 23.3694 70.6288 24.4978C71.527 25.6261 72 26.9061 72 28.209V49.788C72 51.091 71.527 52.3709 70.6288 53.4992C69.7306 54.6276 68.4386 55.5646 66.8829 56.216L41.1171 67.0056C39.5613 67.657 37.7965 68 36 68C34.2035 68 32.4387 67.657 30.8829 67.0056L5.11712 56.216C3.56136 55.5646 2.26944 54.6276 1.3712 53.4992C0.472955 52.3709 4.63549e-05 51.091 7.181e-07 49.788V28.212C-0.00067241 26.9085 0.471895 25.628 1.37017 24.4991C2.26845 23.3702 3.56076 22.4327 5.11712 21.781L30.8829 10.9944Z';
+
+const BASE_PATH_INNER = 'M31.269 1.91687L31.2691 1.91684C32.6948 1.31987 34.3274 1 36 1C37.6726 1 39.3052 1.31987 40.7309 1.91684L40.731 1.91687L66.4966 12.7034C66.4967 12.7034 66.4967 12.7034 66.4967 12.7034C67.9237 13.301 69.0695 14.1446 69.8464 15.1206C70.6198 16.092 71 17.1568 71 18.209V39.788C71 40.8403 70.6198 41.905 69.8464 42.8764C69.0694 43.8525 67.9237 44.6961 66.4966 45.2936L40.7309 56.0832C39.3052 56.6801 37.6726 57 36 57C34.3274 57 32.6948 56.6801 31.2691 56.0832L5.50338 45.2936C4.07632 44.6961 2.93056 43.8525 2.15356 42.8764C1.38023 41.905 1.00004 40.8403 1 39.788L1 18.212L1 18.2114C0.999457 17.1588 1.37935 16.0936 2.15268 15.1217C2.92967 14.1452 4.07573 13.3012 5.50329 12.7034C5.50331 12.7034 5.50334 12.7034 5.50337 12.7034L31.269 1.91687Z';
+
+const TOP_PATH = 'M25.2301 1.65603L25.2302 1.65601C26.3621 1.22994 27.6634 1 29 1C30.3366 1 31.6379 1.22994 32.7698 1.65601L32.7699 1.65603L53.5256 9.46696C54.6606 9.89419 55.553 10.4908 56.1468 11.1614C56.7354 11.8261 57 12.5245 57 13.1859V28.812C57 29.4734 56.7354 30.1718 56.1468 30.8365C55.553 31.507 54.6606 32.1037 53.5256 32.5309L53.8779 33.4668L53.5256 32.5309L32.7698 40.344C31.6379 40.7701 30.3366 41 29 41C27.6634 41 26.3621 40.7701 25.2302 40.344L4.47443 32.5309L4.1247 33.46L4.47441 32.5309C3.3394 32.1037 2.44704 31.507 1.85321 30.8365C1.26459 30.1718 1.00004 29.4734 1 28.812C1 28.812 1 28.812 1 28.812L1 13.188L1 13.1874C0.99962 12.5258 1.26393 11.8271 1.85254 11.1621C2.44634 10.4913 3.33892 9.89439 4.47434 9.46699C4.47436 9.46698 4.47439 9.46697 4.47441 9.46696L25.2301 1.65603Z';
+
+function buildActiveSVGs(hslColor) {
+  const { h, s, l } = hslColor;
+  const shadowFill = '#0e3c56';
+  const baseFill = `hsl(${h}, ${s}%, ${l}%)`;
+  const baseStroke = `hsl(${h + 12}, ${Math.max(s - 11, 0)}%, ${Math.max(l - 2.5, 0)}%)`;
+
+  return {
+    shadow: `<svg class="hex-shadow" width="58" height="42" viewBox="0 0 58 42"><path d="${SHADOW_PATH}" fill="${shadowFill}"/></svg>`,
+    base: `<svg class="hex-base" width="72" height="68" viewBox="0 0 72 68"><path d="${BASE_PATH_OUTER}" fill="${baseFill}"/><path d="${BASE_PATH_INNER}" fill="${baseFill}" stroke="${baseStroke}" stroke-width="2"/></svg>`,
+    top: `<svg class="hex-top" width="58" height="42" viewBox="0 0 58 42"><path d="${TOP_PATH}" fill="${baseFill}" stroke="${baseStroke}" stroke-width="2"/></svg>`
+  };
+}
+
+function buildLockedSVGs() {
+  const shadowFill = '#313436';
+  const fill = '#414447';
+  const stroke = '#313436';
+
+  return {
+    shadow: `<svg class="hex-shadow" width="58" height="42" viewBox="0 0 58 42"><path d="${SHADOW_PATH}" fill="${shadowFill}"/></svg>`,
+    base: `<svg class="hex-base" width="72" height="68" viewBox="0 0 72 68"><path d="${BASE_PATH_OUTER}" fill="${fill}"/><path d="${BASE_PATH_INNER}" fill="${fill}" stroke="${stroke}" stroke-width="2"/></svg>`,
+    top: `<svg class="hex-top" width="58" height="42" viewBox="0 0 58 42"><path d="${TOP_PATH}" fill="${fill}" stroke="${stroke}" stroke-width="2"/></svg>`
+  };
+}
 
 // ═══════════════════════════════════════════
 // DOM CACHE
@@ -296,7 +345,7 @@ function animateXP(from, to) {
 }
 
 // ═══════════════════════════════════════════
-// MAP RENDERING — Hexagonal Vertical
+// MAP RENDERING — Coddy.tech 3-Layer SVG Hexagons
 // ═══════════════════════════════════════════
 function renderMap() {
   if (!els.levelNodes) return;
@@ -332,7 +381,6 @@ function renderMap() {
 
       const node = document.createElement('div');
       node.className = `level-node ${state}`;
-      node.dataset.color = COLORS[levelIdx];
 
       // CONTINUAR button above active node
       if (isCurrent) {
@@ -346,35 +394,47 @@ function renderMap() {
         node.appendChild(continuarBtn);
       }
 
-      // Hexagon wrapper
-      const hexWrap = document.createElement('div');
-      hexWrap.className = 'hex-wrap';
+      // === 3-LAYER SVG HEXAGON ===
+      const hexNode = document.createElement('div');
+      hexNode.className = 'hex-node';
 
-      const hex = document.createElement('div');
-      hex.className = 'hex';
-
-      // Hex content
-      const numSpan = document.createElement('span');
-      numSpan.className = 'hex-num';
-      numSpan.textContent = levelIdx + 1;
-      hex.appendChild(numSpan);
-
-      // Lock icon for locked
+      let svgs;
       if (state === 'locked') {
-        const lockSpan = document.createElement('span');
-        lockSpan.className = 'hex-lock';
-        lockSpan.innerHTML = '<i data-lucide="lock" style="width:16px;height:16px;"></i>';
-        hex.appendChild(lockSpan);
+        svgs = buildLockedSVGs();
+      } else {
+        svgs = buildActiveSVGs(LEVEL_COLORS[levelIdx]);
       }
 
-      hexWrap.appendChild(hex);
+      // Layer 1: Shadow
+      hexNode.insertAdjacentHTML('beforeend', svgs.shadow);
+
+      // Layer 2: Base
+      hexNode.insertAdjacentHTML('beforeend', svgs.base);
+
+      // Layer 3: Top wrapper (with content)
+      const topWrapper = document.createElement('div');
+      topWrapper.className = 'hex-top-wrapper';
+      topWrapper.insertAdjacentHTML('beforeend', svgs.top);
+
+      // Content (number or lock icon)
+      const content = document.createElement('span');
+      content.className = 'hex-content';
+      if (state === 'locked') {
+        content.innerHTML = '<i data-lucide="lock" style="width:16px;height:16px;"></i>';
+      } else {
+        content.textContent = levelIdx + 1;
+      }
+      topWrapper.appendChild(content);
+      hexNode.appendChild(topWrapper);
+
+      node.appendChild(hexNode);
 
       // Check badge for completed
       if (isCompleted) {
         const checkSpan = document.createElement('span');
         checkSpan.className = 'hex-check';
         checkSpan.innerHTML = '<i data-lucide="check" style="width:12px;height:12px;"></i>';
-        hexWrap.appendChild(checkSpan);
+        node.appendChild(checkSpan);
       }
 
       // Player token for current
@@ -382,10 +442,8 @@ function renderMap() {
         const token = document.createElement('span');
         token.className = 'player-token';
         token.textContent = '\u25B2';
-        hexWrap.appendChild(token);
+        node.appendChild(token);
       }
-
-      node.appendChild(hexWrap);
 
       // Label
       const label = document.createElement('div');
