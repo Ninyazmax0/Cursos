@@ -652,6 +652,12 @@
                         const file = e.target.files[0];
                         if (!file) return;
                         
+                        if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
+                            alert('Solo se permiten imágenes (JPG, PNG, GIF). No SVG.');
+                            e.target.value = '';
+                            return;
+                        }
+                        
                         if (file.size > 5 * 1024 * 1024) {
                             alert('La imagen es muy grande (Máx 5MB)');
                             return;

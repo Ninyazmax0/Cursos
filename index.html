@@ -577,9 +577,14 @@
             
             const username = usernameInput.value.trim();
             const password = passwordInput.value.trim();
-            // Only allow alphanumeric and underscores, remove special chars
+            // Sanitize display name: keep letters (any language), numbers, spaces, hyphen, underscore.
+            // Removes <, >, ", ', &, /, etc. so the displayed name can never carry HTML/JS payloads.
+            const sanitizeName = (s) => s.replace(/[^\p{L}\p{N}\s_-]/gu, '').slice(0, 30);
+            const cleanName = sanitizeName(username);
+            // Only allow alphanumeric and underscores for the user id, remove special chars
             const cleanUsername = username.replace(/[^a-zA-Z0-9_]/g, '');
             if (cleanUsername.length < 3) return showError("El nombre debe tener al menos 3 caracteres (solo letras, números y _).");
+            if (cleanName.length < 2) return showError("El nombre debe contener al menos 2 caracteres visibles.");
             const userId = cleanUsername.toLowerCase();
 
             // 1. Basic Validation
@@ -647,7 +652,7 @@
                     }
 
                     // Create New User
-                    let avatarUrl = 'https://ui-avatars.com/api/?name='+username+'&background=random';
+                    let avatarUrl = 'https://ui-avatars.com/api/?name='+cleanName+'&background=random';
 
                     // Si hay avatar seleccionado, subirlo primero
                     if (selectedAvatarFile) {
@@ -667,7 +672,7 @@
                     const hashedPassword = await hashPassword(password);
                     let newUser = {
                         id: userId,
-                        name: username,
+                        name: cleanName,
                         password: hashedPassword,
                         avatar: avatarUrl,
                         isOnline: true,

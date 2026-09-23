@@ -588,7 +588,7 @@
                 card.innerHTML = `
                     <div class="text-center">
                         <div class="avatar-wrapper">
-                            <img src="${user.avatar || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.name)}"
+                            <img src="${escapeHtml(user.avatar || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.name))}"
                                  class="student-avatar"
                                  alt="${escapeHtml(user.name)}">
                             <div class="online-indicator ${isOnline ? 'online' : ''}"></div>

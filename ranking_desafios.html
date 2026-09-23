@@ -375,6 +375,11 @@
             }
         }
 
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
         function renderRanking(data) {
             document.getElementById('podium-container').style.display = 'grid';
             document.getElementById('ranking-list-container').style.display = 'block';
@@ -400,11 +405,11 @@
                     <div class="list-row">
                         <div class="row-rank">#${idx + 4}</div>
                         <div class="row-user">
-                            <img src="${user.userAvatar || 'https://ui-avatars.com/api/?name=' + user.userName}">
-                            <span>${user.userName}</span>
+                            <img src="${escapeHtml(user.userAvatar || 'https://ui-avatars.com/api/?name=' + escapeHtml(user.userName))}">
+                            <span>${escapeHtml(user.userName)}</span>
                         </div>
-                        <div class="row-flawless"><i data-lucide="zap"></i> ${user.perfectRuns || 0}</div>
-                        <div class="row-xp">${user.totalXP} XP</div>
+                        <div class="row-flawless"><i data-lucide="zap"></i> ${Number(user.perfectRuns) || 0}</div>
+                        <div class="row-xp">${Number(user.totalXP) || 0} XP</div>
                     </div>
                 `).join('');
             }

@@ -807,6 +807,11 @@ builtins.input = custom_input
             
             list.innerHTML = '';
             
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+            }
+
             errors.forEach((err, idx) => {
                 const item = document.createElement('div');
                 item.className = 'error-item';
@@ -825,7 +830,7 @@ builtins.input = custom_input
                 item.innerHTML = `
                     <i data-lucide="${typeIcon}" class="w-4 h-4 error-icon"></i>
                     <div class="error-content">
-                        <div class="error-message">${err.message.split('\n')[0]}</div>
+                        <div class="error-message">${escapeHtml(String(err.message).split('\n')[0])}</div>
                         ${err.line ? `<div class="error-location">Línea ${err.line}${err.column ? `, Columna ${err.column}` : ''}</div>` : ''}
                     </div>
                 `;

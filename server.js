@@ -17,7 +17,21 @@ const MIME = {
     '.md': 'text/markdown; charset=utf-8',
 };
 
+const SECURITY_HEADERS = {
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()'
+};
+
 http.createServer((req, res) => {
+    // Solo métodos de lectura
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+        res.writeHead(405, { 'Content-Type': 'text/plain', Allow: 'GET, HEAD' });
+        res.end('405 Method Not Allowed');
+        return;
+    }
+
     let url = req.url.split('?')[0];
 
     // Normalizar y decodificar la URL
@@ -47,13 +61,14 @@ http.createServer((req, res) => {
 
     fs.readFile(filePath, (err, data) => {
         if (err) {
+            const body = '404 Not Found: ' + url;
             res.writeHead(404, { 'Content-Type': 'text/plain' });
-            res.end('404 Not Found: ' + url);
+            res.end(req.method === 'HEAD' ? undefined : body);
             return;
         }
         const ext = path.extname(filePath);
-        res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
-        res.end(data);
+        res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', ...SECURITY_HEADERS });
+        res.end(req.method === 'HEAD' ? undefined : data);
     });
 }).listen(PORT, () => {
     console.log('Servidor en http://localhost:' + PORT);

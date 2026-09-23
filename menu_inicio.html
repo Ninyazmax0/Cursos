@@ -648,6 +648,12 @@
                         const file = e.target.files[0];
                         if (!file) return;
                         
+                        if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') {
+                            showGlobalToast('Error', 'Solo se permiten imágenes (JPG, PNG, GIF). No SVG.', 'error');
+                            e.target.value = '';
+                            return;
+                        }
+                        
                         if (file.size > 5 * 1024 * 1024) {
                             showGlobalToast('Error', 'La imagen es muy grande (Máx 5MB)', 'error');
                             return;
@@ -767,6 +773,11 @@
         }
 
         function startRealTimeUpdates() {
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+            }
+
             listenToUsers((users) => {
                 const classmatesGrid = document.getElementById('classmates-grid');
                 if (!classmatesGrid) return;
@@ -778,10 +789,11 @@
                     const avatar = document.createElement('div');
                     avatar.className = 'text-center';
                     avatar.innerHTML = `
-                        <img src="${user.avatar || 'https://ui-avatars.com/api/?name=' + user.name}" 
+                        <img src="${escapeHtml(user.avatar || 'https://ui-avatars.com/api/?name=' + escapeHtml(user.name))}" 
                              class="student-avatar-circle" 
-                             title="${user.name}">
-                        <p class="text-xs text-gray-400 mt-1">${user.name.split(' ')[0]}</p>
+                             alt="${escapeHtml(user.name)}"
+                             title="${escapeHtml(user.name)}">
+                        <p class="text-xs text-gray-400 mt-1">${escapeHtml(user.name.split(' ')[0])}</p>
                     `;
                     classmatesGrid.appendChild(avatar);
                 });

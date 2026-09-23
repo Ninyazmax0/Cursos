@@ -1,4 +1,4 @@
-const courseData = [
+window.courseData = [
     {
         "title": "Nivel 1: Fundamentos de Ruby",
         "lesson": [

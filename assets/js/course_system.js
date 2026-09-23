@@ -104,3 +104,10 @@ window.tryAwardSandboxExplorer = async function() {
         m.checkAchievement('sandbox_explorer');
     } catch(e){}
 };
+
+// Botón "Limpiar" de la consola de los cursos
+function clearConsole(containerId) {
+    const el = document.getElementById(containerId);
+    if (el) el.innerHTML = '';
+}
+window.clearConsole = clearConsole;
