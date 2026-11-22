@@ -12,9 +12,12 @@
     --font-sans: 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* Background images - set by background-manager.js */
-    --bg-day: url('https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif');
-    --bg-night: url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif');
+    /* Background images - set by background-manager.js
+       El fondo por defecto es Tokyo Night local (assets/css/tokyo-night-bg.css).
+       Aqui solo se guarda una imagen cuando el usuario elige un fondo propio. */
+    --bg-day: none;
+    --bg-night: none;
+    --bg-fallback: #1a1b26;
 }
 
 body {

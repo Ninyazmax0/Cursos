@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla · Vista de Nivel — Status Code 418</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-base: #0a0812;
+            --bg-night: none;
+            --panel: linear-gradient(165deg, rgba(18, 22, 42, 0.86) 0%, rgba(22, 27, 50, 0.80) 45%, rgba(16, 19, 38, 0.88) 100%);
+            --panel-border: rgba(120, 140, 220, 0.14);
+            --card: rgba(26, 31, 56, 0.62);
+            --card-border: rgba(130, 150, 230, 0.10);
+            --blue: #3b82f6;
+            --blue-soft: rgba(70, 110, 230, 0.14);
+            --green: #4ade80;
+            --green-soft: rgba(74, 222, 128, 0.10);
+            --purple: #818cf8;
+            --hl: #6ea8ff;
+            --text: #e7eaf3;
+            --muted: #98a0b5;
+            --faint: #5d6579;
+            --track: rgba(58, 68, 110, 0.55);
+            --locked-bg: rgba(40, 47, 78, 0.55);
+            --row-hover: rgba(140, 160, 240, 0.06);
+            --divider: rgba(140, 160, 240, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+            background: var(--bg-base) var(--bg-night) center / cover no-repeat fixed;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, rgba(8, 8, 20, 0.25) 0%, rgba(6, 6, 16, 0.55) 100%);
+            pointer-events: none;
+        }
+
+        .panel {
+            width: 100%;
+            max-width: 1280px;
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 18px;
+            backdrop-filter: blur(20px) saturate(1.1);
+            -webkit-backdrop-filter: blur(20px) saturate(1.1);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 640px;
+            animation: panelIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes panelIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ===== Header ===== */
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .brand {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.18), rgba(59, 130, 246, 0.12));
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            display: grid;
+            place-items: center;
+            color: var(--purple);
+            flex-shrink: 0;
+        }
+
+        .brand svg { width: 18px; height: 18px; }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            color: var(--muted);
+            flex: 1;
+            min-width: 0;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .breadcrumb a:hover,
+        .breadcrumb a:focus-visible {
+            color: var(--text);
+        }
+
+        .breadcrumb .sep { color: var(--faint); }
+
+        .breadcrumb .current {
+            color: var(--hl);
+            font-weight: 700;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+            flex-shrink: 0;
+        }
+
+        .icon-btn svg { width: 18px; height: 18px; }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border-color: var(--panel-border);
+        }
+
+        .icon-btn:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        /* ===== Body layout ===== */
+        .panel-body {
+            display: grid;
+            grid-template-columns: 264px minmax(0, 1fr) 296px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* ===== Left: steps ===== */
+        .steps-col {
+            border-right: 1px solid var(--panel-border);
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .level-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .level-head-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(145deg, rgba(70, 110, 230, 0.22), rgba(70, 110, 230, 0.10));
+            border: 1px solid rgba(90, 130, 240, 0.35);
+            display: grid;
+            place-items: center;
+            color: var(--hl);
+            flex-shrink: 0;
+        }
+
+        .level-head-icon svg { width: 19px; height: 19px; }
+
+        .level-head-text .lh-num {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .level-head-text .lh-title {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 30px minmax(0, 1fr);
+            gap: 12px;
+            position: relative;
+        }
+
+        .step-rail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-node {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 12.5px;
+            font-weight: 800;
+            z-index: 1;
+            flex-shrink: 0;
+            background: var(--locked-bg);
+            border: 2px solid rgba(110, 125, 190, 0.35);
+            color: var(--faint);
+            transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+
+        .step-line {
+            flex: 1;
+            width: 2px;
+            min-height: 18px;
+            margin: 4px 0 0;
+            background: rgba(110, 125, 190, 0.30);
+            transition: background 0.2s;
+        }
+
+        .step:last-child .step-line { display: none; }
+
+        .step.done .step-node {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+        }
+
+        .step.done .step-line {
+            background: var(--blue);
+        }
+
+        .step.current .step-line {
+            background: linear-gradient(var(--blue), rgba(110, 125, 190, 0.30));
+        }
+
+        .step.current .step-node {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
+        }
+
+        .step-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            padding: 10px 12px;
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+            color: inherit;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .step-btn:hover {
+            background: var(--row-hover);
+        }
+
+        .step-btn:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        .step.current .step-btn {
+            background: linear-gradient(90deg, rgba(70, 110, 230, 0.18), rgba(70, 110, 230, 0.05));
+            border-color: rgba(90, 130, 240, 0.35);
+        }
+
+        .step-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .step-title-row svg {
+            width: 15px;
+            height: 15px;
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+
+        .step.current .step-title-row svg { color: var(--hl); }
+
+        .step-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .step-meta {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 500;
+            padding-left: 23px;
+        }
+
+        /* ===== Main: lesson ===== */
+        .lesson-col {
+            padding: 26px 30px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow-y: auto;
+        }
+
+        .lesson-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, rgba(70, 110, 230, 0.22), rgba(70, 110, 230, 0.10));
+            border: 1px solid rgba(90, 130, 240, 0.35);
+            display: grid;
+            place-items: center;
+            color: var(--hl);
+            flex-shrink: 0;
+        }
+
+        .lesson-icon svg { width: 24px; height: 24px; }
+
+        .lesson-titles { flex: 1; min-width: 0; }
+
+        .lesson-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .lesson-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .lesson-meta svg { width: 14px; height: 14px; }
+
+        .reading-progress {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 7px;
+            flex-shrink: 0;
+            padding-top: 4px;
+        }
+
+        .reading-progress .rp-label {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .reading-progress .rp-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rp-track {
+            width: 150px;
+            height: 7px;
+            background: var(--track);
+            border-radius: 99px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+        }
+
+        .rp-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2f6fed, #5b9dff);
+            border-radius: 99px;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .rp-pct {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text);
+            min-width: 34px;
+            text-align: right;
+        }
+
+        .lesson-divider {
+            height: 1px;
+            background: var(--divider);
+            margin-bottom: 24px;
+        }
+
+        .lesson-content {
+            flex: 1;
+        }
+
+        .lesson-content h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.015em;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .lesson-content p {
+            font-size: 15.5px;
+            line-height: 1.75;
+            color: #c3c9dc;
+            margin-bottom: 14px;
+            max-width: 640px;
+        }
+
+        .lesson-content p .hl {
+            color: var(--hl);
+            font-weight: 800;
+        }
+
+        .lesson-content ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 4px 0 16px;
+            max-width: 640px;
+        }
+
+        .lesson-content ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #c3c9dc;
+        }
+
+        .lesson-content ul li svg {
+            width: 17px;
+            height: 17px;
+            color: var(--green);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .lesson-content pre {
+            background: rgba(10, 13, 28, 0.75);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 16px 18px;
+            font-family: 'Cascadia Code', 'Consolas', monospace;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #a9e6b0;
+            overflow-x: auto;
+            margin-bottom: 18px;
+            max-width: 640px;
+        }
+
+        .lesson-content pre .cmt { color: #6a7490; }
+
+        /* Key concept callout */
+        .callout {
+            background: linear-gradient(135deg, rgba(70, 110, 230, 0.12), rgba(70, 110, 230, 0.05));
+            border: 1px solid rgba(90, 130, 240, 0.28);
+            border-radius: 14px;
+            padding: 20px 22px;
+            max-width: 640px;
+            margin-top: 22px;
+            animation: cardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .callout-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: var(--hl);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .callout-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .callout-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(70, 110, 230, 0.25);
+            border: 1px solid rgba(90, 130, 240, 0.45);
+            display: grid;
+            place-items: center;
+            color: #93c5fd;
+            flex-shrink: 0;
+        }
+
+        .callout-icon svg { width: 18px; height: 18px; }
+
+        .callout-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .callout-text {
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: #b6bdd4;
+        }
+
+        /* ===== Right: in this lesson ===== */
+        .toc-col {
+            border-left: 1px solid var(--panel-border);
+            padding: 26px 22px;
+        }
+
+        .toc-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .toc-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border: 1px solid transparent;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .toc-icon svg { width: 16px; height: 16px; }
+
+        .toc-icon.blue {
+            background: rgba(70, 110, 230, 0.20);
+            border-color: rgba(90, 130, 240, 0.40);
+            color: var(--hl);
+        }
+
+        .toc-icon.dim {
+            background: var(--locked-bg);
+            border-color: rgba(110, 125, 190, 0.30);
+            color: var(--muted);
+        }
+
+        .toc-icon.green {
+            background: var(--green-soft);
+            border-color: rgba(74, 222, 128, 0.30);
+            color: var(--green);
+        }
+
+        .toc-item.current .toc-icon {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+        }
+
+        .toc-item.done .toc-icon {
+            background: var(--green-soft);
+            border-color: rgba(74, 222, 128, 0.35);
+            color: var(--green);
+        }
+
+        .toc-text .toc-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.3;
+            margin-bottom: 2px;
+        }
+
+        .toc-text .toc-desc {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        .toc-divider {
+            height: 1px;
+            background: var(--divider);
+            margin-bottom: 16px;
+        }
+
+        .toc-time {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc-time svg {
+            width: 17px;
+            height: 17px;
+            color: var(--muted);
+        }
+
+        .toc-time .tt-label {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .toc-time .tt-value {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        /* ===== Footer ===== */
+        .panel-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 24px;
+            border-top: 1px solid var(--panel-border);
+            background: rgba(12, 15, 32, 0.45);
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 22px;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1px solid rgba(110, 125, 190, 0.30);
+            background: rgba(40, 47, 78, 0.45);
+            color: var(--text);
+            transition: filter 0.15s, transform 0.15s, opacity 0.15s, background 0.15s;
+        }
+
+        .nav-btn svg { width: 16px; height: 16px; }
+
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(55, 64, 100, 0.55);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:active:not(:disabled) { transform: translateY(0); }
+
+        .nav-btn:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(180deg, #3f88f7, #2f6fed);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+        }
+
+        .nav-btn.primary:hover:not(:disabled) {
+            filter: brightness(1.1);
+        }
+
+        .footer-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-count {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(110, 125, 190, 0.35);
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .dot:hover { transform: scale(1.2); }
+
+        .dot:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        .dot.active {
+            background: var(--blue);
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1080px) {
+            .panel-body {
+                grid-template-columns: 230px minmax(0, 1fr);
+            }
+
+            .toc-col {
+                grid-column: 1 / -1;
+                border-left: none;
+                border-top: 1px solid var(--panel-border);
+            }
+
+            .toc-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            body { padding: 12px; }
+
+            .panel-header { padding: 12px 16px; gap: 10px; }
+
+            .breadcrumb .crumb-hide { display: none; }
+
+            .panel-body {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-col {
+                border-right: none;
+                border-bottom: 1px solid var(--panel-border);
+                padding: 16px;
+            }
+
+            .steps-list {
+                flex-direction: row;
+                gap: 8px;
+                overflow-x: auto;
+            }
+
+            .step {
+                grid-template-columns: 1fr;
+                min-width: 170px;
+            }
+
+            .step-rail { display: none; }
+
+            .lesson-col { padding: 20px 16px; }
+
+            .lesson-head { flex-wrap: wrap; }
+
+            .reading-progress { align-items: flex-start; width: 100%; }
+
+            .panel-footer { flex-wrap: wrap; justify-content: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+</head>
+<body>
+
+    <div class="panel" role="dialog" aria-labelledby="lessonTitle" aria-modal="false">
+
+        <!-- Header -->
+        <header class="panel-header">
+            <div class="brand" aria-hidden="true">
+                <i data-lucide="code-2"></i>
+            </div>
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="#" class="crumb-hide">Cursos</a>
+                <span class="sep crumb-hide" aria-hidden="true">/</span>
+                <a href="#" class="crumb-hide">Fundamentos</a>
+                <span class="sep crumb-hide" aria-hidden="true">/</span>
+                <a href="plantilla_panel_niveles.html" class="crumb-hide">Introducción a la Programación</a>
+                <span class="sep crumb-hide" aria-hidden="true">/</span>
+                <span class="current" aria-current="page" id="bcLevel">Nivel 1: Qué es un Algoritmo?</span>
+            </nav>
+            <button type="button" class="icon-btn" aria-label="Cerrar nivel">
+                <i data-lucide="x"></i>
+            </button>
+        </header>
+
+        <!-- Body -->
+        <div class="panel-body">
+
+            <!-- Left: steps -->
+            <aside class="steps-col" aria-label="Pasos del nivel">
+                <div class="level-head">
+                    <span class="level-head-icon" aria-hidden="true">
+                        <i data-lucide="layers"></i>
+                    </span>
+                    <div class="level-head-text">
+                        <div class="lh-num">Nivel 1</div>
+                        <div class="lh-title">Qué es un Algoritmo?</div>
+                    </div>
+                </div>
+                <ol class="steps-list" id="stepsList">
+                    <!-- filled by JS -->
+                </ol>
+            </aside>
+
+            <!-- Main: lesson -->
+            <main class="lesson-col">
+                <div class="lesson-head">
+                    <div class="lesson-icon" id="lessonIcon" aria-hidden="true">
+                        <i data-lucide="book-open"></i>
+                    </div>
+                    <div class="lesson-titles">
+                        <h1 class="lesson-title" id="lessonTitle">Teoría y Conceptos</h1>
+                        <div class="lesson-meta">
+                            <i data-lucide="clock"></i>
+                            <span id="lessonMeta">Lectura · 3 min</span>
+                        </div>
+                    </div>
+                    <div class="reading-progress">
+                        <span class="rp-label" id="rpLabel">Progreso de lectura</span>
+                        <div class="rp-row">
+                            <div class="rp-track" role="progressbar"
+                                 aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"
+                                 aria-label="Progreso de la lección" id="rpBar">
+                                <div class="rp-fill" id="rpFill" style="width: 33%"></div>
+                            </div>
+                            <span class="rp-pct" id="rpPct">33%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lesson-divider" aria-hidden="true"></div>
+
+                <div class="lesson-content" id="lessonContent">
+                    <!-- filled by JS -->
+                </div>
+            </main>
+
+            <!-- Right: in this lesson -->
+            <aside class="toc-col" aria-label="En esta lección">
+                <h2 class="toc-title">En esta lección</h2>
+                <ul class="toc-list" id="tocList">
+                    <!-- filled by JS -->
+                </ul>
+                <div class="toc-divider" aria-hidden="true"></div>
+                <div class="toc-time">
+                    <i data-lucide="clock" aria-hidden="true"></i>
+                    <div>
+                        <div class="tt-label">Tiempo estimado</div>
+                        <div class="tt-value" id="tocTime">3 minutos</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Footer -->
+        <footer class="panel-footer">
+            <button type="button" class="nav-btn" id="prevBtn" disabled>
+                <i data-lucide="arrow-left"></i> Anterior
+            </button>
+            <div class="footer-center">
+                <span class="footer-count" id="stepCount">1 de 3</span>
+                <div class="dots" id="dots" role="tablist" aria-label="Pasos">
+                    <button type="button" class="dot active" data-idx="0" aria-label="Paso 1" role="tab" aria-selected="true"></button>
+                    <button type="button" class="dot" data-idx="1" aria-label="Paso 2" role="tab" aria-selected="false"></button>
+                    <button type="button" class="dot" data-idx="2" aria-label="Paso 3" role="tab" aria-selected="false"></button>
+                </div>
+            </div>
+            <button type="button" class="nav-btn primary" id="nextBtn">
+                Siguiente <i data-lucide="arrow-right"></i>
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        const steps = [
+            {
+                name: 'Teoría y Conceptos',
+                kind: 'Lectura',
+                min: 3,
+                icon: 'book-open',
+                tocDesc: 'Conceptos teóricos y ejemplos.',
+                tocIcon: 'book-open',
+                rpLabel: 'Progreso de lectura',
+                content: `
+                    <h2>¿Qué es un algoritmo?</h2>
+                    <p>Un <strong class="hl">algoritmo</strong> es simplemente una serie de pasos lógicos y precisos para resolver un problema. Piensa en una receta de cocina: lleva instrucciones exactas. Si alteras el orden y cocinas el huevo antes de romperlo... ¡desastre!</p>
+                    <div class="callout">
+                        <div class="callout-label">Concepto clave</div>
+                        <div class="callout-head">
+                            <span class="callout-icon" aria-hidden="true"><i data-lucide="lightbulb"></i></span>
+                            <span class="callout-title">Algoritmo</span>
+                        </div>
+                        <p class="callout-text">Es un conjunto de pasos ordenados y finitos que, al ser ejecutados, resuelven un problema o realizan una tarea.</p>
+                    </div>
+                `
+            },
+            {
+                name: 'Ejemplos Prácticos',
+                kind: 'Ejercicio',
+                min: 4,
+                icon: 'code-2',
+                tocDesc: 'Pon en práctica lo aprendido.',
+                tocIcon: 'code-2',
+                rpLabel: 'Progreso del ejercicio',
+                content: `
+                    <h2>El mismo algoritmo, en código</h2>
+                    <p>Un programa es un algoritmo escrito en un lenguaje que la máquina entiende. Mira cómo se ven los pasos de una receta en Python:</p>
+                    <pre><span class="cmt"># Preparar un sándwich</span>
+poner_pan()
+poner_queso()
+poner_jamon()
+cerrar_sandwich()
+                    </pre>
+                    <p>Cada línea es un paso. El orden importa: si cierras el sándwich antes de poner el relleno... otra vez el desastre.</p>
+                    <div class="callout">
+                        <div class="callout-label">Concepto clave</div>
+                        <div class="callout-head">
+                            <span class="callout-icon" aria-hidden="true"><i data-lucide="lightbulb"></i></span>
+                            <span class="callout-title">Orden importa</span>
+                        </div>
+                        <p class="callout-text">Cambiar el orden de los pasos cambia el resultado. Por eso un algoritmo siempre dice "pasos ordenados".</p>
+                    </div>
+                `
+            },
+            {
+                name: 'Resumen y Repaso',
+                kind: 'Ejercicio',
+                min: 3,
+                icon: 'circle-check',
+                tocDesc: 'Refuerza lo más importante.',
+                tocIcon: 'circle-check',
+                rpLabel: 'Progreso del repaso',
+                content: `
+                    <h2>Lo más importante</h2>
+                    <p>Repasa lo esencial antes de avanzar al siguiente nivel:</p>
+                    <ul>
+                        <li><i data-lucide="check"></i> Un algoritmo es una serie de pasos ordenados y finitos.</li>
+                        <li><i data-lucide="check"></i> Sirve para resolver un problema o hacer una tarea.</li>
+                        <li><i data-lucide="check"></i> El orden de los pasos cambia el resultado.</li>
+                        <li><i data-lucide="check"></i> Un programa es un algoritmo en un lenguaje de código.</li>
+                    </ul>
+                    <div class="callout">
+                        <div class="callout-label">Concepto clave</div>
+                        <div class="callout-head">
+                            <span class="callout-icon" aria-hidden="true"><i data-lucide="lightbulb"></i></span>
+                            <span class="callout-title">Pasos ordenados y finitos</span>
+                        </div>
+                        <p class="callout-text">Si un algoritmo se pudiera repetir para siempre o no supiera cuándo parar, no serviría. Siempre termina.</p>
+                    </div>
+                `
+            }
+        ];
+
+        let current = 0;
+        const pct = i => Math.round(((i + 1) / steps.length) * 100);
+
+        const $ = id => document.getElementById(id);
+
+        function renderSteps() {
+            $('stepsList').innerHTML = steps.map((s, i) => {
+                const state = i < current ? 'done' : i === current ? 'current' : '';
+                return `
+                    <li class="step ${state}">
+                        <div class="step-rail" aria-hidden="true">
+                            <span class="step-node">${i + 1}</span>
+                            <span class="step-line"></span>
+                        </div>
+                        <button type="button" class="step-btn" data-idx="${i}"
+                                ${i === current ? 'aria-current="step"' : ''}>
+                            <span class="step-title-row">
+                                <i data-lucide="${s.icon}"></i>
+                                <span class="step-name">${s.name}</span>
+                            </span>
+                            <span class="step-meta">${s.kind} · ${s.min} min</span>
+                        </button>
+                    </li>`;
+            }).join('');
+        }
+
+        function renderToc() {
+            $('tocList').innerHTML = steps.map((s, i) => {
+                const cls = i < current ? 'done' : i === current ? 'current' : '';
+                const iconCls = i < current ? '' : i === current ? 'blue' : 'dim';
+                const iconName = i < current ? 'check' : s.tocIcon;
+                return `
+                    <li class="toc-item ${cls}">
+                        <span class="toc-icon ${i < current ? '' : iconCls}" aria-hidden="true">
+                            <i data-lucide="${iconName}"></i>
+                        </span>
+                        <div class="toc-text">
+                            <div class="toc-name">${s.name}</div>
+                            <div class="toc-desc">${s.tocDesc}</div>
+                        </div>
+                    </li>`;
+            }).join('');
+        }
+
+        function render() {
+            const s = steps[current];
+            const p = pct(current);
+
+            renderSteps();
+            renderToc();
+
+            $('lessonIcon').innerHTML = `<i data-lucide="${s.icon}"></i>`;
+            $('lessonTitle').textContent = s.name;
+            $('lessonMeta').textContent = `${s.kind} · ${s.min} min`;
+            $('rpLabel').textContent = s.rpLabel;
+            $('rpFill').style.width = p + '%';
+            $('rpPct').textContent = p + '%';
+            $('rpBar').setAttribute('aria-valuenow', p);
+            $('lessonContent').innerHTML = s.content;
+            $('tocTime').textContent = `${s.min} minutos`;
+            $('stepCount').textContent = `${current + 1} de ${steps.length}`;
+
+            $('prevBtn').disabled = current === 0;
+            $('nextBtn').disabled = current === steps.length - 1;
+
+            document.querySelectorAll('.dot').forEach((d, i) => {
+                d.classList.toggle('active', i === current);
+                d.setAttribute('aria-selected', i === current);
+            });
+
+            lucide.createIcons();
+        }
+
+        function goTo(i) {
+            if (i < 0 || i >= steps.length || i === current) return;
+            current = i;
+            render();
+        }
+
+        $('prevBtn').addEventListener('click', () => goTo(current - 1));
+        $('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+        $('dots').addEventListener('click', e => {
+            const dot = e.target.closest('.dot');
+            if (dot) goTo(Number(dot.dataset.idx));
+        });
+
+        $('stepsList').addEventListener('click', e => {
+            const btn = e.target.closest('.step-btn');
+            if (btn) goTo(Number(btn.dataset.idx));
+        });
+
+        document.querySelector('.panel-header .icon-btn').addEventListener('click', () => {
+            window.location.href = 'plantilla_panel_niveles.html';
+        });
+
+        render();
+    </script>
+</body>
+</html>

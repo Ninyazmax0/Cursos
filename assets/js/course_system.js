@@ -28,6 +28,17 @@ async function saveQuizScore(score, total, courseId, levelNumber) {
             console.error(' Error saving quiz history:', e);
         }
     }
+
+    // Logros derivados de completar un nivel: racha diaria, examen perfecto y secretos
+    try {
+        if (typeof window.checkStreakAchievement === 'function') window.checkStreakAchievement();
+        if (score === total && levelNumber >= 20 && typeof window.tryAwardQuizGenius === 'function') {
+            window.tryAwardQuizGenius();
+        }
+        if (typeof window.checkSecretUnlocks === 'function') window.checkSecretUnlocks();
+    } catch (e) {
+        console.error(' Error awarding level achievements:', e);
+    }
 }
 
 // ===== BOTÓN SIGUIENTE NIVEL =====

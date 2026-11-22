@@ -382,6 +382,12 @@ export async function saveProfileChanges(userId) {
             Object.assign(currentUser, updatedData);
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
         }
+
+        // Logro: perfil actualizado
+        try {
+            const { checkAchievement } = await import('./achievements.js');
+            await checkAchievement('profile_updated');
+        } catch (e) { /* el logro no debe bloquear el guardado */ }
         
         console.log('✅ Perfil actualizado');
         closeEditProfileModal();

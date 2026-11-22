@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calabozo de Lógica - Arcadia</title>
+<link rel="icon" href="https://unpkg.com/lucide@latest" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+        font-family: 'Nunito', 'Segoe UI', sans-serif;
+        color: #e7eaf3;
+        background:
+            radial-gradient(ellipse at 20% -10%, rgba(244, 114, 182, 0.18), transparent 55%),
+            radial-gradient(ellipse at 90% 110%, rgba(129, 140, 248, 0.20), transparent 55%),
+            linear-gradient(165deg, rgba(18, 22, 42, 0.96) 0%, rgba(22, 27, 50, 0.92) 50%, rgba(13, 15, 30, 0.96) 100%);
+        overflow-x: hidden;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 18px 22px 40px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    .back-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 8px 14px; border-radius: 10px; text-decoration: none;
+        background: rgba(244, 114, 182, 0.12); color: #f9a8d4;
+        border: 1px solid rgba(244, 114, 182, 0.28); font-weight: 700; font-size: 14px;
+        transition: all .2s;
+    }
+    .back-btn:hover { background: rgba(244, 114, 182, 0.22); transform: translateY(-1px); }
+    .brand { display: flex; align-items: center; gap: 10px; flex: 1; }
+    .brand .logo { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+        background: linear-gradient(135deg, rgba(244,114,182,.25), rgba(129,140,248,.25)); border: 1px solid rgba(244,114,182,.3); font-size: 20px; }
+    .brand h1 { font-size: 22px; font-weight: 800; letter-spacing: .3px; }
+    .brand h1 .arc { background: linear-gradient(90deg,#f472b6,#a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .brand .sub { font-size: 12px; color: #98a0b5; font-weight: 600; }
+
+    .layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 1050px) { .layout { grid-template-columns: 1fr 1fr; } .toc-col { grid-column: 1 / -1; } }
+    @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+        background: rgba(26, 31, 56, 0.62);
+        border: 1px solid rgba(130, 150, 230, 0.12);
+        border-radius: 16px;
+        backdrop-filter: blur(18px) saturate(1.1);
+        padding: 16px;
+    }
+    .card h2 { font-size: 15px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; color: #c7cdf0; }
+
+    /* ======== ZONA JUEGO / CANVAS ======== */
+    .play-col { display: flex; flex-direction: column; gap: 16px; }
+    .board-wrap { position: relative; width: 100%; }
+    canvas { width: 100%; display: block; border-radius: 14px; border: 1px solid rgba(130,150,230,.16);
+        background: linear-gradient(180deg, rgba(13,15,30,.9), rgba(22,27,50,.9));
+        box-shadow: inset 0 0 40px rgba(0,0,0,.35); }
+    .hud { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hud .chip { flex: 1; min-width: 90px; background: rgba(20,24,44,.7); border: 1px solid rgba(130,150,230,.14);
+        border-radius: 12px; padding: 10px 12px; text-align: center; }
+    .hud .chip .n { font-size: 20px; font-weight: 800; }
+    .hud .chip .l { font-size: 10px; letter-spacing: 1.2px; text-transform: uppercase; color: #98a0b5; font-weight: 700; }
+    .chip.y .n { color: #f472b6; } .chip.g .n { color: #4ade80; } .chip.b .n { color: #a5b4fc; } .chip.p .n { color: #fbbf24; }
+    .stars { display: flex; gap: 3px; font-size: 16px; }
+
+    .mission { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45;
+        background: linear-gradient(120deg, rgba(244,114,182,.10), rgba(129,140,248,.10)); border: 1px solid rgba(244,114,182,.22); }
+    .mission b { color: #f9a8d4; }
+    .mission .code { font-family: 'JetBrains Mono', monospace; color: #fbbf24; font-size: 12px; }
+
+    /* ======== MAZO / PROGRAMACIÓN ======== */
+    .toc-col { display: flex; flex-direction: column; gap: 16px; }
+    .prog-area { min-height: 118px; display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; align-content: flex-start;
+        position: relative; }
+    .prog-token { font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 7px 10px; border-radius: 9px;
+        background: rgba(129,140,248,.14); border: 1px solid rgba(129,140,248,.4); cursor: pointer; font-weight: 700;
+        color: #c7d2fe; transition: all .15s; position: relative; }
+    .prog-token:hover { background: rgba(129,140,248,.26); transform: translateY(-1px); }
+    .prog-token.loop { background: rgba(251,191,36,.12); border-color: rgba(251,191,36,.45); color: #fde68a; }
+    .prog-token.loop.open { background: rgba(251,191,36,.24); border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.25); }
+    .prog-token.fn { background: rgba(74,222,128,.12); border-color: rgba(74,222,128,.4); color: #bbf7d0; }
+    .prog-token.call { background: rgba(74,222,128,.14); border-color: rgba(74,222,128,.5); }
+    .prog-token.idx { position: absolute; top: -7px; right: -4px; font-size: 8.5px; font-weight: 800; color: #f9a8d4; background: rgba(244,114,182,.25); padding: 1px 4px; border-radius: 6px; }
+    .prog-empty { color: #5d6579; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; width: 100%; height: 90px; }
+    .palette { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .cmd { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 10px; border-radius: 12px;
+        font-size: 20px; border: 1px solid rgba(130,150,230,.25); background: rgba(30,36,64,.7); font-family: 'JetBrains Mono',monospace;
+        cursor: pointer; transition: all .15s; user-select: none; }
+    .cmd:hover { border-color: rgba(244,114,182,.55); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(244,114,182,.15); }
+    .cmd .lbl { font-size: 9.5px; letter-spacing: .6px; color: #98a0b5; font-family: 'Nunito'; font-weight: 800; text-transform: uppercase; }
+    .cmd.locked { opacity: .28; cursor: not-allowed; filter: grayscale(.6); }
+    .cmd.locked:hover { transform: none; box-shadow: none; border-color: rgba(130,150,230,.25); }
+    .cmd .ak { font-size: 8.5px; color: #5d6579; font-weight: 700; }
+    .run-row { display: flex; gap: 8px; margin-top: 14px; }
+    .btn { flex: 1; padding: 12px; border: none; border-radius: 12px; font-family: 'Nunito'; font-size: 15px; font-weight: 800;
+        cursor: pointer; transition: all .18s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+    .btn.run { background: linear-gradient(135deg, #f472b6, #a855f7); color: #fff; box-shadow: 0 6px 20px rgba(244,114,182,.25); }
+    .btn.run:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(244,114,182,.4); }
+    .btn.reset { background: rgba(129,140,248,.14); color: #c7d2fe; border: 1px solid rgba(129,140,248,.35); }
+    .btn.reset:hover:not(:disabled) { background: rgba(129,140,248,.24); }
+    .speed { font-size: 11px; font-weight: 800; color: #98a0b5; background: rgba(20,24,44,.6); border-radius: 8px; padding: 4px 8px; cursor: pointer; border: 1px solid rgba(130,150,230,.15); }
+
+    /* ======== GRIMORIO ======== */
+    .grim-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .gram { background: rgba(20,24,44,.65); border: 1px solid rgba(130,150,230,.13); border-radius: 12px; padding: 12px; transition: all .18s; }
+    .gram:hover { border-color: rgba(244,114,182,.35); transform: translateY(-2px); }
+    .gram .ic { font-size: 22px; }
+    .gram .nm { font-size: 13px; font-weight: 800; margin: 6px 0 4px; }
+    .gram .ds { font-size: 11px; color: #98a0b5; line-height: 1.4; }
+    .gram .py { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fbbf24; background: rgba(0,0,0,.35); border-radius: 6px; padding: 4px 6px; margin-top: 7px; }
+
+    .translation { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; color: #c7d2fe;
+        background: rgba(0,0,0,.35); border-radius: 10px; padding: 12px 14px; min-height: 60px; overflow-x: auto; white-space: pre; }
+    .translation .kw { color: #f472b6; } .translation .fn { color: #4ade80; } .translation .cm { color: #5d6579; }
+
+    .toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(80px); opacity: 0;
+        background: rgba(18,22,42,.96); border: 1px solid rgba(244,114,182,.4); padding: 14px 22px; border-radius: 14px;
+        font-weight: 800; transition: all .35s; z-index: 60; pointer-events: none; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.win { border-color: rgba(74,222,128,.5); }
+
+    .fn-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .fn-tab { padding: 7px 14px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; background: rgba(20,24,44,.6);
+        border: 1px solid rgba(130,150,230,.18); color: #98a0b5; transition: all .15s; }
+    .fn-tab.on { background: rgba(74,222,128,.16); border-color: rgba(74,222,128,.5); color: #bbf7d0; }
+    .fn-tab.call { background: rgba(129,140,248,.14); border-color: rgba(129,140,248,.4); color: #c7d2fe; }
+</style>
+    <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <a class="back-btn" href="desafios_hub.html">&#8592; Arcadia</a>
+        <div class="brand">
+            <div class="logo">&#9962;</div>
+            <div>
+                <h1><span class="arc">Calabozo de Lógica</span></h1>
+                <div class="sub">Pura lógica | programación sin sintaxis | niveles infinitos</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- COLUMNA: TABLERO -->
+        <div class="play-col">
+            <div class="card">
+                <h2><span>&#128309;</span> Dungeon <span id="floor-lab" class="code"></span></h2>
+                <div class="board-wrap">
+                    <canvas id="game" width="560" height="560"></canvas>
+                </div>
+                <div class="hud" style="margin-top:12px;">
+                    <div class="chip b"><div class="n" id="hud-runas">0/0</div><div class="l">Runas</div></div>
+                    <div class="chip g"><div class="n" id="hud-cmd">0</div><div class="l">Comandos</div></div>
+                    <div class="chip p"><div class="stars" id="hud-stars" style="justify-content:center;align-items:center;height:20px;">&#9734;&#9734;&#9734;</div><div class="l">Objetivo</div></div>
+                    <div class="chip y"><div class="n" id="hud-gems">0</div><div class="l">Gemitas</div></div>
+                </div>
+                <div class="mission" id="mission"></div>
+            </div>
+        </div>
+
+        <!-- COLUMNA: PROGRAMACIÓN -->
+        <div class="toc-col">
+            <div class="card">
+                <h2><span>&#9881;</span> Programa del robot</h2>
+                <div class="fn-tabs">
+                    <div class="fn-tab on" data-fn="main">Principal</div>
+                    <div class="fn-tab call" data-fn="F1">Funci&oacute;n F1</div>
+                    <div class="fn-tab call" data-fn="F2">Funci&oacute;n F2</div>
+                </div>
+                <div class="prog-area" id="prog-area"></div>
+                <div class="palette" id="palette"></div>
+                <div class="run-row">
+                    <button class="btn run" id="btn-run">&#9654; Ejecutar</button>
+                    <button class="btn reset" id="btn-reset">&#8634;</button>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+                    <button class="btn reset" id="btn-next" disabled style="flex:0 1 auto;padding:9px 18px;font-size:14px;">Siguiente piso</button>
+                    <span class="speed" id="speed-lab">Velocidad x1</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><span>&#128217;</span> Grimorio — el libro con la lupa <span style="font-size:11px;color:#5d6579;" id="grim-sub"></span></h2>
+                <div class="grim-row" id="grim-row"></div>
+            </div>
+
+            <div class="card">
+                <h2><span>&#128296;</span> Traducci&oacute;n a Python</h2>
+                <div class="translation" id="translation">Tu programa aparecer&aacute; aqu&iacute; como c&oacute;digo real.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   CALABOZO DE LÓGICA — motor de juego (Lightbot-style, sin dependencias)
+   Pura lógica: secuencias, giros, bucles, funciones.
+   ===================================================================== */
+
+// ---------- Config / Meta ----------
+const STORE_KEY = 'arcadia_logic_v1';
+let meta = { gems: 0, floor: 1, bests: {} };  // bests[floor] = {stars, cmds}
+try { const raw = localStorage.getItem(STORE_KEY); if (raw) meta = Object.assign(meta, JSON.parse(raw)); } catch(e){}
+
+// ---------- Estado de partida ----------
+let grid = [];        // fila x col -> tile
+let N = 8;            // tamaño del grid
+let robot = { x: 1, y: 1, dir: 0 }; // dir: 0=E 1=S 2=W 3=N
+let runasInit = 0;
+let runasGot = 0;
+let frozen = false;   // bloqueado mientras el robot se mueve
+let state = 'edit';   // 'edit' | 'run' | 'win'
+
+let progMain  = [];   // tokens programa principal
+let progF1     = [];
+let progF2     = [];
+let activeFn  = 'main';
+
+const T = {
+    MOVE:'MOVE', LEFT:'LEFT', RIGHT:'RIGHT', JUMP:'JUMP',
+    LOOP:'LOOP', CALL:'CALL', FUNC:'FUNC'
+};
+
+// ---------- Definición de comandos (cada uno = carta del mazo + grimoire) ----------
+const CMDS = {
+    MOVE: { icon:'\u2B06', name:'avanzar', desc:'El robot da un paso hacia donde mira. No atraviesa paredes.',
+            py:'robot.avanzar()', unlock:1, key:'W' },
+    LEFT: { icon:'\u21B6', name:'girar_izq', desc:'Gira 90\u00BA a la izquierda sin moverse.',
+            py:'robot.girar(-1)', unlock:1, key:'A' },
+    RIGHT:{ icon:'\u21B7', name:'girar_der', desc:'Gira 90\u00BA a la derecha sin moverse.',
+            py:'robot.girar(+1)', unlock:1, key:'D' },
+    JUMP: { icon:'\u2B08', name:'saltar', desc:'Salta una casilla m\u00E1s all\u00E1, cayendo en la casilla de adelante. Evita hoyos.',
+            py:'robot.saltar()', unlock:4, key:'S' },
+    LOOP: { icon:'\u27F3', name:'bucle', desc:'Repite el bloque interior N veces. Se cierra dentro de pocos pisos.',
+            py:'for _ in range(n):', unlock:5, key:'L' },
+    FUNC: { icon:'\u2699', name:'funcion', desc:'Pasa el bloque interior a F1/F2 y llama la funci\u00F3n: descomposici\u00F3n.',
+            py:'def f():', unlock:8, key:'F' }
+};
+const PALETTE_ORDER = ['MOVE','LEFT','RIGHT','JUMP','LOOP','FUNC'];
+
+// ---------- Nombres / misiones procedurales ----------
+const FLOOR_NAMES = [
+    'S\u00F3tano de los engranajes','Pasillo de los ecos','Cripta de las luci\u00E9rnagas',
+    'B\u00F3veda del relojero','Atrio de las antorchas','Mazmorra del eco azul',
+    'Sal\u00F3n de las bisagras','Recinto del resolver','Laberinto de la polilla',
+    'Foso del m\u00E1quina','Torre del orden','Tribunal de los tres giros',
+    'Bastida de las funciones','Cripta del pensamiento','C\u00E1mara del infinito'
+];
+const MISSION_TEMPLATES = [
+    'Enciende las <b>runas azules</b> que hay en el piso y entra al <b>portal</b> al final.',
+    'El portal solo abre cuando todas las runas brillan. Llega y ll\u00E9nale de energ\u00EDa.',
+    'El guardi\u00E1n exige fe: toca cada runa azul y \u00FAnicamente despu\u00E9s ve al portal.',
+    'Todas las runas deben arder a la vez. \u00DAltima parada: el portal.',
+    'Pisa cada piedra azul y escapa por el portal antes de que regrese la niebla.'
+];
+const GRIM_LORE = [
+    'Cada carta que usas es un hechizo de palabra: est\u00E1s programando sin darte cuenta.',
+    'El Grimorio traduce tus cartas a c\u00F3digo real de Python. M\u00EDralo al programar.',
+    'Bucle = repetir. Funci\u00F3n = un truco que guardas y reutilizas. As\u00ED piensa un programador.'
+];
+
+// ---------- Helpers ----------
+const $ = id => document.getElementById(id);
+const rand = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const pick = arr => arr[rand(0, arr.length-1)];
+const DELAYS = { 1: 260, 2: 150, 3: 70 };
+let speedIdx = 0;
+const speedSeq = [1,2,3];
+function floorUnlocks(f){ return Object.keys(CMDS).filter(k => f >= CMDS[k].unlock); }
+
+function toast(msg, win){
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (win ? ' show win' : ' show');
+    clearTimeout(t._h); t._h = setTimeout(()=> t.className='toast', 2200);
+}
+
+// ---------- Generación procedural del piso ----------
+function genFloor(f){
+    N = Math.min(9 + Math.floor(f/3), 15);
+    grid = Array.from({length:N}, ()=>Array(N).fill('#'));
+    const useHoles = f >= 4;
+    const useLoop  = f >= 5;   // aparición de tramos rectos largos
+    const useFunc  = f >= 8;   // patrones simétricos -> función
+    const mandatoryR = useFunc ? 4 : (useLoop ? 3 : 2);
+    const extraR = Math.min(Math.floor(f/2), 3); // runas extra opcionales
+
+    // camino principal en serpiente para garantizar solucion
+    const path = [];
+    let x = 1, y = rand(1, N-2);
+    const runaCount = mandatoryR + extraR;
+    path.push([x,y]);
+    // dibuja serpiente a derecha hasta salir
+    let right = true;
+    while (x < N-2) {
+        if (right) { for (let yy = y-1; yy >= 1; yy--){ path.push([x,yy]); } y = 1; }
+        else { for (let yy = y+1; yy <= N-2; yy++){ path.push([x,yy]); } y = N-2; }
+        x++; path.push([x,y]); right = !right;
+    }
+    // tramo final hasta puerta
+    while (x < N-1){ x++; path.push([x,y]); }
+    while (y < N-2){ y++; path.push([x,y]); }
+
+    // pinta el camino
+    for (const [px,py] of path) grid[py][px] = '.';
+    // runa cerca del inicio (en el camino, nunca en pared)
+    const r0 = path[Math.min(1, path.length-1)];
+    grid[r0[1]][r0[0]] = 'R';
+    // empezar robot en el primer celda del camino
+    const start = path[0];
+
+    // runas: escoge puntos del camino espaciados (requeridas + bonus)
+    const stepSize = Math.max(2, Math.floor(path.length / (runaCount+1)));
+    const runaPts = [];
+    for (let i = 1; i <= runaCount; i++){
+        const idx = Math.min(i*stepSize, path.length-2);
+        const [rx,ry] = path[idx];
+        if (grid[ry][rx] === '.' ) grid[ry][rx] = 'R';
+        runaPts.push([rx,ry]);
+    }
+    // runa extra justo antes del portal
+    grid[start[1]][start[0]] = '.';
+    // hoyos: solo en pisos 4+; coloca 1-2 hoyos en tramos rectos del camino
+    if (useHoles){
+        let holes = 0;
+        for (let i = 5; i < path.length-1 && holes < 2; i++){
+            const [hx,hy] = path[i], [px,py] = path[i-1];
+            // solo si vino en horizontal (mismo y) -> hoyo entre medio
+            if (py === hy && grid[hy][hx] === '.' && grid[py][hx] === '.'){ grid[hy][hx] = 'H'; holes++; i+=4; }
+        }
+    }
+    // portal al final
+    const end = path[path.length-1];
+    grid[end[1]][end[0]] = 'P';
+
+    // paredes decorativas random (no tocar camino / runas / portal)
+    for (let i=0;i<N*2;i++){
+        const wx = rand(1,N-2), wy = rand(1,N-2);
+        const t0 = grid[wy][wx];
+        if (t0 === '.' || t0 === 'R' || t0 === 'P' || t0 === 'H') continue;
+        grid[wy][wx] = (rand(0,4)===0) ? 'T' : '.';
+    }
+
+    // contadores
+    runasInit = 0;
+    for (let r=0;r<N;r++) for (let c=0;c<N;c++){ if (grid[r][c]==='R') runasInit++; }
+    if (runasInit === 0){ grid[runaPts[0][1]][runaPts[0][0]] = 'R'; runasInit=1; }
+
+    robot = { x: start[0], y: start[1], dir: 0 };
+    startPos = { x: start[0], y: start[1] };
+    runasGot = 0;
+    progMain = []; progF1 = []; progF2 = []; activeFn = 'main'; loopOpen = null;
+    state = 'edit'; frozen = false;
+
+    const name = FLOOR_NAMES[Math.min(f-1, FLOOR_NAMES.length-1)];
+    $('floor-lab').textContent = 'Piso '+f+' · '+name;
+    $('mission').innerHTML = '<i>&#10064;<b style="color:#f472b6"> Misi&oacute;n:</b></i> ' + pick(MISSION_TEMPLATES) +
+        '<br><span style="color:#98a0b5;font-size:12px;">' + pick(GRIM_LORE) + '</span>';
+    $('btn-next').disabled = true;
+    updateHUD(); renderPalette(); renderProg(); renderTranslation(); renderGrim();
+    draw();
+}
+
+// ---------- Render HUD ----------
+function updateHUD(){
+    $('hud-runas').textContent = runasGot + '/' + runasInit;
+    $('hud-cmd').textContent = countCmds(progMain) + countCmds(progF1) + countCmds(progF2);
+    $('hud-gems').textContent = meta.gems;
+    const b = meta.bests[meta.floor];
+    $('hud-stars').innerHTML = '<span style="margin-right:3px;">'+ (b ? b.stars : '-') +'/3</span> '+ '\u2605\u2605\u2605';
+}
+
+function countCmds(list){ let n=0; for(const t of list){ if(!t.inner){ n++; } else n += 1 + countCmds(t.inner); } return n; }
+
+// ---------- Paleta del mazo ----------
+function renderPalette(){
+    const unlocked = new Set(floorUnlocks(meta.floor));
+    const pal = $('palette'); pal.innerHTML = '';
+    for (const k of PALETTE_ORDER){
+        const c = CMDS[k];
+        const ok = unlocked.has(k);
+        const d = document.createElement('div');
+        d.className = 'cmd' + (ok ? '' : ' locked');
+        d.innerHTML = '<div>' + c.icon + '</div><div class="lbl">' + c.name + '</div><div class="ak">['+c.key+']</div>';
+        d.title = c.desc + '\nPython: ' + c.py;
+        d.onclick = () => { if (ok && !frozen && state!=='win') addCmd(k); };
+        pal.appendChild(d);
+    }
+}
+
+// ---------- Programa ----------
+let loopOpen = null; // {list, idx} bucle actualmente abierto para editar su interior
+
+function curList(){ return activeFn==='F1' ? progF1 : activeFn==='F2' ? progF2 : progMain; }
+
+function targetList(){
+    // si hay un bucle abierto en la lista activa, insertamos dentro de él
+    if (loopOpen){
+        const list = curList();
+        if (list[loopOpen.idx] && list[loopOpen.idx].t === T.LOOP) return list[loopOpen.idx].inner;
+    }
+    return curList();
+}
+
+function pushCmd(k){
+    if (k === T.LOOP && loopOpen){
+        toast('Cierra el bucle abierto antes de crear otro (clic en el bucle)');
+        return;
+    }
+    const list = targetList();
+    if (k === T.LOOP){
+        list.push({ t: T.LOOP, n: 2, inner: [] });
+        loopOpen = { list: curList(), idx: curList().lastIndexOf(list[list.length-1]) };
+    } else if (k === T.FUNC){
+        // CARD función = llamar a la función "contraria" para evitar recursión infinita
+        if (activeFn === 'F1') list.push({ t: T.CALL, f: 'F2' });
+        else if (activeFn === 'F2') list.push({ t: T.CALL, f: 'F1' });
+        else {
+            // en principal: si F1 tiene cuerpo, llamamos F1; si no, F2
+            list.push({ t: T.CALL, f: (progF1.length ? 'F1' : 'F2') });
+        }
+    } else {
+        list.push({ t: k });
+    }
+    renderProg(); renderTranslation(); updateHUD();
+}
+
+function toggleLoop(idx, list){
+    const l = list[idx];
+    if (l.t !== T.LOOP) return;
+    if (loopOpen && loopOpen.list === list && loopOpen.idx === idx){
+        loopOpen = null;
+    } else {
+        loopOpen = { list, idx };
+    }
+    renderProg(); renderTranslation();
+}
+
+function cycleLoop(idx, list){
+    const l = list[idx];
+    if (l.t !== T.LOOP) return;
+    l.n = (l.n % 4) + 2; // 2..4
+    renderProg(); renderTranslation();
+}
+
+// expandir a primitivas
+function expand(tokens, depth, out){
+    if (depth > 4) return out;
+    for (const t of tokens){
+        if (t.t === T.LOOP){
+            const inner = [];
+            for (let i=0;i<t.n;i++) expand(t.inner, depth+1, inner);
+            expand(inner, depth+1, out);
+        } else if (t.t === T.CALL){
+            const body = t.f==='F1' ? progF1 : progF2;
+            if (body.length) expand(body, depth+1, out);
+        } else {
+            out.push(t.t);
+        }
+    }
+    return out;
+}
+
+// ---------- Render programa (visual + interacción) ----------
+function renderProg(){
+    const area = $('prog-area'); area.innerHTML = '';
+    const list = curList();
+    if (list.length === 0 && activeFn === 'main'){
+        area.innerHTML = '<div class="prog-empty">Toca una carta del mazo para construir el programa...</div>';
+        renderTranslation();
+        updateHUD();
+        return;
+    }
+    if (list.length === 0 && activeFn !== 'main'){
+        area.innerHTML = '<div class="prog-empty">Define una funci\u00F3n: a\u00F1ade comandos aqu\u00ED...</div>';
+        return;
+    }
+
+    function drawToken(t, k, indent, inLoop){
+        const row = document.createElement('div');
+        row.style.cssText = 'width:100%;display:flex;align-items:center;gap:6px;padding-left:' + (indent*18) + 'px;margin-bottom:2px;';
+        const el = document.createElement('div');
+        el.className = 'prog-token' + (t.t===T.LOOP?' loop': t.t===T.CALL?' call':'') + (loopOpen && loopOpen.list===list && loopOpen.idx===k ? ' open':'');
+        const c = CMDS[t.t] || {icon:'\u2699'};
+        el.innerHTML = (t.t===T.CALL ? '&#128230; '+t.f : c.icon + ' ' + (t.t===T.LOOP ? '<b>×'+t.n+'</b>' : c.name));
+        el.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (frozen || state==='win') return;
+            if (t.t === T.LOOP){ toggleLoop(k, list); }
+            else { list.splice(k,1); if(loopOpen && loopOpen.list===list){ if(k<loopOpen.idx) loopOpen.idx--; else if(k===loopOpen.idx) loopOpen=null; } renderProg(); renderTranslation(); updateHUD(); }
+        });
+        el.addEventListener('contextmenu', (ev) => {
+            ev.preventDefault();
+            if (frozen || state==='win') return;
+            if (t.t === T.LOOP) cycleLoop(k, list);
+        });
+        row.appendChild(el);
+        if (t.t === T.LOOP){
+            const badge = document.createElement('span');
+            badge.style.cssText = 'font-size:9px;color:' + (loopOpen && loopOpen.list===list && loopOpen.idx===k ? '#fbbf24' : '#5d6579') + ';font-weight:800;';
+            badge.textContent = (loopOpen && loopOpen.list===list && loopOpen.idx===k) ? 'REPETIR\u00E1 \u2713 (clic para cerrar)' : 'clic para editar';
+            row.appendChild(badge);
+        }
+        area.appendChild(row);
+        if (t.t === T.LOOP) for (const c2 of t.inner) drawToken(c2, -1, indent+1, true);
+    }
+    let k = 0;
+    for (const t of list) drawToken(t, k++, 0, false);
+
+    const h = document.createElement('div');
+    h.style.cssText = 'width:100%;margin-top:8px;font-size:9.5px;color:#5d6579;letter-spacing:.4px;';
+    h.textContent = 'clic = quitar · clic bucle = editar interior · clic derecho bucle = pasadas (×2..×4)';
+    area.appendChild(h);
+}
+
+// ---------- Translation ----------
+function translate(tokens, indent){
+    let out = '';
+    const pad = '    '.repeat(indent);
+    for (const t of tokens){
+        if (t.t === T.LOOP){
+            out += pad + '<span class="kw">for</span> _ <span class="kw">in range</span>('+t.n+'):\n';
+            out += translate(t.inner, indent+1);
+        } else if (t.t === T.CALL){
+            out += pad + '<span class="fn">f'+t.f.replace('F','')+'</span>()\n';
+        } else {
+            const py = { MOVE:'robot.avanzar()', LEFT:'robot.girar(-1)', RIGHT:'robot.girar(+1)', JUMP:'robot.saltar()' }[t.t];
+            out += pad + py + '\n';
+        }
+    }
+    return out;
+}
+function renderTranslation(){
+    const el = $('translation');
+    let html = '';
+    if (progMain.length) html += '<span class="cm"># programa:</span>\n' + translate(progMain,0);
+    if (progF1.length) html += '<span class="cm">\n# funci\u00F3n 1:</span>\n<span class="fn">def f1():</span>\n' + translate(progF1,1);
+    if (progF2.length) html += '<span class="cm">\n# funci\u00F3n 2:</span>\n<span class="fn">def f2():</span>\n' + translate(progF2,1);
+    el.innerHTML = html || '# sin comandos a\u00FAn';
+}
+
+// ---------- Grimorio ----------
+function renderGrim(){
+    const sub = $('grim-sub');
+    const unlocked = floorUnlocks(meta.floor);
+    sub.textContent = '· ' + unlocked.length + '/' + PALETTE_ORDER.length + ' hechizos';
+    const row = $('grim-row');
+    row.innerHTML = '';
+    for (const k of PALETTE_ORDER){
+        const c = CMDS[k];
+        const ok = unlocked.includes(k);
+        const d = document.createElement('div');
+        d.className = 'gram' + (ok ? '' : ' locked2');
+        if (!ok) d.style.opacity = '.35';
+        d.innerHTML = '<div class="ic">'+c.icon+'</div><div class="nm">'+c.name+'</div><div class="ds">'+c.desc+'</div><div class="py">'+(ok?c.py:'???')+'</div>';
+        row.appendChild(d);
+    }
+}
+
+// ---------- Lógica del grid ----------
+function inBounds(x,y){ return x>=0 && y>=0 && x<N && y<N; }
+function tile(x,y){ return inBounds(x,y) ? grid[y][x] : '#'; }
+const DX=[1,0,-1,0], DY=[0,1,0,-1];
+
+function canPass(x,y){ const t=tile(x,y); return t!=='#'; }
+function stepBot(){
+    const nx = robot.x + DX[robot.dir];
+    const ny = robot.y + DY[robot.dir];
+    if (!canPass(nx,ny)) return false;
+    robot.x = nx; robot.y = ny;
+    return true;
+}
+function jumpBot(){
+    const nx = robot.x + DX[robot.dir];
+    const ny = robot.y + DY[robot.dir];
+    const lx = robot.x + 2*DX[robot.dir];
+    const ly = robot.y + 2*DY[robot.dir];
+    // debe saltar sobre un hoyo/espacio y aterrizar en piso
+    if (tile(nx,ny) === 'H' && canPass(lx,ly)){
+        robot.x = lx; robot.y = ly; return true;
+    }
+    // o salto normal (doble paso) si el destino está libre
+    if (canPass(nx,ny) && canPass(lx,ly)){
+        robot.x = lx; robot.y = ly; return true;
+    }
+    return false;
+}
+function markPos(){
+    const t = tile(robot.x, robot.y);
+    if (t === 'R' && grid[robot.y][robot.x] === 'R'){
+        grid[robot.y][robot.x] = 'r'; // runa encendida
+        runasGot++;
+        updateHUD();
+        return true;
+    }
+    if (t === 'H'){ // cayó -> pierde
+        return 'fall';
+    }
+    return false;
+}
+
+// ---------- Ejecución ----------
+async function runProgram(){
+    if (frozen) return;
+    const tokens = expand(progMain, 0, []);
+    if (tokens.length === 0){ toast('El programa est\u00E1 vac\u00EDo'); return; }
+    state = 'run'; frozen = true; $('btn-run').disabled = true;
+    const reset = () => {
+        robot = { x: startPos.x, y: startPos.y, dir: 0 };
+        runasGot = 0;
+        // restaurar runas
+        for (let r=0;r<N;r++) for (let c=0;c<N;c++) if (grid[r][c]==='r'){ grid[r][c]='R'; }
+        updateHUD();
+    };
+    reset();
+    const r0 = robot;
+    startPos = { x: r0.x, y: r0.y };
+
+    const delay = DELAYS[speedSeq[speedIdx]];
+    let ok = true;
+    for (const tok of tokens){
+        let res;
+        if (tok === T.LEFT){ robot.dir = (robot.dir + 3) % 4; res = true; }
+        else if (tok === T.RIGHT){ robot.dir = (robot.dir + 1) % 4; res = true; }
+        else if (tok === T.MOVE){ res = stepBot(); }
+        else if (tok === T.JUMP){ res = jumpBot(); }
+        else res = false;
+
+        const m = markPos();
+        if (m === 'fall'){ ok = false; break; }
+        // perder si no avanzo y era movimiento
+        draw(); updateHUD();
+        await sleep(delay);
+        if (state === 'edit') return; // ui reseteó
+    }
+
+    const finished = runasGot >= runasInit && tile(robot.x,robot.y)==='P';
+    if (finished) {
+        state = 'win';
+        const stars = calcStars(tokens.length);
+        const gained = stars; // gemitas = estrellas
+        meta.gems += gained;
+        const prev = meta.bests[meta.floor];
+        if (!prev || stars > prev.stars){ meta.bests[meta.floor] = { stars, cmds: tokens.length }; }
+        try{ localStorage.setItem(STORE_KEY, JSON.stringify(meta)); }catch(e){}
+        toast(stars === 3 ? '\u2728 \u00A1Piso superado con 3 estrellas! +'+gained+' gemitas' :
+              stars === 2 ? '\u2735 Piso superado · 2 estrellas · +'+gained+' gemitas' :
+                            '\u2714 Piso superado · 1 estrella · +'+gained+' gemita', true);
+        $('btn-next').disabled = false;
+        frozen = false; $('btn-run').disabled = false;
+        updateHUD(); draw();
+        return;
+    }
+    toast('El portal no abri\u00F3: faltan runas o el robot no lleg\u00F3.', false);
+    frozen = false; state = 'edit'; $('btn-run').disabled = false;
+}
+let startPos = {x:1,y:1};
+
+function calcStars(cmdCount){
+    // estimación: cuántos comandos "ideales" harían falta (cada tramo recto = 1 advance)
+    // medimos con el número de movimientos que el camino exige:
+    let minMove = 0;
+    for (let r=0;r<N;r++) for (let c=0;c<N;c++) if (grid[r][c]==='R'||grid[r][c]==='r'||grid[r][c]==='P') minMove++;
+    // incluye giros aproximados
+    minMove += 2;
+    if (cmdCount <= minMove + 1) return 3;
+    if (cmdCount <= minMove + minMove) return 2;
+    return 1;
+}
+
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+// ---------- Canvas ----------
+const canvas = $('game');
+const ctx = canvas.getContext('2d');
+let TILE = 0;
+
+function draw(){
+    const W = canvas.width;
+    TILE = Math.floor(W / N);
+    ctx.clearRect(0,0,W,W);
+    const off = (W - TILE*N)/2;
+    ctx.translate(off, off);
+
+    for (let r=0;r<N;r++) for (let c=0;c<N;c++){
+        const x = c*TILE, y = r*TILE, t = grid[r][c];
+        // piso
+        ctx.fillStyle = t === '#' ? '#171a33' : (t==='H' ? '#0b0d1d' : '#20264a');
+        ctx.fillRect(x, y, TILE, TILE);
+        ctx.strokeStyle = 'rgba(130,150,230,0.08)';
+        ctx.lineWidth = 1; ctx.strokeRect(x+0.5, y+0.5, TILE-1, TILE-1);
+        if (t === '#') { ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x,y,TILE,TILE); }
+        if (t === 'H'){ ctx.fillStyle='rgba(18,20,40,.9)'; ctx.fillRect(x,y,TILE,TILE); ctx.fillStyle='#2a2f5a';
+            ctx.beginPath(); ctx.arc(x+TILE/2,y+TILE/2,TILE*0.16,0,7); ctx.fill();
+            ctx.strokeStyle='rgba(244,114,182,.25)'; ctx.beginPath(); ctx.arc(x+TILE/2,y+TILE/2,TILE*0.42,0,7); ctx.stroke(); }
+        if (t === 'R' || t === 'r'){
+            // runa
+            const cx=x+TILE/2, cy=y+TILE/2;
+            ctx.fillStyle = t==='r' ? '#4ade80' : '#38bdf8';
+            ctx.shadowColor = t==='r' ? 'rgba(74,222,128,.8)' : 'rgba(56,189,248,.7)';
+            ctx.shadowBlur = t==='r'? 12 : 8;
+            ctx.beginPath(); ctx.arc(cx,cy,TILE*0.18,0,7); ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(cx-TILE*0.05,cy-TILE*0.06,TILE*0.05,0,7); ctx.fill();
+        }
+        if (t === 'P'){
+            const cx=x+TILE/2, cy=y+TILE/2;
+            ctx.strokeStyle='rgba(244,114,182,.9)'; ctx.lineWidth=2;
+            ctx.shadowColor='rgba(244,114,182,.9)'; ctx.shadowBlur=14;
+            ctx.beginPath();
+            for (let i=0;i<12;i++){ const a=i/12*Math.PI*2 + performance.now()/2000; const rr=TILE*0.32*(i%2?0.6:1); ctx.lineTo(cx+Math.cos(a)*rr, cy+Math.sin(a)*rr); }
+            ctx.closePath(); ctx.stroke(); ctx.shadowBlur=0;
+            ctx.fillStyle='rgba(244,114,182,.5)'; ctx.beginPath(); ctx.arc(cx,cy,TILE*0.1,0,7); ctx.fill();
+        }
+        if (t === 'T'){ // tesoro decorativo
+            const cx=x+TILE/2, cy=y+TILE/2;
+            ctx.fillStyle='rgba(251,191,36,.6)';
+            ctx.beginPath(); ctx.arc(cx,cy,TILE*0.14,0,7); ctx.fill();
+            ctx.strokeStyle='rgba(251,191,36,.8)'; ctx.lineWidth=1.5;
+            for (let i=0;i<4;i++){ const a=i*Math.PI/2+Math.PI/4; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(a)*TILE*0.24, cy+Math.sin(a)*TILE*0.24); ctx.stroke(); }
+        }
+    }
+    drawRobot();
+    ctx.translate(-off, -off);
+}
+
+function drawRobot(){
+    const x = robot.x*TILE, y = robot.y*TILE;
+    const cx = x + TILE/2, cy = y + TILE/2;
+    // sombra
+    ctx.fillStyle='rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(cx, cy+TILE*0.32, TILE*0.3, TILE*0.08, 0, 0, 7); ctx.fill();
+    // cuerpo
+    ctx.fillStyle='#3b82f6'; ctx.shadowColor='rgba(59,130,246,.5)'; ctx.shadowBlur=14;
+    roundRect(cx-TILE*0.26, cy-TILE*0.24, TILE*0.52, TILE*0.42, TILE*0.14); ctx.fill();
+    ctx.shadowBlur=0;
+    // visera (cabeza)
+    ctx.fillStyle='#c7d2fe';
+    roundRect(cx-TILE*0.22, cy-TILE*0.32, TILE*0.44, TILE*0.16, TILE*0.08); ctx.fill();
+    // ojos según dir
+    ctx.fillStyle='#1e293b';
+    const ex = cx + DX[robot.dir]*TILE*0.05, ey = cy - TILE*0.22;
+    ctx.beginPath(); ctx.arc(ex-TILE*0.08, ey, TILE*0.045, 0, 7); ctx.arc(ex+TILE*0.08, ey, TILE*0.045, 0, 7); ctx.fill();
+    // antena
+    ctx.strokeStyle='#3b82f6'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(cx, cy-TILE*0.32); ctx.lineTo(cx, cy-TILE*0.44); ctx.stroke();
+    ctx.fillStyle='#f472b6'; ctx.beginPath(); ctx.arc(cx, cy-TILE*0.46, TILE*0.05, 0, 7); ctx.fill();
+    // flecha de dirección
+    const ax = cx + DX[robot.dir]*TILE*0.4, ay = cy + DY[robot.dir]*TILE*0.4;
+    ctx.fillStyle='rgba(255,255,255,.85)';
+    ctx.beginPath();
+    if (robot.dir===0){ ctx.moveTo(ax,ay-TILE*0.06); ctx.lineTo(ax+TILE*0.1, ay); ctx.lineTo(ax, ay+TILE*0.06); }
+    else if (robot.dir===1){ ctx.moveTo(ax-TILE*0.06,ay); ctx.lineTo(ax+TILE*0.06,ay); ctx.lineTo(ax, ay+TILE*0.1); }
+    else if (robot.dir===2){ ctx.moveTo(ax,ay-TILE*0.06); ctx.lineTo(ax-TILE*0.1,ay); ctx.lineTo(ax,ay+TILE*0.06); }
+    else { ctx.moveTo(ax-TILE*0.06,ay); ctx.lineTo(ax+TILE*0.06,ay); ctx.lineTo(ax, ay-TILE*0.1); }
+    ctx.fill();
+    if (state==='win'){
+        ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font = '700 '+(TILE*0.4)+'px Nunito'; ctx.textAlign='center';
+        ctx.shadowColor='rgba(244,114,182,1)'; ctx.shadowBlur=18;
+        ctx.fillText('\u2728', cx, cy-TILE*0.55);
+        ctx.shadowBlur=0;
+    }
+}
+function roundRect(x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
+    ctx.closePath();
+}
+
+// ---------- UI wiring ----------
+$('btn-run').onclick = runProgram;
+$('btn-reset').onclick = () => {
+    if (state==='win'){ genFloor(meta.floor); return; }
+    robot = { x: startPos.x, y: startPos.y, dir: 0 };
+    runasGot = 0;
+    for (let r=0;r<N;r++) for (let c=0;c<N;c++) if (grid[r][c]==='r') grid[r][c]='R';
+    updateHUD(); draw();
+};
+$('btn-next').onclick = () => { meta.floor++; try{localStorage.setItem(STORE_KEY, JSON.stringify(meta));}catch(e){} genFloor(meta.floor); };
+
+document.querySelectorAll('.fn-tab').forEach(tb => tb.onclick = () => {
+    document.querySelectorAll('.fn-tab').forEach(x=>x.classList.remove('on'));
+    tb.classList.add('on');
+    activeFn = tb.dataset.fn;
+    loopOpen = null;
+    renderProg();
+});
+
+$('speed-lab').onclick = () => { speedIdx = (speedIdx+1) % 3; $('speed-lab').textContent = 'Velocidad x'+speedSeq[speedIdx]; };
+
+document.addEventListener('keydown', (e) => {
+    if (frozen || state==='win') return;
+    const map = { w:'MOVE', a:'LEFT', d:'RIGHT', s:'JUMP', l:'LOOP', f:'FUNC' };
+    const k = map[e.key.toLowerCase()];
+    if (k){ pushCmd(k); e.preventDefault(); }
+});
+
+// loop de animación (portal gira, tesoros titilan)
+let last = 0;
+function frame(t){ if (t - last > 600){ draw(); last = t; } requestAnimationFrame(frame); }
+
+// ---------- inicio ----------
+meta.floor = Math.max(1, Math.min(meta.floor, 999));
+genFloor(meta.floor);
+updateHUD();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

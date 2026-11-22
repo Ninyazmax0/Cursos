@@ -278,6 +278,36 @@ export function initKurumiGuide(force = false) {
     document.body.appendChild(guideBox);
 
     let currentStepIndex = 0;
+    let stepToken = 0;
+
+    /**
+     * Busca el destino de un paso reintentando durante unos segundos.
+     * Las tarjetas de los cursos se inyectan despues del DOMContentLoaded,
+     * asi que el primer intento suelen fallar.
+     */
+    function findTarget(selector, attemptsLeft = 20) {
+        return new Promise((resolve) => {
+            const attempt = (remaining) => {
+                const el = document.querySelector(selector);
+                if (el) {
+                    resolve(el);
+                    return;
+                }
+                if (remaining <= 0) {
+                    resolve(null);
+                    return;
+                }
+                setTimeout(() => attempt(remaining - 1), 250);
+            };
+            attempt(attemptsLeft);
+        });
+    }
+
+    function centerGuide() {
+        guideBox.style.top = '50%';
+        guideBox.style.left = '50%';
+        guideBox.style.transform = 'translate(-50%, -50%)';
+    }
 
     function showStep(index) {
         if (index >= steps.length) {
@@ -308,53 +338,54 @@ export function initKurumiGuide(force = false) {
         progressEl.textContent = `${index + 1}/${steps.length}`;
 
         if (step.target) {
-            const targetEl = document.querySelector(step.target);
-            if (targetEl) {
-                targetEl.classList.add('guide-highlight');
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                
-                const rect = targetEl.getBoundingClientRect();
-                
-                if (step.position === 'right') {
-                    guideBox.style.top = `${rect.top}px`;
-                    guideBox.style.left = `${rect.right + 20}px`;
-                } else if (step.position === 'bottom') {
-                    guideBox.style.top = `${rect.bottom + 20}px`;
-                    guideBox.style.left = `${rect.left}px`;
+            const token = ++stepToken;
+            findTarget(step.target).then((targetEl) => {
+                if (token !== stepToken) return;
+
+                if (targetEl) {
+                    targetEl.classList.add('guide-highlight');
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                    const rect = targetEl.getBoundingClientRect();
+
+                    if (step.position === 'right') {
+                        guideBox.style.top = `${rect.top}px`;
+                        guideBox.style.left = `${rect.right + 20}px`;
+                    } else if (step.position === 'bottom') {
+                        guideBox.style.top = `${rect.bottom + 20}px`;
+                        guideBox.style.left = `${rect.left}px`;
+                    } else {
+                        guideBox.style.top = '50%';
+                        guideBox.style.left = '50%';
+                        guideBox.style.transform = 'translate(-50%, -50%)';
+                    }
+
+                    // Edge detection
+                    const BOX_WIDTH = 380;
+                    const BOX_HEIGHT = 200;
+
+                    if (step.position === 'right' && parseFloat(guideBox.style.left) + BOX_WIDTH > window.innerWidth) {
+                        guideBox.style.left = 'auto';
+                        guideBox.style.right = '20px';
+                    }
+
+                    if (parseFloat(guideBox.style.top) + BOX_HEIGHT > window.innerHeight) {
+                        guideBox.style.top = 'auto';
+                        guideBox.style.bottom = '20px';
+                    }
                 } else {
-                    guideBox.style.top = '50%';
-                    guideBox.style.left = '50%';
-                    guideBox.style.transform = 'translate(-50%, -50%)';
-                }
-                
-                // Edge detection
-                const BOX_WIDTH = 380;
-                const BOX_HEIGHT = 200;
-                
-                if (step.position === 'right' && parseFloat(guideBox.style.left) + BOX_WIDTH > window.innerWidth) {
-                    guideBox.style.left = 'auto';
-                    guideBox.style.right = '20px';
-                }
-                
-                if (parseFloat(guideBox.style.top) + BOX_HEIGHT > window.innerHeight) {
-                    guideBox.style.top = 'auto';
-                    guideBox.style.bottom = '20px';
+                    console.warn('Guide target not found:', step.target);
+                    centerGuide();
                 }
 
-            } else {
-                console.warn('Guide target not found:', step.target);
-                guideBox.style.top = '50%';
-                guideBox.style.left = '50%';
-                guideBox.style.transform = 'translate(-50%, -50%)';
-            }
+                overlay.style.opacity = '1';
+                guideBox.style.opacity = '1';
+            });
         } else {
-            guideBox.style.top = '50%';
-            guideBox.style.left = '50%';
-            guideBox.style.transform = 'translate(-50%, -50%)';
+            centerGuide();
+            overlay.style.opacity = '1';
+            guideBox.style.opacity = '1';
         }
-
-        overlay.style.opacity = '1';
-        guideBox.style.opacity = '1';
     }
 
     function finishTour() {

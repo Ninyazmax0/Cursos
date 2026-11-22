@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla · Quiz — Status Code 418</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-base: #0a0812;
+            --bg-night: none;
+            --panel: linear-gradient(165deg, rgba(18, 22, 42, 0.86) 0%, rgba(22, 27, 50, 0.80) 45%, rgba(16, 19, 38, 0.88) 100%);
+            --panel-border: rgba(120, 140, 220, 0.14);
+            --card: rgba(26, 31, 56, 0.62);
+            --card-border: rgba(130, 150, 230, 0.10);
+            --blue: #3b82f6;
+            --hl: #6ea8ff;
+            --green: #4ade80;
+            --green-soft: rgba(74, 222, 128, 0.10);
+            --green-border: rgba(74, 222, 128, 0.35);
+            --red: #f7768e;
+            --red-soft: rgba(247, 118, 142, 0.10);
+            --red-border: rgba(247, 118, 142, 0.38);
+            --purple: #818cf8;
+            --text: #e7eaf3;
+            --muted: #98a0b5;
+            --faint: #5d6579;
+            --track: rgba(58, 68, 110, 0.55);
+            --locked-bg: rgba(40, 47, 78, 0.55);
+            --row-hover: rgba(140, 160, 240, 0.06);
+            --divider: rgba(140, 160, 240, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body { min-height: 100%; }
+
+        body {
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+            background: var(--bg-base) var(--bg-night) center / cover no-repeat fixed;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, rgba(8, 8, 20, 0.25) 0%, rgba(6, 6, 16, 0.55) 100%);
+            pointer-events: none;
+        }
+
+        .panel {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 18px;
+            backdrop-filter: blur(20px) saturate(1.1);
+            -webkit-backdrop-filter: blur(20px) saturate(1.1);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 620px;
+            animation: panelIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes panelIn {
+            from { opacity: 0; transform: translateY(18px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ===== Header ===== */
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .brand {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.18), rgba(59, 130, 246, 0.12));
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            display: grid;
+            place-items: center;
+            color: var(--purple);
+            flex-shrink: 0;
+        }
+
+        .brand svg { width: 18px; height: 18px; }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13.5px;
+            color: var(--muted);
+            flex: 1;
+            min-width: 0;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .breadcrumb a:hover, .breadcrumb a:focus-visible { color: var(--text); }
+
+        .breadcrumb .sep { color: var(--faint); }
+
+        .breadcrumb .current {
+            color: var(--hl);
+            font-weight: 700;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+            flex-shrink: 0;
+        }
+
+        .icon-btn svg { width: 18px; height: 18px; }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border-color: var(--panel-border);
+        }
+
+        .icon-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+        /* ===== Segment progress ===== */
+        .segments {
+            display: flex;
+            gap: 6px;
+            padding: 14px 24px 0;
+        }
+
+        .seg {
+            flex: 1;
+            height: 8px;
+            border: none;
+            border-radius: 99px;
+            background: var(--track);
+            cursor: pointer;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+        }
+
+        .seg:hover:not(:disabled) { transform: scaleY(1.4); }
+
+        .seg:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+        .seg:disabled { cursor: not-allowed; opacity: 0.55; }
+
+        .seg.current {
+            background: var(--blue);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.55);
+            animation: segPulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes segPulse {
+            0%, 100% { box-shadow: 0 0 6px rgba(59, 130, 246, 0.35); }
+            50% { box-shadow: 0 0 14px rgba(59, 130, 246, 0.7); }
+        }
+
+        .seg.correct { background: var(--green); animation: none; box-shadow: 0 0 8px rgba(74, 222, 128, 0.4); }
+        .seg.wrong { background: var(--red); animation: none; box-shadow: 0 0 8px rgba(247, 118, 142, 0.4); }
+
+        .seg.correct.current { animation: segPulse 1.6s ease-in-out infinite; }
+        .seg.wrong.current { animation: segPulse 1.6s ease-in-out infinite; }
+
+        /* ===== Body ===== */
+        .panel-body {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 288px;
+            gap: 26px;
+            padding: 22px 24px 26px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .panel-body.hidden { display: none; }
+
+        /* ===== Quiz main ===== */
+        .quiz-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .q-kicker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .q-badge {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            color: var(--hl);
+            background: rgba(70, 110, 230, 0.16);
+            border: 1px solid rgba(90, 130, 240, 0.35);
+            padding: 4px 10px;
+            border-radius: 99px;
+        }
+
+        .q-topic {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .q-text {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+            margin-bottom: 22px;
+        }
+
+        .q-text code {
+            font-family: 'Cascadia Code', 'Consolas', monospace;
+            font-size: 0.88em;
+            background: rgba(10, 13, 28, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 7px;
+            padding: 2px 8px;
+            color: #a9e6b0;
+            white-space: nowrap;
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .opt {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 13px;
+            background: rgba(30, 36, 64, 0.45);
+            border: 1.5px solid rgba(130, 150, 230, 0.12);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, transform 0.12s;
+        }
+
+        .opt:hover:not(:disabled) {
+            background: rgba(45, 54, 94, 0.5);
+            border-color: rgba(130, 150, 230, 0.30);
+            transform: translateX(3px);
+        }
+
+        .opt:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+        .opt:disabled { cursor: default; }
+
+        .opt-letter {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--locked-bg);
+            border: 1.5px solid rgba(110, 125, 190, 0.30);
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--muted);
+            flex-shrink: 0;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .opt.selected {
+            border-color: rgba(224, 175, 104, 0.62);
+            background: linear-gradient(90deg, rgba(224, 175, 104, 0.16), rgba(224, 175, 104, 0.06));
+        }
+
+        .opt.selected .opt-letter {
+            background: #e0af68;
+            border-color: #e0af68;
+            color: #1c1206;
+            box-shadow: 0 4px 12px rgba(224, 175, 104, 0.4);
+        }
+
+        .opt.correct {
+            border-color: var(--green-border);
+            background: linear-gradient(90deg, rgba(74, 222, 128, 0.14), rgba(74, 222, 128, 0.05));
+        }
+
+        .opt.correct .opt-letter {
+            background: var(--green);
+            border-color: var(--green);
+            color: #06281a;
+        }
+
+        .opt.wrong {
+            border-color: var(--red-border);
+            background: linear-gradient(90deg, rgba(247, 118, 142, 0.14), rgba(247, 118, 142, 0.05));
+            animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+        }
+
+        .opt.wrong .opt-letter {
+            background: var(--red);
+            border-color: var(--red);
+            color: #2a0a12;
+        }
+
+        .opt.dimmed { opacity: 0.45; }
+
+        .opt-state {
+            margin-left: auto;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .opt-state svg { width: 19px; height: 19px; stroke-width: 3; }
+
+        .opt.correct .opt-state { color: var(--green); }
+        .opt.wrong .opt-state { color: var(--red); }
+
+        @keyframes shake {
+            10%, 90% { transform: translateX(-2px); }
+            20%, 80% { transform: translateX(4px); }
+            30%, 50%, 70% { transform: translateX(-5px); }
+            40%, 60% { transform: translateX(5px); }
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 18px;
+            border-radius: 13px;
+            padding: 16px 18px;
+            display: none;
+            animation: cardIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .feedback.show { display: block; }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.ok {
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.12), rgba(74, 222, 128, 0.04));
+            border: 1px solid var(--green-border);
+        }
+
+        .feedback.bad {
+            background: linear-gradient(135deg, rgba(247, 118, 142, 0.12), rgba(247, 118, 142, 0.04));
+            border: 1px solid var(--red-border);
+        }
+
+        .fb-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15.5px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .fb-head svg { width: 18px; height: 18px; stroke-width: 3; }
+
+        .feedback.ok .fb-head { color: var(--green); }
+        .feedback.bad .fb-head { color: var(--red); }
+
+        .fb-text {
+            font-size: 14px;
+            line-height: 1.65;
+            color: #b6bdd4;
+        }
+
+        /* ===== Sidebar ===== */
+        .stats-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .side-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 18px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            animation: cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .side-card:nth-child(1) { animation-delay: 0.10s; }
+        .side-card:nth-child(2) { animation-delay: 0.20s; }
+        .side-card:nth-child(3) { animation-delay: 0.30s; }
+
+        .side-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .side-title svg { width: 16px; height: 16px; color: var(--purple); }
+
+        /* Score row */
+        .score-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .score-big {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .score-big small {
+            font-size: 16px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .streak {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(224, 175, 104, 0.12);
+            border: 1px solid rgba(224, 175, 104, 0.35);
+            color: #e0af68;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 7px 12px;
+            border-radius: 99px;
+        }
+
+        .streak svg { width: 15px; height: 15px; }
+
+        .score-sub {
+            font-size: 12.5px;
+            color: var(--muted);
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        /* Estado grid */
+        .state-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .state-item .si-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .state-item .si-top svg { width: 14px; height: 14px; }
+
+        .state-item .si-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .state-item.ok .si-top svg { color: var(--green); }
+        .state-item.bad .si-top svg { color: var(--red); }
+        .state-item.pend .si-top svg { color: var(--faint); }
+
+        /* Question mini map */
+        .qmap {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .qmap-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(110, 125, 190, 0.30);
+            background: var(--locked-bg);
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
+        }
+
+        .qmap-btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+        .qmap-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+        .qmap-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .qmap-btn.current {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .qmap-btn.correct {
+            background: var(--green-soft);
+            border-color: var(--green-border);
+            color: var(--green);
+        }
+
+        .qmap-btn.wrong {
+            background: var(--red-soft);
+            border-color: var(--red-border);
+            color: var(--red);
+        }
+
+        .tip-text {
+            font-size: 13px;
+            line-height: 1.65;
+            color: var(--muted);
+        }
+
+        .tip-text strong { color: var(--text); font-weight: 700; }
+
+        /* ===== Footer ===== */
+        .panel-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 24px;
+            border-top: 1px solid var(--panel-border);
+            background: rgba(12, 15, 32, 0.45);
+        }
+
+        .panel-footer.hidden { display: none; }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 22px;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            border: 1px solid rgba(110, 125, 190, 0.30);
+            background: rgba(40, 47, 78, 0.45);
+            color: var(--text);
+            transition: filter 0.15s, transform 0.15s, opacity 0.15s, background 0.15s;
+        }
+
+        .nav-btn svg { width: 16px; height: 16px; }
+
+        .nav-btn:hover:not(:disabled) {
+            background: rgba(55, 64, 100, 0.55);
+            transform: translateY(-1px);
+        }
+
+        .nav-btn:active:not(:disabled) { transform: translateY(0); }
+
+        .nav-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .nav-btn.primary {
+            background: linear-gradient(180deg, #3f88f7, #2f6fed);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .nav-btn.primary:hover:not(:disabled) { filter: brightness(1.1); }
+
+        .footer-count {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        /* ===== Results view ===== */
+        .results {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 34px 24px 30px;
+            flex: 1;
+        }
+
+        .results.show { display: flex; }
+
+        .results-donut {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin-bottom: 18px;
+        }
+
+        .results-donut svg { transform: rotate(-90deg); }
+
+        .results-donut .ring-bg { stroke: var(--track); }
+
+        .results-donut .ring-fg {
+            stroke-linecap: round;
+            stroke-dasharray: 376.99;
+            transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .results-donut .ring-fg.good { stroke: var(--green); }
+        .results-donut .ring-fg.mid { stroke: #e0af68; }
+        .results-donut .ring-fg.low { stroke: var(--red); }
+
+        .donut-center {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .results-title {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 8px;
+            letter-spacing: -0.015em;
+        }
+
+        .results-sub {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 460px;
+            margin-bottom: 24px;
+        }
+
+        .review-list {
+            list-style: none;
+            width: 100%;
+            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 26px;
+            text-align: left;
+        }
+
+        .review-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(30, 36, 64, 0.45);
+            border: 1px solid var(--card-border);
+            border-radius: 11px;
+            padding: 12px 15px;
+        }
+
+        .review-item.ok { border-color: rgba(74, 222, 128, 0.25); }
+        .review-item.bad { border-color: rgba(247, 118, 142, 0.28); }
+
+        .review-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .review-icon svg { width: 15px; height: 15px; stroke-width: 3; }
+
+        .review-item.ok .review-icon { background: var(--green-soft); color: var(--green); }
+        .review-item.bad .review-icon { background: var(--red-soft); color: var(--red); }
+
+        .review-text {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text);
+            flex: 1;
+            min-width: 0;
+        }
+
+        .review-tag {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            flex-shrink: 0;
+        }
+
+        .review-item.ok .review-tag { color: var(--green); }
+        .review-item.bad .review-tag { color: var(--red); }
+
+        .results-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 860px) {
+            body { padding: 12px; }
+            .panel-header { padding: 12px 16px; gap: 10px; }
+            .breadcrumb .crumb-hide { display: none; }
+            .segments { padding: 12px 16px 0; }
+            .panel-body {
+                grid-template-columns: 1fr;
+                padding: 18px 16px 20px;
+            }
+            .q-text { font-size: 19px; }
+            .panel-footer { flex-wrap: wrap; justify-content: center; }
+            .footer-count { order: -1; width: 100%; text-align: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-delay: 0s !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+</head>
+<body>
+
+    <div class="panel" role="dialog" aria-labelledby="qText" aria-modal="false">
+
+        <!-- Header -->
+        <header class="panel-header">
+            <div class="brand" aria-hidden="true">
+                <i data-lucide="code-2"></i>
+            </div>
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="#" class="crumb-hide">Cursos</a>
+                <span class="sep crumb-hide" aria-hidden="true">/</span>
+                <a href="#" class="crumb-hide">Fundamentos</a>
+                <span class="sep crumb-hide" aria-hidden="true">/</span>
+                <a href="plantilla_panel_niveles.html" class="crumb-hide">Introducción a la Programación</a>
+                <span class="sep crumb-hide" aria-hidden="true">/</span>
+                <span class="current" aria-current="page">Quiz: Nivel 1</span>
+            </nav>
+            <button type="button" class="icon-btn" aria-label="Cerrar quiz" onclick="location.href='plantilla_panel_niveles.html'">
+                <i data-lucide="x"></i>
+            </button>
+        </header>
+
+        <!-- Segments -->
+        <div class="segments" id="segments" role="tablist" aria-label="Progreso del quiz">
+            <!-- filled by JS -->
+        </div>
+
+        <!-- Quiz view -->
+        <div class="panel-body" id="quizView">
+            <main class="quiz-col">
+                <div class="q-kicker">
+                    <span class="q-badge" id="qBadge">Pregunta 1 de 5</span>
+                    <span class="q-topic" id="qTopic">Fundamentos de Python</span>
+                </div>
+                <h1 class="q-text" id="qText"></h1>
+                <div class="options" id="options" role="radiogroup" aria-labelledby="qText"></div>
+                <div class="feedback" id="feedback" role="status">
+                    <div class="fb-head" id="fbHead"></div>
+                    <p class="fb-text" id="fbText"></p>
+                </div>
+            </main>
+
+            <aside class="stats-col" aria-label="Estado del quiz">
+                <section class="side-card">
+                    <h2 class="side-title"><i data-lucide="trophy"></i> Tu puntuación</h2>
+                    <div class="score-row">
+                        <div>
+                            <div class="score-big"><span id="scoreOk">0</span><small> / 5</small></div>
+                            <div class="score-sub">se revela al final</div>
+                        </div>
+                        <div class="streak" title="Racha de aciertos seguidos">
+                            <i data-lucide="flame"></i> <span id="streakVal">0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="side-card">
+                    <h2 class="side-title"><i data-lucide="list-checks"></i> Estado</h2>
+                    <div class="state-grid">
+                        <div class="state-item ok">
+                            <div class="si-top"><i data-lucide="circle-check"></i> <span id="cntOk">0</span></div>
+                            <div class="si-label">Aciertos</div>
+                        </div>
+                        <div class="state-item bad">
+                            <div class="si-top"><i data-lucide="circle-x"></i> <span id="cntBad">0</span></div>
+                            <div class="si-label">Errores</div>
+                        </div>
+                        <div class="state-item pend">
+                            <div class="si-top"><i data-lucide="circle-dashed"></i> <span id="cntPend">5</span></div>
+                            <div class="si-label">Pendientes</div>
+                        </div>
+                    </div>
+                    <div style="height:1px;background:var(--divider);margin:16px 0;"></div>
+                    <div class="qmap" id="qmap" aria-label="Mapa de preguntas">
+                        <!-- filled by JS -->
+                    </div>
+                </section>
+
+                <section class="side-card">
+                    <h2 class="side-title"><i data-lucide="lightbulb"></i> Consejo</h2>
+                    <p class="tip-text" id="tipText"></p>
+                </section>
+            </aside>
+        </div>
+
+        <!-- Results view -->
+        <div class="results" id="resultsView">
+            <div class="results-donut" role="img" aria-label="Resultado del quiz">
+                <svg width="140" height="140" viewBox="0 0 140 140">
+                    <circle class="ring-bg" cx="70" cy="70" r="60" fill="none" stroke-width="11"/>
+                    <circle class="ring-fg" id="resRing" cx="70" cy="70" r="60" fill="none" stroke-width="11"
+                            stroke-dashoffset="376.99"/>
+                </svg>
+                <div class="donut-center" id="resPct">0%</div>
+            </div>
+            <h1 class="results-title" id="resTitle">Resultado</h1>
+            <p class="results-sub" id="resSub"></p>
+            <ul class="review-list" id="reviewList"></ul>
+            <div class="results-actions">
+                <button type="button" class="nav-btn" id="retryBtn">
+                    <i data-lucide="rotate-ccw"></i> Reintentar
+                </button>
+                <button type="button" class="nav-btn primary" onclick="location.href='plantilla_vista_nivel.html'">
+                    Volver a la lección <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="panel-footer" id="footer">
+            <button type="button" class="nav-btn" id="prevBtn" disabled>
+                <i data-lucide="arrow-left"></i> Anterior
+            </button>
+            <span class="footer-count" id="footerCount">Pregunta 1 de 5</span>
+            <button type="button" class="nav-btn primary" id="actionBtn" disabled>
+                Comprobar
+            </button>
+        </footer>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                topic: 'Operadores',
+                q: '¿Cuál es el resultado de <code>print(2 + 2 * 2)</code>?',
+                options: ['8', '6', '4', 'Error de sintaxis'],
+                answer: 1,
+                why: 'Python prioriza la multiplicación: primero 2 * 2 = 4, y luego 2 + 4 = 6.',
+                tip: 'Recuerda la jerarquía: paréntesis, potencia, multiplicación/división, después suma y resta.'
+            },
+            {
+                topic: 'Tipos de dato',
+                q: 'Si <code>x = "418"</code>, ¿qué imprime <code>print(type(x))</code>?',
+                options: ["&lt;class 'int'&gt;", "&lt;class 'str'&gt;", "&lt;class 'float'&gt;", "&lt;class 'number'&gt;"],
+                answer: 1,
+                why: 'Las comillas crean una cadena de texto (str), aunque el contenido sean dígitos.',
+                tip: 'Las comillas siempre ganan: lo que está entre " " o \' \' es str, sin importar lo que contenga.'
+            },
+            {
+                topic: 'Comentarios',
+                q: '¿Cómo se escribe un comentario en Python?',
+                options: ['// comentario', '/* comentario */', '# comentario', '-- comentario'],
+                answer: 2,
+                why: 'En Python un comentario empieza con # y va hasta el final de la línea.',
+                tip: '// es de JavaScript y /* */ de C/Java. Python tiene su propio estilo con la almohadilla.'
+            },
+            {
+                topic: 'Listas',
+                q: 'Con <code>frutas = ["té", "café", "tarta"]</code>, ¿qué imprime <code>frutas[0]</code>?',
+                options: ['"té"', '"café"', '"tarta"', 'Error de índice'],
+                answer: 0,
+                why: 'Los índices de las listas empiezan en 0, así que el primer elemento es frutas[0] = "té".',
+                tip: 'Cuenta desde cero: 0, 1, 2... El último índice es la longitud menos uno.'
+            },
+            {
+                topic: 'Funciones',
+                q: '¿Qué función devuelve la cantidad de elementos de una lista?',
+                options: ['size()', 'length()', 'count()', 'len()'],
+                answer: 3,
+                why: 'len() es la función incorporada de Python para obtener la longitud de listas, cadenas y más.',
+                tip: 'No te confundas con count(): cuenta cuántas veces aparece un valor, no los elementos totales.'
+            }
+        ];
+
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const STORE_KEY = 'nota_permanente_nivel1';
+        const TOTAL = questions.length;
+
+        let quiz = [];
+        let idx = 0;
+        let furthest = 0;
+        let selected = null;
+        let results = Array(TOTAL).fill(null); // true | false
+        let chosen = Array(TOTAL).fill(null); // opción elegida por pregunta (para restaurar ámbar al volver)
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function buildQuiz() {
+            quiz = questions.map(q => {
+                const order = shuffle(q.options.map((_, i) => i));
+                return {
+                    topic: q.topic,
+                    q: q.q,
+                    why: q.why,
+                    tip: q.tip,
+                    options: order.map(i => q.options[i]),
+                    answer: order.indexOf(q.answer)
+                };
+            });
+            shuffle(quiz);
+        }
+
+        const $ = id => document.getElementById(id);
+
+        function score() {
+            return results.filter(r => r === true).length;
+        }
+
+        function renderSegments() {
+            $('segments').innerHTML = quiz.map((_, i) => {
+                const state = i === idx ? 'current' : '';
+                const disabled = i > furthest && results[i] === null;
+                return `<button type="button" class="seg ${state}" data-idx="${i}"
+                    ${disabled ? 'disabled' : ''}
+                    aria-label="Pregunta ${i + 1}"
+                    title="Pregunta ${i + 1}"></button>`;
+            }).join('');
+        }
+
+        function renderQmap() {
+            $('qmap').innerHTML = quiz.map((_, i) => {
+                const state = i === idx ? 'current' : '';
+                const disabled = i > furthest && results[i] === null;
+                return `<button type="button" class="qmap-btn ${state}" data-idx="${i}"
+                    ${disabled ? 'disabled' : ''}
+                    aria-label="Ir a pregunta ${i + 1}">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function renderStats() {
+            const revealed = results.filter(r => r !== null).length;
+            $('scoreOk').textContent = '—';
+            $('cntOk').textContent = '—';
+            $('cntBad').textContent = '—';
+            $('cntPend').textContent = TOTAL - revealed;
+            $('streakVal').textContent = '—';
+        }
+
+        function renderQuestion() {
+            const q = quiz[idx];
+            const already = results[idx] !== null;
+            selected = already ? chosen[idx] : null;
+
+            $('qBadge').textContent = `Pregunta ${idx + 1} de ${TOTAL}`;
+            $('qTopic').textContent = q.topic;
+            $('qText').innerHTML = q.q;
+            $('tipText').innerHTML = q.tip;
+
+            $('options').innerHTML = q.options.map((opt, i) => `
+                <button type="button" class="opt ${i === selected ? 'selected' : ''}" data-idx="${i}"
+                    role="radio" aria-checked="${i === selected}" ${already ? 'disabled' : ''}>
+                    <span class="opt-letter" aria-hidden="true">${LETTERS[i]}</span>
+                    <span>${opt}</span>
+                    <span class="opt-state" aria-hidden="true"></span>
+                </button>
+            `).join('');
+
+            $('feedback').className = 'feedback';
+
+            $('footerCount').textContent = `Pregunta ${idx + 1} de ${TOTAL}`;
+            $('prevBtn').disabled = idx === 0;
+            $('actionBtn').textContent = idx === TOTAL - 1 ? 'Ver resultados' : 'Siguiente';
+            $('actionBtn').disabled = selected === null;
+
+            renderSegments();
+            renderQmap();
+            renderStats();
+            lucide.createIcons();
+        }
+
+        function selectOption(i) {
+            if (results[idx] !== null) return;
+            selected = i;
+            chosen[idx] = i;
+            document.querySelectorAll('.opt').forEach((el, j) => {
+                el.classList.toggle('selected', j === i);
+                el.setAttribute('aria-checked', j === i);
+            });
+            $('actionBtn').disabled = false;
+        }
+
+        function recordAndAdvance() {
+            if (selected === null) return;
+            if (results[idx] === null) {
+                results[idx] = selected === quiz[idx].answer;
+            }
+            if (idx < TOTAL - 1) {
+                idx++;
+                furthest = Math.max(furthest, idx);
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function goPrev() {
+            if (idx === 0) return;
+            idx--;
+            renderQuestion();
+        }
+
+        function showResults() {
+            const ok = score();
+            const nota = Math.round((ok / TOTAL) * 10);
+            const pct = Math.round((ok / TOTAL) * 100);
+            const CIRC = 376.99;
+            const passed = nota >= 7;
+            const rawPrev = localStorage.getItem(STORE_KEY);
+            const prev = rawPrev === null ? NaN : Number(rawPrev);
+            const already = !Number.isNaN(prev);
+            let stored = prev;
+            if (passed && !already) {
+                stored = nota;
+                localStorage.setItem(STORE_KEY, String(nota));
+            }
+
+            $('quizView').classList.add('hidden');
+            $('footer').classList.add('hidden');
+            $('segments').style.display = 'none';
+            $('resultsView').classList.add('show');
+
+            const ring = $('resRing');
+            ring.classList.add(pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low');
+            requestAnimationFrame(() => {
+                ring.style.strokeDashoffset = CIRC * (1 - ok / TOTAL);
+            });
+            $('resPct').textContent = pct + '%';
+
+            $('resTitle').textContent =
+                pct === 100 ? '¡Perfección!' :
+                pct >= 80 ? '¡Muy bien!' :
+                pct >= 50 ? '¡Casi!' : 'Sigue practicando';
+
+            $('resSub').innerHTML =
+                `Respondiste ${ok} de ${TOTAL} correctas<strong> (nota ${nota}/10)</strong>. Se requiere 7 para aprobar.<br>`
+                + (already
+                    ? `Ya aprobaste con <strong>${stored}/10</strong>: esa es tu nota permanente. Puedes seguir auto-evaluándote, tu nota no cambia.`
+                    : passed
+                        ? `Tu nota <strong>${stored}/10</strong> queda como nota permanente. Puedes seguir practicando por el 10: se aprende fallando.`
+                        : 'Repasa la lección e inténtalo otra vez: se aprende fallando.');
+
+            $('reviewList').innerHTML = quiz.map((q, i) => {
+                const good = results[i] === true;
+                return `
+                    <li class="review-item ${good ? 'ok' : 'bad'}">
+                        <span class="review-icon" aria-hidden="true">
+                            <i data-lucide="${good ? 'check' : 'x'}"></i>
+                        </span>
+                        <span class="review-text">${i + 1}. ${q.topic}</span>
+                        <span class="review-tag">${good ? 'Correcta' : 'Incorrecta'}</span>
+                    </li>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function retry() {
+            buildQuiz();
+            idx = 0;
+            furthest = 0;
+            selected = null;
+            results = Array(TOTAL).fill(null);
+            chosen = Array(TOTAL).fill(null);
+
+            $('resultsView').classList.remove('show');
+            $('quizView').classList.remove('hidden');
+            $('footer').classList.remove('hidden');
+            $('segments').style.display = '';
+            const ring = $('resRing');
+            ring.classList.remove('good', 'mid', 'low');
+            ring.style.strokeDashoffset = 376.99;
+
+            renderQuestion();
+        }
+
+        // Events
+        $('options').addEventListener('click', e => {
+            const opt = e.target.closest('.opt');
+            if (opt && !opt.disabled) selectOption(Number(opt.dataset.idx));
+        });
+
+        $('actionBtn').addEventListener('click', recordAndAdvance);
+
+        $('prevBtn').addEventListener('click', goPrev);
+
+        $('segments').addEventListener('click', e => {
+            const seg = e.target.closest('.seg');
+            if (!seg || seg.disabled) return;
+            const i = Number(seg.dataset.idx);
+            if (i === idx) return;
+            idx = i;
+            renderQuestion();
+        });
+
+        $('qmap').addEventListener('click', e => {
+            const btn = e.target.closest('.qmap-btn');
+            if (!btn || btn.disabled) return;
+            const i = Number(btn.dataset.idx);
+            if (i === idx) return;
+            idx = i;
+            renderQuestion();
+        });
+
+        $('retryBtn').addEventListener('click', retry);
+
+        buildQuiz();
+        renderQuestion();
+    </script>
+</body>
+</html>

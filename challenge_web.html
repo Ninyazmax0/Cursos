@@ -60,10 +60,10 @@
         }
 
         .background-day { 
-            background-image: var(--bg-day, url('https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif')); 
+            background-image: var(--bg-day, none); 
         }
         .background-night { 
-            background-image: var(--bg-night, url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif')); 
+            background-image: var(--bg-night, none); 
         }
         .dark .background-night { opacity: 1; }
         .background-day { opacity: 1; }
@@ -519,6 +519,7 @@
             to { transform: rotate(360deg); } 
         }
     </style>
+    <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
 </head>
 <body>
     <!-- PANTALLA DE CARGA -->
@@ -957,6 +958,10 @@
                 if (isFirstTime) {
                     await saveChallengeScore("web", currentLevel.level, note, currentLevel.type);
                     completedLevels.add(currentLevel.level);
+                    try {
+                        const { checkChallengeAchievements } = await import('./assets/js/achievements.js');
+                        await checkChallengeAchievements();
+                    } catch (e) { /* el logro no debe bloquear la partida */ }
                 }
             } else {
                 showWrongFeedback();

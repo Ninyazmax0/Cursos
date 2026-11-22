@@ -12,8 +12,13 @@
     <!-- Initialize CSS variables immediately to prevent flicker -->
     <script>
         (function() {
-            const bgNight = 'https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif';
-            document.documentElement.style.setProperty('--bg-night', `url('${bgNight}')`);
+            // Fondo local Tokyo Night por defecto; solo se usa URL si el usuario guardo una.
+            let custom = null;
+            try {
+                const saved = localStorage.getItem('customBackground');
+                if (saved) custom = JSON.parse(saved);
+            } catch (e) { /* sin fondo personalizado */ }
+            document.documentElement.style.setProperty('--bg-night', custom ? `url("${custom}")` : 'none');
             const savedTheme = localStorage.getItem('theme') || 'dark';
             if (savedTheme === 'dark') document.documentElement.classList.add('dark');
             else document.documentElement.classList.remove('dark');
@@ -28,6 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
     <link rel="stylesheet" href="assets/css/auras.css">
     <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
 
     <style>
         /* ============================================ */
@@ -1152,6 +1158,12 @@
                 input.value = '';
                 document.getElementById('send-btn').disabled = true;
                 clearTypingStatus();
+
+                // Logro: primer mensaje enviado
+                try {
+                    const { checkAchievement } = await import('./assets/js/achievements.js');
+                    await checkAchievement('social_butterfly');
+                } catch (e) { /* el logro no debe romper el chat */ }
 
             } catch (err) {
                 console.error('Send error:', err);

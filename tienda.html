@@ -12,9 +12,11 @@
     <script type="module" src="assets/js/firebase-config.js"></script>
     <script type="module" src="assets/js/firebase-storage.js"></script>
     <script type="module" src="assets/js/ui-utils.js"></script>
+    <script type="module" src="assets/js/achievements.js"></script>
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/auras.css">
     <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
     <style>
         .xp-display {
             background: linear-gradient(135deg, var(--card-background), #1f2335);
@@ -295,6 +297,12 @@
             currentCoins = currentUser.coins; // update local var
             updateCoinDisplay();
             renderStore();
+
+            // Logros: primera compra y coleccionista
+            try {
+                if (typeof window.checkBuyerAchievement === 'function') window.checkBuyerAchievement();
+                if (typeof window.checkCollectorAchievement === 'function') window.checkCollectorAchievement();
+            } catch (e) { /* el logro no debe bloquear la compra */ }
         };
 
         window.equipAura = async (auraId) => {
@@ -302,6 +310,9 @@
             await saveUser(currentUser);
             showGlobalToast('¡Aura Equipada!', 'Tu avatar ahora se ve genial.', 'success');
             renderStore();
+            try {
+                if (typeof window.checkCollectorAchievement === 'function') window.checkCollectorAchievement();
+            } catch (e) { /* el logro no debe bloquear la compra */ }
         };
 
         async function saveUser(user) {

@@ -11,10 +11,15 @@
     <!-- Initialize CSS variables immediately to prevent flicker -->
     <script>
         (function() {
-            const bgDay = 'https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif';
-            const bgNight = 'https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif';
-            document.documentElement.style.setProperty('--bg-day', `url('${bgDay}')`);
-            document.documentElement.style.setProperty('--bg-night', `url('${bgNight}')`);
+            // Fondo local Tokyo Night por defecto; solo se usa URL si el usuario guardo una.
+            let custom = null;
+            try {
+                const saved = localStorage.getItem('customBackground');
+                if (saved) custom = JSON.parse(saved);
+            } catch (e) { /* sin fondo personalizado */ }
+            const value = custom ? `url("${custom}")` : 'none';
+            document.documentElement.style.setProperty('--bg-day', value);
+            document.documentElement.style.setProperty('--bg-night', value);
         })();
     </script>
 
@@ -74,6 +79,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
     <link rel="stylesheet" href="assets/css/auras.css">
     <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
     
     <!-- Theme Init (Prevent Flash) -->
     <script>
@@ -540,6 +546,17 @@
 
         // Arcadia Games Data
         const arcadiaCourses = {
+            logicGame: { 
+                title: "Laberinto de Lógica", 
+                subtitle: "10 Niveles · Bloques puros, sin sintaxis (NUEVO)",
+                icon: "bot", 
+                url: "arcadia_laberinto.html", 
+                color: "bg-fuchsia-500/20",
+                iconColor: "text-fuchsia-400",
+                key: "logicGame",
+                locked: false,
+                new: true
+            },
             python: { 
                 title: "Python Games", 
                 subtitle: "Lógica y Rastreo de Bugs (20 Niveles)",
@@ -721,6 +738,9 @@
                 card.style.border = '1px solid rgba(236, 72, 153, 0.4)';
                 
                 let buttonHtml = `<button class="resume-btn" style="border-color:#f472b6;color:#f472b6" onclick="window.location.href='${course.url}'">Entrar al Desafío</button>`;
+                let playLabel = 'Entrar al Desafío';
+                if (course.url === 'arcadia_logic.html') playLabel = 'Jugar';
+                if (course.url === 'arcadia_logic.html') buttonHtml = `<button class="resume-btn" style="border-color:#d946ef;color:#e879f9" onclick="window.location.href='${course.url}'">▶ Jugar</button>`;
                 
                 if (course.locked) {
                     card.style.opacity = '0.5';
@@ -729,14 +749,25 @@
                 }
                 
                 card.id = `arcadia-card-${key}`;
+                const isGame = key === 'logicGame';
+                let progressHtml = `<p class="text-xs text-pink-400 font-bold mb-4">🏆 Niveles Completados: <span class="text-white" id="record-${key}">0 / 20</span></p>`;
+                if (isGame) {
+                    let piso = '1', gemas = '0';
+                    try {
+                        const m = JSON.parse(localStorage.getItem('arcadia_logic_v1') || '{}');
+                        if (m.floor) piso = m.floor;
+                        if (m.gems) gemas = m.gems;
+                    } catch(e){}
+                    progressHtml = `<p class="text-xs text-pink-400 font-bold mb-4">🗝️ Piso actual: <span class="text-white">${piso}</span> &nbsp;·&nbsp; 💎 Gemitas: <span class="text-white">${gemas}</span></p>`;
+                }
                 card.innerHTML = `
                     <div class="course-icon-wrapper ${course.color}">
                         <i data-lucide="${course.icon}" class="w-8 h-8 ${course.iconColor}"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-1">${course.title}</h3>
+                    <h3 class="text-xl font-bold text-white mb-1">${course.title}${course.new ? ' <span class="text-xs bg-fuchsia-500/30 text-fuchsia-300 px-2 py-0.5 rounded-full ml-1" style="vertical-align:middle">NUEVO</span>' : ''}</h3>
                     <p class="text-sm text-gray-400 mb-3">${course.subtitle}</p>
                     <div class="progress-bar-container" style="background: transparent; height: 10px;"></div>
-                    <p class="text-xs text-pink-400 font-bold mb-4">🏆 Niveles Completados: <span class="text-white" id="record-${key}">0 / 20</span></p>
+                    ${progressHtml}
                     ${buttonHtml}
                 `;
                 coursesGrid.appendChild(card);
@@ -750,7 +781,7 @@
                 if(module.getUserChallengeProgress) {
                     const coursesKeys = Object.keys(arcadiaCourses);
                     for (let cKey of coursesKeys) {
-                        if (!arcadiaCourses[cKey].locked) {
+                        if (!arcadiaCourses[cKey].locked && cKey !== 'logicGame') {
                             const completados = await module.getUserChallengeProgress(cKey);
                             const recordTarget = document.getElementById(`record-${cKey}`);
                             if (recordTarget) {
@@ -914,7 +945,7 @@
             <!-- Current Background Preview -->
             <div class="mb-6">
                 <p class="text-sm text-gray-400 mb-2">Fondo actual:</p>
-                <div id="current-bg-preview" class="w-full h-32 rounded-lg bg-cover bg-center border border-gray-700" style="background-image: url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif');"></div>
+                <div id="current-bg-preview" class="w-full h-32 rounded-lg bg-cover bg-center border border-gray-700" style="background-image: radial-gradient(900px 600px at 15% 10%, rgba(122, 162, 247, 0.35), transparent 60%), radial-gradient(800px 560px at 85% 20%, rgba(187, 154, 247, 0.28), transparent 60%), linear-gradient(180deg, #1a1b26 0%, #16161e 60%, #14141c 100%);"></div>
             </div>
 
             <!-- Upload Section -->
@@ -936,6 +967,10 @@
 
             <!-- Actions -->
             <div class="flex gap-3">
+                <button onclick="previewBackground()" class="bg-white/10 hover:bg-white/20 text-gray-200 font-medium py-2 px-4 rounded-lg transition-colors flex items-center justify-center gap-2" title="Ver el fondo a pantalla completa">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                    Ver Fondo
+                </button>
                 <button id="apply-bg-btn" onclick="applyCustomBackground()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
                     Aplicar Fondo
                 </button>
@@ -987,15 +1022,12 @@
         function updateCurrentBackgroundPreview() {
             const preview = document.getElementById('current-bg-preview');
             if (window.backgroundManager && window.backgroundManager.hasCustomBackground()) {
-                preview.style.backgroundImage = `url('${window.backgroundManager.getCustomBackground()}')`;
+                preview.style.backgroundImage = `url("${window.backgroundManager.getCustomBackground()}")`;
             } else {
                 const isDark = document.documentElement.classList.contains('dark');
-                window.DEFAULT_BACKGROUNDS = window.DEFAULT_BACKGROUNDS || {
-                    dark: 'https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif',
-                    light: 'https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif'
-                };
-                const defaultBg = isDark ? window.DEFAULT_BACKGROUNDS.dark : window.DEFAULT_BACKGROUNDS.light;
-                preview.style.backgroundImage = `url('${defaultBg}')`;
+                preview.style.backgroundImage = isDark
+                    ? 'radial-gradient(900px 600px at 15% 10%, rgba(122, 162, 247, 0.35), transparent 60%), radial-gradient(800px 560px at 85% 20%, rgba(187, 154, 247, 0.28), transparent 60%), linear-gradient(180deg, #1a1b26 0%, #16161e 60%, #14141c 100%)'
+                    : 'radial-gradient(900px 600px at 15% 10%, rgba(122, 162, 247, 0.28), transparent 60%), radial-gradient(800px 560px at 85% 20%, rgba(187, 154, 247, 0.22), transparent 60%), linear-gradient(180deg, #eef1f8 0%, #e2e6f2 60%, #d9def0 100%)';
             }
         }
 
@@ -1031,12 +1063,62 @@
             reader.readAsDataURL(file);
         }
 
-        function applyCustomBackground() {
+        /**
+         * Vista previa del fondo de pantalla a pantalla completa.
+         * Usa la misma clase .background-container que la academia, asi que
+         * muestra exactamente el fondo real (local o el que hayas puesto).
+         */
+        function previewBackground() {
+            const existing = document.getElementById('bg-preview-overlay');
+            if (existing) existing.remove();
+
+            const custom = window.backgroundManager && window.backgroundManager.hasCustomBackground()
+                ? window.backgroundManager.getCustomBackground()
+                : null;
+
+            const overlay = document.createElement('div');
+            overlay.id = 'bg-preview-overlay';
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#0a0a12;';
+
+            const bg = document.createElement('div');
+            bg.className = 'background-container';
+            bg.style.cssText = 'position:absolute;inset:0;';
+            if (custom) {
+                bg.style.setProperty('background-image', `url("${custom}")`, 'important');
+            }
+
+            const label = document.createElement('div');
+            label.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:24px;padding:8px 16px;border-radius:9999px;background:rgba(15,18,32,0.85);border:1px solid rgba(122,162,247,0.35);color:#c0caf5;font-size:13px;font-family:Inter,sans-serif;';
+            label.textContent = custom ? 'Vista previa de tu fondo' : 'Vista previa del fondo Tokyo Night';
+
+            const closeBtn = document.createElement('button');
+            closeBtn.setAttribute('aria-label', 'Cerrar vista previa');
+            closeBtn.style.cssText = 'position:absolute;top:20px;right:20px;width:42px;height:42px;border-radius:9999px;background:rgba(15,18,32,0.85);border:1px solid rgba(122,162,247,0.35);color:#c0caf5;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+            closeBtn.innerHTML = '<i data-lucide="x" class="w-5 h-5"></i>';
+            closeBtn.onclick = () => overlay.remove();
+
+            overlay.appendChild(bg);
+            overlay.appendChild(label);
+            overlay.appendChild(closeBtn);
+            document.body.appendChild(overlay);
+
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) overlay.remove();
+            });
+
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        async function applyCustomBackground() {
             if (!uploadedImageData) return;
 
             if (window.backgroundManager) {
-                window.backgroundManager.setCustomBackground(uploadedImageData);
-                showGlobalToast('Fondo Actualizado', 'Tu fondo de pantalla ha sido cambiado exitosamente.', 'success');
+                const applied = await window.backgroundManager.setCustomBackground(uploadedImageData);
+                if (applied) {
+                    showGlobalToast('Fondo Actualizado', 'Tu fondo de pantalla ha sido cambiado exitosamente.', 'success');
+                } else {
+                    showGlobalToast('Fondo no aplicado', 'La imagen no se pudo cargar. Se mantiene el fondo actual.', 'error');
+                }
             }
 
             closeBackgroundModal();
