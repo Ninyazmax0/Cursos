@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark academia-ui ac-page-leaderboard">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -359,8 +359,16 @@
             color: #f7768e;
         }
     </style>
+
+
+    <!-- Arcadia Nocturne: sistema visual compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/skeleton.js"></script>
+    <script src="assets/js/academia-shell.js"></script>
 </head>
 <body>
+    <div id="ac-page-skeleton" class="sk-overlay" data-skeleton="ranking"></div>
+
     <!-- Background -->
     <div class="background-container">
         <div class="background-night"></div>
@@ -476,6 +484,7 @@
         }
 
         function renderLeaderboard(users) {
+        if (window.PageSkeleton) window.PageSkeleton.hide();
             // Filter out admins (Steven and Amelia) and Bots
             const filteredUsers = users.filter(user => {
                 const name = user.name?.toLowerCase() || '';

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 12" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="tnDivider" x1="0" y1="6" x2="400" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#414868" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#7aa2f7" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#7dcfff" stop-opacity="0.9"/>
+      <stop offset="82%" stop-color="#bb9af7" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#414868" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="0" y1="6" x2="188" y2="6" stroke="url(#tnDivider)" stroke-width="1.2"/>
+  <line x1="212" y1="6" x2="400" y2="6" stroke="url(#tnDivider)" stroke-width="1.2"/>
+  <path d="M200 2L204 6L200 10L196 6L200 2Z" stroke="#7dcfff" stroke-width="1.2" fill="#16161e"/>
+  <circle cx="200" cy="6" r="1.4" fill="#bb9af7"/>
+</svg>

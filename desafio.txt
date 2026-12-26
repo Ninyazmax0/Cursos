@@ -1,0 +1,58 @@
+Eres una IA ingeniera de software y diseñadora curricular trabajando en el repositorio local:
+`C:\Users\steve\Documents\verdadera-academia`
+
+## Contexto Actual del Proyecto (LEER ANTES DE TOCAR NADA)
+Ya existe una Academia de Python interactiva estilo Duolingo con ejecución real en el navegador (Pyodide + Monaco Editor) y temática visual **Tokyo Night × Luna de Sakura**.
+Archivos principales del módulo:
+- Vista HTML: `curso_python.html`
+- Estilos: `assets/css/curso-python.css` (tema Tokyo Night Storm `#1f2335`/`#24283b`, panel `#ruta-sidebar` colapsable con `#sidebar-close-btn` / `#sidebar-open-btn`)
+- Controlador UI: `assets/js/curso/shell.js` (usa `STORAGE_KEY = 'academia:python-duo:v1'`, `LUMEN_MOODS` con 10 claves apuntando a 10 expresiones PNG en `assets/img/curso/`, `setLumen`, `renderSidebar`, `loadLevel`, `setMode`)
+- Contenido actual (20 niveles base): `assets/js/curso/curriculum-data.js` (`LEGACY_COURSE_DATA`)
+- Retos prácticos Pyodide: `assets/js/curso/code-challenges.js` (`CODE_CHALLENGES` + `getChallengeForLevel`)
+- Runner y Worker Python real: `assets/js/curso/py-runner.js` (`createPythonAcademyRunner`) y `assets/js/curso/py-duolingo.worker.js` (expone `__TEST_RESULTS__`, `__USER_SOURCE__`, captura stdout/stderr, usa `sys.settrace` y sistema de archivos virtual MemFS en Pyodide)
+- Editor Monaco compartido: `assets/js/nucleo/editor.js` (también usado por `arcadia_neurohuerto.html`; NO romper `'arcadia-nucleo'`)
+- Pruebas E2E existentes: `tests/curso/shell.spec.js` y `tests/curso/engine-integration.spec.js`
+
+---
+
+## Misión: Evolucionar la Academia a 100 Niveles Ordenados por Rutas Elegibles + Pruebas Situacionales
+
+El objetivo NO es que el alumno acumule XP superficialmente, sino que **salga preparado para usar Python en el mundo real** (automatizaciones, datos, APIs, librerías y resolución autónoma de problemas), manteniendo orden progresivo sin mezclar temas al azar.
+
+### 1. Arquitectura de 100 Niveles sin Desorden (1 Tronco Común + 4 Rutas Elegibles)
+En lugar de una lista lineal caótica de 100 niveles, implementa un sistema de **Rutas (Tracks)** seleccionables libremente desde `#ruta-sidebar`:
+- **Tronco Común · Fundamentos Sólidos (20 niveles — Base 1 al 20):**
+  - Mantener y refinar los 20 niveles actuales de `LEGACY_COURSE_DATA` (variables, tipos, condicionales, `while`/`for`, funciones, listas, diccionarios, strings, sets/tuplas, `try/except`, POO básica/herencia, módulos base, archivos y lógica).
+- **4 Rutas Elegibles de Especialización (20 niveles cada una = 80 niveles adicionales → 100 niveles totales):**
+  1. **Ruta A · Automatización y Sistema (20 niveles):** `pathlib`, `os`, recorrido de carpetas con `.glob()`, renombrado/organización automática por lote, fechas y plazos con `datetime`/`timedelta`, extracción de logs con `re` (Regex) y scripts organizadores tolerantes a fallos en MemFS.
+  2. **Ruta B · Datos del Mundo Real (`json`, `csv` y Analítica) (20 niveles):** parseo y serialización `json.loads`/`json.dumps`, APIs como estructuras JSON anidadas, lectura/escritura real con `csv.DictReader`/`csv.DictWriter`, limpieza de filas corruptas con `try/except`, agrupaciones, métricas y exportación de reportes.
+  3. **Ruta C · Web, Ecosistema (`pip`, `venv`) y APIs (20 niveles):** cómo funciona Python fuera del navegador (`pip install`, entornos virtuales `venv`, `requirements.txt`), mapa real de librerías (`requests`/`httpx`, `FastAPI`, `pandas`, `playwright`, SDKs de IA), construcción y validación de contratos JSON/HTTP simulados, manejo de códigos de estado (`200/400/404/429/500`), reintentos/backoff y caché local.
+  4. **Ruta D · Ingeniería, CLI y Proyectos Reales (20 niveles):** modularización, herramientas CLI (`argparse`/subcomandos simulados), máquinas de estado, pruebas con `assert`, debugging de tracebacks y pipelines integradores combinando `pathlib + csv + json + re + try/except + clases`.
+
+### 2. Reglas de Diseño para las Rutas
+- El usuario debe poder **elegir qué ruta ver y estudiar libremente** desde `#ruta-sidebar` (tabs, selector o filtro limpio de ruta sin romper el diseño Tokyo Night ni el colapsado `#ruta-sidebar` / `#sidebar-open-btn`).
+- **Compatibilidad obligatoria:** No romper el guardado existente de `localStorage` (`academia:python-duo:v1`); migrar o ampliar por ID único de nivel/ruta (`trackId + levelId`) para que el progreso previo en los niveles 1–20 no se pierda.
+- Modulariza los datos por archivos (`assets/js/curso/tracks/...`) para mantener el código limpio y fácil de mantener.
+
+### 3. Sistema Obligatorio de "Prueba Situacional" Cada 10 Niveles
+Dentro de **cada bloque de 10 niveles** (Niveles 10 y 20 del Tronco Común, y Niveles 10 y 20 de cada una de las 4 Rutas — **10 Pruebas Situacionales en total**):
+- **Sin teoría ni ayuda:** Marca esos niveles con modo examen (`isExam: true` / `mode: 'exam'`). Al entrar a un nivel múltiplo de 10, oculta la fase de explicación paso a paso (*Aprender*) y desactiva las pistas gratuitas (`#hint-button` oculto o bloqueado). El estudiante entra directo a resolver el problema.
+- **Situación problemática real:** Plantea un escenario concreto de la vida real (ej. *"Llegan archivos mixtos con nombres sucios y precios corruptos; construye una función/script que limpie, valide y genere el reporte JSON sin romperse"*).
+- **Lista visible de Criterios y Restricciones Técnicas:** Muestra claramente qué condiciones debe cumplir la solución, y verifícalas **de verdad en Python (`testCode` dentro de Pyodide + módulo `ast`)**:
+  1. **Múltiples casos ocultos y casos borde** (listas vacías, tipos inválidos, divisiones entre cero, textos corruptos, entradas variantes) para impedir código hardcodeado.
+  2. **Validación estructural vía `ast`:** verificar que realmente usó los constructos pedidos y no hizo trampa (ej. exigir `try/except`, definir clase/función con nombre y firma exacta, usar `with open` o `pathlib.Path`, prohibir `eval`/`exec` o atajos como `max()`/`sorted()` cuando el reto lo prohíba).
+  3. **Aislamiento de MemFS:** todo reto que cree o lea archivos en Pyodide debe preparar/limpiar su carpeta o archivos de prueba dentro de un entorno aislado antes de evaluar, para que ejecutar varias veces o reintentar nunca falle por archivos residuales.
+- **Reacción de Lumen:** Usa los estados existentes de Lumen en `shell.js` (`presenta`, `pensando`, `nerviosa`, `enfadada`, `victoria`, etc.) en español natural acorde a cada examen.
+
+### 4. Requisitos Técnicos y Verificación Final Obligatoria
+1. **Respetar al 100% la estética actual** de `curso_python.html` y `assets/css/curso-python.css` (Tokyo Night Storm + kit `assets/img/curso/kit/` + móvil `390px` con `0px` de overflow horizontal).
+2. **NO modificar ni romper** `arcadia_neurohuerto.html` ni los scripts de `assets/js/nucleo/editor.js`.
+3. **Al terminar cualquier cambio**, levanta `node server.js` en `http://localhost:8080` y verifica obligatoriamente en navegador real con Playwright + Pyodide:
+   - Que `tests/curso/shell.spec.js` (adaptado limpiamente si el selector muestra rutas) y `tests/curso/engine-integration.spec.js` pasen con **0 `pageerror`**, **0 overflow horizontal en 390×844**, y **sin regresiones en `arcadia_neurohuerto.html`**.
+   - Añade o actualiza tests que ejecuten soluciones válidas **y trampas/fallos** contra pruebas situacionales reales de las nuevas rutas (`pathlib`, `json`, `csv`, `re`, `datetime`, `ast` restrictions).
+4. **Orden recomendado de trabajo (paso a paso sin atajos):**
+   - Fase 1: Diseñar el esquema unificado (`tracks` + `isExam`) y refactorizar `shell.js` + selector de rutas en `curso_python.html` manteniendo los 20 niveles actuales intactos y verdes en tests.
+   - Fase 2: Implementar los 20 niveles de **Ruta A (Automatización y Sistema)** + sus 2 Pruebas Situacionales reales.
+   - Fase 3: Implementar los 20 niveles de **Ruta B (Datos JSON/CSV)** + sus 2 Pruebas Situacionales reales.
+   - Fase 4: Implementar los 20 niveles de **Ruta C (Web, `pip`/`venv`, APIs)** + sus 2 Pruebas Situacionales reales.
+   - Fase 5: Implementar los 20 niveles de **Ruta D (Ingeniería, CLI y Proyectos Integradores)** + convertir los niveles 10 y 20 del Tronco Común a Pruebas Situacionales estrictas, cerrando con suite completa de tests Playwright + auditoría de calidad de cada nivel.

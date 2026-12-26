@@ -208,7 +208,7 @@ function showToast(achId, reward) {
     if (!ach) return;
 
     const toast = document.createElement('div');
-    toast.className = 'fixed bottom-4 right-4 bg-gray-800 border border-yellow-500 text-white p-4 rounded-xl shadow-2xl flex items-center gap-4 transform translate-y-20 opacity-0 transition-all duration-500 z-50';
+    toast.className = 'fixed bottom-4 left-4 md:left-[280px] bg-gray-800 border border-yellow-500 text-white p-4 rounded-xl shadow-2xl flex items-center gap-4 transform translate-y-20 opacity-0 transition-all duration-500 z-50';
     toast.innerHTML = `
         <div class="p-2 bg-yellow-500/20 rounded-full text-yellow-500">
             <i data-lucide="${ach.icon}"></i>

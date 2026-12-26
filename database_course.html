@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark academia-ui ac-page-database-course">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1080,8 +1080,16 @@
 
         </style>
         <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+
+
+    <!-- Arcadia Nocturne: sistema visual compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/skeleton.js"></script>
+    <script src="assets/js/academia-shell.js"></script>
 </head>
 <body>
+    <div id="ac-page-skeleton" class="sk-overlay" data-skeleton="course"></div>
+
     <div class="background-container">
     <div class="background-day"></div>
     <div class="background-night"></div>
@@ -4599,7 +4607,7 @@ function restoreLessonContent() {
             lucide.createIcons();
             
             // Si el Monaco estaba resaltado, limpiamos las decoraciones
-            if (window.tourDecorations) window.tourDecorations.clear();
+            window.clearLessonCodeDecorations();
         }, 200);
     }
 }
@@ -4625,8 +4633,7 @@ function showKeywordTooltip(word, posLine) {
             range: new monaco.Range(posLine, 1, posLine, 1),
             options: { isWholeLine: true, className: 'bg-accent/30 border-l-4 border-accent' }
         }];
-        if (!window.tourDecorations) window.tourDecorations = window.lessonMainMonacoEditor.createDecorationsCollection();
-        window.tourDecorations.set(decorations);
+        window.setLessonCodeDecorations(window.lessonMainMonacoEditor, decorations);
         window.lessonMainMonacoEditor.revealLineInCenter(posLine);
     }
 
@@ -4707,8 +4714,7 @@ function startLessonTour(tourSteps) {
                 range: new monaco.Range(step.line, 1, step.line, 1),
                 options: { isWholeLine: true, className: 'bg-accent/40 border-l-4 border-accent' }
             }];
-            if (!window.tourDecorations) window.tourDecorations = window.lessonMainMonacoEditor.createDecorationsCollection();
-            window.tourDecorations.set(decorations);
+            window.setLessonCodeDecorations(window.lessonMainMonacoEditor, decorations);
             window.lessonMainMonacoEditor.revealLineInCenter(step.line);
         }
 
@@ -4774,6 +4780,7 @@ function showPanel(panelName) {
 }
 
 function renderLevelSelection() {
+    if (window.PageSkeleton) window.PageSkeleton.hide();
     const levelGrid = document.getElementById('level-grid');
     if (!levelGrid) return;
 
@@ -4788,8 +4795,11 @@ function renderLevelSelection() {
     }
 
     const totalLevels = courseDataLocal.length;
-    const completedCount = userProgress.completedLevels.length;
-    const progressPercent = Math.round((completedCount / totalLevels) * 100);
+    userProgress.completedLevels = (userProgress.completedLevels || []).filter(function (n) {
+        return Number.isInteger(n) && n >= 0 && n < totalLevels;
+    });
+    const completedCount = Math.min(userProgress.completedLevels.length, totalLevels);
+    const progressPercent = Math.min(100, Math.round((completedCount / totalLevels) * 100));
 
     // Barra de progreso general (ids existentes)
     const progressBar = document.getElementById('overall-progress-bar');

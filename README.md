@@ -22,6 +22,16 @@ Una plataforma educativa interactiva para aprender programación con Firebase en
 
 ---
 
+## Arcadia: Núcleo
+
+`arcadia_nucleo.html` es una experiencia de aprendizaje mediante creación. El jugador modifica un mundo persistente con cuatro misiones: JSON, JavaScript, HTML/CSS y una API local de inventario con Python. Incluye Lumen, una estrella guía que enseña cada concepto desde cero —sin escribir por el jugador y sin dedos para hacerlo—, una aventura guiada de funciones con demostraciones, glosario y pistas graduadas, pruebas de comportamiento, tres estrellas por misión y objetivos secretos.
+
+El proyecto se guarda únicamente en IndexedDB del navegador, con checkpoints, importación y exportación `.arcadia.json`. Núcleo no carga Firebase ni credenciales. El código del jugador se ejecuta en contextos aislados, sin acceso al documento principal, al almacenamiento de la academia ni a la red. La API de Python es una simulación local explícita, no un servicio remoto.
+
+Para probarlo, inicia `node server.js` y abre `http://localhost:8080/arcadia_nucleo.html`.
+
+---
+
 ## 🎯 Cursos Disponibles
 
 | Curso | Niveles | Descripción |

@@ -12,7 +12,7 @@ const STEVEN_PROFILE = {
     name: 'Steven',
     email: 'steven@statuscode418.dev',
     avatar: 'https://i.ibb.co/9HGqpf0B/Captura-de-pantalla-2025-06-21-205156.png',
-    bio: 'Frontend perfectionist. Si hay un píxel fuera de lugar, no duermo hasta arreglarlo. Fundador de Status Code 418. 💙',
+    bio: 'Frontend perfectionist. Si hay un píxel fuera de lugar, no duermo hasta arreglarlo. Fundador de Status Code 418.',
     tags: ['Frontend', 'UX/UI', 'Design', 'Perfectionist', 'Coffee'],
     socialLinks: { github: '', instagram: '', twitter: '', linkedin: '', website: '' },
     isAdmin: true,
@@ -37,7 +37,7 @@ const AMELIA_PROFILE = {
     name: 'Amelia',
     email: 'amelia@statuscode418.dev',
     avatar: 'https://cdn.myanimelist.net/images/characters/8/239523.jpg',
-    bio: 'Backend wizard. Drama queen con 5 copias de seguridad de tus copias de seguridad. Coffee addict. Co-fundadora de Status Code 418. 💜',
+    bio: 'Backend wizard. Drama queen con 5 copias de seguridad de tus copias de seguridad. Coffee addict. Co-fundadora de Status Code 418.',
     tags: ['Backend', 'Firebase', 'Architecture', 'Coffee', 'TypeScript', 'react', 'monster'],
     socialLinks: { github: '', instagram: '', twitter: '', linkedin: '', website: 'https://ninyazmax0.github.io/Cursos' },
     isAdmin: true,
@@ -55,6 +55,21 @@ const AMELIA_PROFILE = {
     databaseProgress: { unlockedLevel: 99, completedLevels: Array.from({ length: 20 }, (_, i) => i), quizScores: {} },
     quizHistory: []
 };
+
+// Campos que el usuario puede editar y que nunca deben restaurarse por defecto
+const EDITABLE_PROFILE_FIELDS = ['name', 'bio', 'avatar', 'tags', 'socialLinks', 'equippedAura'];
+
+function buildRestoreData(baseProfile, existingData) {
+    const restoreData = { ...baseProfile };
+    EDITABLE_PROFILE_FIELDS.forEach((field) => {
+        if (existingData && existingData[field] !== undefined) {
+            restoreData[field] = existingData[field];
+        }
+    });
+    // Preservar la contraseña real del usuario en Firestore (nunca resetearla desde código fuente)
+    if (existingData && existingData.password) restoreData.password = existingData.password;
+    return restoreData;
+}
 
 // === FUNCIONES EXPORTADAS ===
 
@@ -84,7 +99,7 @@ export async function initializePredefinedProfiles() {
         // Check Steven
         const stevenSnap = await getDoc(stevenRef);
         let needsRestoreSteven = false;
-        
+
         if (!stevenSnap.exists()) {
             needsRestoreSteven = true;
         } else {
@@ -99,13 +114,12 @@ export async function initializePredefinedProfiles() {
         if (needsRestoreSteven) {
             console.log('✨ Inicializando/Restaurando perfil de Steven...');
             const existingData = stevenSnap.exists() ? stevenSnap.data() : {};
-            // Preservar la contraseña real del usuario en Firestore (nunca resetearla desde código fuente)
-            const restoreData = { ...STEVEN_PROFILE, id: 'steven' };
-            if (existingData.password) restoreData.password = existingData.password;
+            const restoreData = buildRestoreData(STEVEN_PROFILE, existingData);
+            restoreData.id = 'steven';
             if (!stevenSnap.exists()) {
                 console.warn('⚠️ Steven no existe en Firestore todavía. Debe registrarse con su propia contraseña para obtener privilegios de Owner.');
             }
-            await setDoc(stevenRef, restoreData);
+            await setDoc(stevenRef, restoreData, { merge: true });
         }
 
         // Check Amelia
@@ -125,15 +139,14 @@ export async function initializePredefinedProfiles() {
         if (needsRestoreAmelia) {
             console.log('✨ Inicializando/Restaurando perfil de Amelia...');
             const existingData = ameliaSnap.exists() ? ameliaSnap.data() : {};
-            // Preservar la contraseña real del usuario en Firestore (nunca resetearla desde código fuente)
-            const restoreData = { ...AMELIA_PROFILE, id: 'amelia' };
-            if (existingData.password) restoreData.password = existingData.password;
+            const restoreData = buildRestoreData(AMELIA_PROFILE, existingData);
+            restoreData.id = 'amelia';
             if (!ameliaSnap.exists()) {
                 console.warn('⚠️ Amelia no existe en Firestore todavía. Debe registrarse con su propia contraseña para obtener privilegios de Co-Owner.');
             }
-            await setDoc(ameliaRef, restoreData);
+            await setDoc(ameliaRef, restoreData, { merge: true });
         }
-        
+
     } catch (e) {
         console.error('Error inicializando perfiles predefinidos:', e);
         // Re-lanzar para que index.html sepa que falló (especialmente por permisos)
@@ -199,7 +212,7 @@ export const PROFILE_AURAS = [
     { id: 'aura-secret-fire', name: 'Eternal Flame', cssClass: 'aura-secret-fire', price: 0, rarity: 'secret', unlockCondition: 'secret_fire', desc: '🐍 Completa todos los niveles de Python' },
     { id: 'aura-secret-hacker', name: 'Zero Day', cssClass: 'aura-secret-hacker', price: 0, rarity: 'secret', unlockCondition: 'secret_hack', desc: '🌐 Completa todos los niveles de Web' },
     { id: 'aura-secret-void', name: 'The Void', cssClass: 'aura-secret-void', price: 0, rarity: 'secret', unlockCondition: 'secret_void', desc: '⭐ Consigue 10 logros diferentes' },
-    
+
     // === TIER 9: DIVINE (The Moon) ===
     { id: 'aura-divine-moon', name: 'Luna Eterna', cssClass: 'aura-divine-moon', price: 0, rarity: 'secret', unlockCondition: 'steven_moon', desc: 'La única luna en su cielo nocturno.' },
 
@@ -211,18 +224,45 @@ export const PREDEFINED_AVATARS = []; // Deprecated, keeping empty array to prev
 
 export function applyAdminPrivileges(userData, username) {
     // Normalizar ID/Username para check
-    const idToCheck = (userData.id || username).toLowerCase();
+    const idToCheck = (userData?.id || username || '').toLowerCase();
 
-    if (idToCheck === 'steven' || idToCheck === 'steven-founder') {
-        const base = STEVEN_PROFILE;
-        // Merge but keep user password if changed, and preserve their selected aura
-        return { ...userData, ...base, password: userData.password || base.password, equippedAura: userData.equippedAura || base.equippedAura };
-    }
-    
-    if (idToCheck === 'amelia' || idToCheck === 'amelia-founder') {
-        const base = AMELIA_PROFILE;
-        return { ...userData, ...base, password: userData.password || base.password, equippedAura: userData.equippedAura || base.equippedAura };
-    }
+    let base = null;
+    if (idToCheck === 'steven' || idToCheck === 'steven-founder') base = STEVEN_PROFILE;
+    else if (idToCheck === 'amelia' || idToCheck === 'amelia-founder') base = AMELIA_PROFILE;
+    if (!base) return userData;
 
-    return userData;
+    // El perfil guardado en Firestore manda en los campos editables.
+    // El perfil predefinido solo rellena lo que falte y garantiza privilegios.
+    const merged = { ...base, ...userData, id: userData.id || username || base.id };
+    merged.isAdmin = true;
+    merged.rank = base.rank;
+    merged.password = userData.password || base.password;
+    merged.equippedAura = userData.equippedAura || base.equippedAura;
+    merged.xp = Math.max(Number(base.xp) || 0, Number(userData.xp) || 0);
+    merged.achievements = Array.from(new Set([
+        ...(base.achievements || []),
+        ...(userData.achievements || [])
+    ]));
+
+    ['introProgress', 'webProgress', 'pythonProgress', 'rubyProgress', 'databaseProgress'].forEach((key) => {
+        const fromBase = base[key] || {};
+        const fromUser = userData[key] || {};
+        const completedLevels = Array.from(new Set([
+            ...(fromBase.completedLevels || []),
+            ...(fromUser.completedLevels || [])
+        ]));
+        merged[key] = {
+            ...fromBase,
+            ...fromUser,
+            unlockedLevel: Math.max(
+                Number(fromBase.unlockedLevel) || 1,
+                Number(fromUser.unlockedLevel) || 1,
+                completedLevels.length ? 99 : 1
+            ),
+            completedLevels,
+            quizScores: { ...(fromBase.quizScores || {}), ...(fromUser.quizScores || {}) }
+        };
+    });
+
+    return merged;
 }

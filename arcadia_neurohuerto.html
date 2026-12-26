@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Entrena una red neuronal con Python y usa sus decisiones para automatizar un huerto.">
+    <title>Neurohuerto | Verdadera Academia</title>
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <link rel="stylesheet" href="assets/css/arcadia-neurohuerto.css">
+</head>
+<body class="academia-ui ac-page-neurohuerto">
+    <div class="ac-ambient" aria-hidden="true"></div>
+    <header class="nh-topbar">
+        <a class="nh-brand" href="desafios_hub.html" aria-label="Volver a Arcadia">
+            <span class="nh-brand-mark">NH</span>
+            <span><strong>Neurohuerto</strong><small>Una red neuronal. Un huerto real.</small></span>
+        </a>
+        <div class="nh-progress-wrap">
+            <div class="nh-progress-label"><span id="nh-progress-text">Misión 1 de 6</span><span id="nh-percent">0% completado</span></div>
+            <div class="nh-progress-track"><span id="nh-progress-bar"></span></div>
+        </div>
+        <div class="nh-top-actions">
+            <button id="nh-guide-toggle" class="nh-icon-button" type="button" aria-pressed="true">Guía</button>
+            <a class="nh-icon-button" href="arcadia_nucleo.html">Núcleo</a>
+        </div>
+    </header>
+
+    <main class="nh-layout">
+        <aside class="nh-missions" aria-label="Misiones">
+            <div class="nh-section-heading"><span>Ruta de aprendizaje</span><small>De una neurona a un sistema autónomo</small></div>
+            <nav id="nh-mission-list"></nav>
+            <div class="nh-model-card">
+                <span class="nh-eyebrow">Tu modelo</span>
+                <strong id="nh-model-state">Todavía no entrenado</strong>
+                <p>Al final podrás exportar la arquitectura, los pesos y la precisión.</p>
+                <button id="nh-export" type="button" disabled>Exportar modelo.json</button>
+            </div>
+        </aside>
+
+        <section class="nh-stage">
+            <div class="nh-mission-head">
+                <div>
+                    <span id="nh-concept" class="nh-eyebrow">Pesos y activación</span>
+                    <h1 id="nh-mission-title">Activar una neurona</h1>
+                    <p id="nh-mission-brief"></p>
+                </div>
+                <span id="nh-mission-number" class="nh-number">01</span>
+            </div>
+            <div class="nh-goal"><span>Objetivo</span><p id="nh-mission-goal"></p></div>
+
+            <div class="nh-visual-grid">
+                <section class="nh-world-panel" aria-label="Huerto automatizado">
+                    <div class="nh-panel-label"><span>Huerto</span><small>Las decisiones cambian el mundo</small></div>
+                    <div id="nh-world"></div>
+                    <div class="nh-world-legend"><span><i class="dry"></i>Seca</span><span><i class="growing"></i>Creciendo</span><span><i class="ready"></i>Lista</span><span><i class="water"></i>Riego</span></div>
+                </section>
+                <section class="nh-network-panel" aria-label="Red neuronal">
+                    <div class="nh-panel-label"><span>Red 2 → 2 → 1</span><small id="nh-network-caption">Observa cómo viaja una señal</small></div>
+                    <canvas id="network" aria-label="Grafo de la red neuronal"></canvas>
+                    <div class="nh-metrics"><div><span>Pérdida</span><strong id="nh-loss">—</strong></div><div><span>Salida</span><strong id="nh-output">—</strong></div><div><span>Precisión</span><strong id="nh-accuracy">—</strong></div></div>
+                </section>
+            </div>
+        </section>
+
+        <aside id="nh-guide" class="nh-guide" aria-label="Guía de Lumen">
+            <div class="nh-guide-head"><div class="nh-avatar" aria-hidden="true"><span></span></div><div><strong>Lumen</strong><small>Tu compañera de laboratorio</small></div></div>
+            <blockquote id="nh-lumen">Yo no tengo dedos para escribir código, así que esto lo hacemos juntos: tú escribes y yo te ayudo a entender qué está pasando.</blockquote>
+            <p id="nh-mission-intro" class="nh-intro"></p>
+            <div class="nh-concept-card"><span>La idea, sin adornos</span><p id="nh-definition">Una neurona multiplica, suma y transforma. Nada más. Ese cálculo pequeño es la base de todo lo que viene después.</p></div>
+            <div class="nh-guide-actions"><button id="nh-hint" type="button">Dame una pista</button><button id="nh-explain" type="button">Explícalo distinto</button></div>
+            <div id="nh-hint-box" class="nh-hint-box" hidden></div>
+        </aside>
+
+        <section class="nh-editor-panel">
+            <div class="nh-editor-head"><div><span class="nh-file-dot"></span><strong id="nh-filename">neurona.py</strong><small>Python · sin librerías externas</small></div><div class="nh-editor-actions"><button id="nh-reset" type="button">Reiniciar</button><button id="nh-run" class="nh-primary" type="button">Ejecutar código <kbd>Ctrl Enter</kbd></button></div></div>
+            <div class="nh-editor-wrap"><textarea id="nh-code" aria-label="Editor Python" spellcheck="false"></textarea><div id="nh-editor-host" hidden></div></div>
+            <div class="nh-result-grid">
+                <section><div class="nh-panel-label"><span>Consola</span><small>Errores incluidos: también enseñan</small></div><pre id="nh-console">Listo para ejecutar.</pre></section>
+                <section class="nh-feedback-section"><div class="nh-panel-label"><span>Comprobación</span><small id="nh-status" data-state="idle">Sin ejecutar</small></div><p id="nh-feedback">Cuando ejecutes, revisaré el cálculo y te diré exactamente qué falta.</p><button id="nh-next" type="button" hidden>Siguiente misión</button></section>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="assets/js/neurohuerto/main.js"></script>
+</body>
+</html>

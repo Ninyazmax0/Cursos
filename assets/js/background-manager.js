@@ -1,8 +1,8 @@
 /**
  * Background Manager - Sistema de fondo de pantalla
  *
- * El fondo por defecto es Tokyo Night local (assets/css/tokyo-night-bg.css),
- * dibujado con CSS puro: sin GIF externos ni peticiones de red.
+ * El fondo por defecto es el artwork local Tokyo Night (assets/img/fondos),
+ * declarado en assets/css/theme.css: sin GIF externos ni peticiones de red.
  * Si el usuario elige una imagen propia se guarda en localStorage y se valida
  * antes de aplicarla; si la URL falla se vuelve al fondo local y se avisa.
  */
@@ -33,8 +33,6 @@ class BackgroundManager {
     }
 
     initializeCSSVariables() {
-        document.documentElement.style.setProperty('--bg-day', 'none');
-        document.documentElement.style.setProperty('--bg-night', 'none');
         document.documentElement.style.setProperty('--bg-fallback', '#1a1b26');
     }
 
@@ -70,12 +68,12 @@ class BackgroundManager {
             document.documentElement.style.setProperty('--bg-day', cssValue);
             document.documentElement.style.setProperty('--bg-night', cssValue);
         } else {
-            // Sin fondo propio manda el Tokyo Night local de tokyo-night-bg.css
+            // Sin fondo propio mandan las variables de theme.css (artwork local)
             [bgDay, bgNight].forEach(el => {
                 if (el) el.style.removeProperty('background-image');
             });
-            document.documentElement.style.setProperty('--bg-day', 'none');
-            document.documentElement.style.setProperty('--bg-night', 'none');
+            document.documentElement.style.removeProperty('--bg-day');
+            document.documentElement.style.removeProperty('--bg-night');
         }
     }
 

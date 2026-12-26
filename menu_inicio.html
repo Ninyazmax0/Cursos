@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark academia-ui ac-page-menu-inicio">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,7 +52,7 @@
                      checkAchievement('steven_moon');
                      checkAchievement('marriage_contract');
                  }, 2000);
-                 user = { ...user, rank: 'Owner', equippedAura: 'aura-bride-time' };
+                 user = { ...user, rank: 'Owner' };
                  localStorage.setItem('currentUser', JSON.stringify(user));
             }
 
@@ -81,6 +81,7 @@
     <link rel="stylesheet" href="assets/css/auras.css">
     <link rel="stylesheet" href="assets/css/theme.css">
     <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+    <link rel="stylesheet" href="assets/css/skeleton.css">
     
     <!-- Theme Init (Prevent Flash) -->
     <script>
@@ -165,6 +166,207 @@
             margin-bottom: 2rem;
         }
 
+        .sidebar::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 260px;
+            background: url('/assets/img/fondos/banner-noche.jpg') center bottom / cover no-repeat;
+            opacity: 0.42;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, #000 68%);
+            mask-image: linear-gradient(to bottom, transparent, #000 68%);
+            pointer-events: none;
+        }
+
+        .sidebar > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logout-art {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(122, 162, 247, 0.45));
+        }
+
+        .welcome-banner {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(187, 154, 247, 0.28);
+            background:
+                linear-gradient(90deg, rgba(20, 18, 38, 0.94) 0%, rgba(24, 20, 46, 0.55) 24%, rgba(24, 20, 46, 0.18) 40%, rgba(24, 20, 46, 0.10) 62%, rgba(24, 20, 46, 0.05) 100%),
+                url('/assets/img/fondos/banner-noche.jpg') right center / cover no-repeat;
+            min-height: 232px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 18px 50px rgba(10, 8, 24, 0.35);
+        }
+
+        @keyframes welcomeGlow {
+            from { opacity: 0.55; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.18); }
+        }
+
+        .welcome-banner::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 38%;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(198, 158, 255, 0.32), transparent 68%);
+            pointer-events: none;
+            animation: welcomeGlow 5s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        .welcome-content {
+            max-width: 52%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(187, 154, 247, 0.18);
+            border: 1px solid rgba(187, 154, 247, 0.4);
+            color: #d9c2ff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-chip::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #9ece6a;
+            box-shadow: 0 0 10px #9ece6a;
+            animation: chipPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes chipPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.75); }
+        }
+
+        .welcome-progress {
+            max-width: 320px;
+            margin-top: 1.1rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .welcome-progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: #a9b1d6;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .welcome-progress-top span:last-child {
+            color: #d9c2ff;
+            font-family: var(--font-mono);
+        }
+
+        .welcome-progress-track {
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(169, 177, 214, 0.18);
+            overflow: hidden;
+        }
+
+        .welcome-progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #7aa2f7, #bb9af7, #f072b6);
+            background-size: 200% 100%;
+            animation: progressFlow 3s linear infinite;
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes progressFlow {
+            to { background-position: -200% 0; }
+        }
+
+        .welcome-content h2 {
+            font-size: 2.1rem;
+            line-height: 1.15;
+            font-weight: 800;
+            color: #fff;
+            margin: 0 0 0.75rem;
+        }
+
+        .welcome-content h2 span {
+            color: #bb9af7;
+        }
+
+        .welcome-content p {
+            color: #a9b1d6;
+            font-size: 0.95rem;
+            margin: 0 0 1.25rem;
+        }
+
+        .welcome-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            color: #1a1b26;
+            background: linear-gradient(135deg, #bb9af7, #7aa2f7);
+            box-shadow: 0 8px 22px rgba(122, 162, 247, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .welcome-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(122, 162, 247, 0.5);
+        }
+
+        .classmates-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 0.5rem 0 1.25rem;
+        }
+
+        .classmates-grid .student-avatar-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(122, 162, 247, 0.25), rgba(187, 154, 247, 0.25));
+            color: #e0e6ff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            width: 42px;
+            height: 42px;
+        }
+
+        .classmates-grid .student-avatar-circle.more {
+            background: rgba(187, 154, 247, 0.18);
+            color: #bb9af7;
+        }
+
         .courses-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -173,48 +375,121 @@
         }
 
         .course-card-new {
-            background: rgba(36, 40, 59, 0.9);
-            border: 2px solid transparent;
-            background-clip: padding-box;
+            background: linear-gradient(135deg, color-mix(in srgb, rgb(var(--course-accent, 122, 162, 247)) 24%, #1a1b26) 0%, rgba(32, 35, 54, 0.97) 55%, rgba(22, 23, 36, 0.98) 100%);
+            border: 1px solid rgba(var(--course-accent, 122, 162, 247), 0.32);
             border-radius: 16px;
-            padding: 2rem;
-            transition: all 0.3s;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
             position: relative;
             z-index: 1;
             overflow: hidden;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
         }
 
-        .course-card-new::before {
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .course-card-new {
+            animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .course-card-new:nth-child(1) { animation-delay: 0.04s; }
+        .course-card-new:nth-child(2) { animation-delay: 0.10s; }
+        .course-card-new:nth-child(3) { animation-delay: 0.16s; }
+        .course-card-new:nth-child(4) { animation-delay: 0.22s; }
+        .course-card-new:nth-child(5) { animation-delay: 0.28s; }
+        .course-card-new:nth-child(6) { animation-delay: 0.34s; }
+
+        .course-card-new::after {
             content: '';
             position: absolute;
             inset: 0;
-            border-radius: 16px;
-            padding: 2px;
-            background: linear-gradient(135deg, var(--border), rgba(122, 162, 247, 0.3));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
+            z-index: 1;
             pointer-events: none;
+            background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--course-accent, 122, 162, 247), 0.20), transparent 62%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
         }
+
+        .course-card-new:hover::after { opacity: 1; }
 
         .course-card-new:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(122, 162, 247, 0.2);
+            transform: translateY(-6px);
+            border-color: rgba(var(--course-accent, 122, 162, 247), 0.75);
+            box-shadow: 0 18px 40px rgba(var(--course-accent, 122, 162, 247), 0.2);
         }
 
-        .course-card-new:hover::before {
-            background: linear-gradient(135deg, var(--accent), rgba(122, 162, 247, 0.6));
+        .course-watermark {
+            position: absolute;
+            right: -6%;
+            top: 8%;
+            width: 92%;
+            height: 72%;
+            background-image: var(--course-art);
+            background-repeat: no-repeat;
+            background-position: right center;
+            background-size: contain;
+            opacity: 0.28;
+            filter: saturate(0.7) blur(0.6px);
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .course-icon-wrapper {
-            width: 64px;
-            height: 64px;
+        .course-icon-badge {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 1rem;
+            background: rgba(var(--course-accent, 122, 162, 247), 0.18);
+            border: 1px solid rgba(var(--course-accent, 122, 162, 247), 0.4);
+            z-index: 2;
+        }
+
+        .course-art-spacer {
+            height: 96px;
+            flex-shrink: 0;
+        }
+
+        .course-art {
+            height: 108px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            margin: 0.5rem 0 1.25rem;
+        }
+
+        .course-art img {
+            max-width: 92%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4));
+        }
+
+        .course-card-new h3,
+        .course-card-new p,
+        .course-card-new .progress-bar-container,
+        .course-card-new .resume-btn {
+            position: relative;
+            z-index: 2;
+        }
+
+        .course-card-new .resume-btn {
+            margin-top: auto;
+        }
+
+        .course-card-new .resume-btn::after {
+            content: ' →';
         }
 
         .progress-bar-container {
@@ -271,16 +546,86 @@
         }
 
         /* Responsive */
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 6, 14, 0.6);
+            backdrop-filter: blur(2px);
+            z-index: 90;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #sidebar-toggle {
+            display: none;
+        }
+
         @media (max-width: 768px) {
             .sidebar {
                 transform: translateX(-100%);
+                box-shadow: 20px 0 60px rgba(0, 0, 0, 0.5);
+            }
+            .sidebar.open {
+                transform: translateX(0);
             }
             .main-content {
                 margin-left: 0;
                 width: 100%;
+                padding: 1.25rem;
             }
             .courses-grid {
                 grid-template-columns: 1fr;
+            }
+            #sidebar-toggle {
+                display: inline-flex;
+            }
+            .top-bar {
+                gap: 0.75rem;
+            }
+            .top-bar h1 {
+                font-size: 1.5rem;
+            }
+            .top-bar > div {
+                gap: 0.5rem;
+            }
+            .course-art-spacer {
+                height: 84px;
+            }
+            .course-watermark {
+                opacity: 0.24;
+            }
+            .course-card-new {
+                min-height: 0;
+                padding: 1.25rem;
+            }
+            .course-watermark {
+                width: 100%;
+                right: -28%;
+                opacity: 0.12;
+            }
+            .welcome-banner {
+                padding: 1.5rem;
+                min-height: 210px;
+                background-position: 65% center;
+            }
+            .welcome-content {
+                max-width: 100%;
+            }
+            .welcome-content h2 {
+                font-size: 1.65rem;
+            }
+            .welcome-content p {
+                font-size: 0.85rem;
             }
         }
 
@@ -384,6 +729,11 @@
             flex-direction: column;
         }
     </style>
+
+
+    <!-- Arcadia Nocturne: sistema visual compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/academia-shell.js"></script>
 </head>
 <body>
     <!-- Background Container -->
@@ -392,19 +742,8 @@
         <div class="background-night"></div>
     </div>
 
-    <!-- Loading Overlay -->
-    <div id="loading-overlay" class="loading-overlay">
-        <div class="relative w-32 h-32 mb-8">
-            <div class="absolute inset-0 border-4 border-t-purple-500 border-r-transparent border-b-blue-500 border-l-transparent rounded-full animate-spin"></div>
-            <div class="absolute inset-2 border-4 border-t-transparent border-r-pink-500 border-b-transparent border-l-cyan-500 rounded-full animate-spin-reverse"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-                <i data-lucide="loader-2" class="w-12 h-12 text-white animate-pulse"></i>
-            </div>
-        </div>
-        <p id="loading-message" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600 tracking-wider animate-pulse font-mono">
-            SINTONIZANDO...
-        </p>
-    </div>
+    <!-- Skeleton de carga: dibuja la estructura real del panel -->
+    <div id="loading-overlay" class="sk-overlay" data-skeleton="dashboard"></div>
 
     <!-- Floating Particles -->
     <div id="particles-container" style="position: fixed; inset: 0; pointer-events: none; z-index: 1;"></div>
@@ -424,6 +763,10 @@
 
             <!-- Navigation -->
             <nav class="sidebar-nav">
+                <div class="nav-item active" onclick="window.location.href='menu_inicio.html'">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>Inicio</span>
+                </div>
                 <div class="nav-item" onclick="window.location.href='sandbox.html'">
                     <i data-lucide="code-2" class="w-5 h-5"></i>
                     <span>Sandbox</span>
@@ -452,16 +795,23 @@
 
             <!-- Logout -->
             <div class="nav-item" id="logout-btn" style="margin-top: auto;">
-                <i data-lucide="log-out" class="w-5 h-5"></i>
+                <img src="assets/img/iconos/salir.png" alt="" class="logout-art">
                 <span>Cerrar Sesión</span>
             </div>
         </aside>
+
+        <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
 
         <!-- Main Content -->
         <main class="main-content">
             <!-- Top Bar -->
             <div class="top-bar">
-                <h1 class="text-3xl font-bold text-white">Mis Cursos</h1>
+                <div class="flex items-center gap-3">
+                    <button id="sidebar-toggle" class="p-2 rounded-lg hover:bg-white/10 transition-colors" title="Abrir menú">
+                        <i data-lucide="menu" class="w-6 h-6 text-white"></i>
+                    </button>
+                    <h1 class="text-3xl font-bold text-white">Mis Cursos</h1>
+                </div>
                 <div class="flex items-center gap-4">
                     <!-- Inbox Button -->
                     <button id="inbox-btn" class="relative p-2 rounded-lg hover:bg-white/10 transition-colors" onclick="window.location.href='inbox.html'" title="Bandeja de Entrada">
@@ -485,6 +835,28 @@
                 </div>
             </div>
 
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+                <div class="welcome-content">
+                    <span class="welcome-chip">Bienvenido de vuelta</span>
+                    <h2>Tu aprendizaje<br>continúa <span>aquí</span></h2>
+                    <p>Explora tus cursos, completa tus avances y alcanza tus metas.</p>
+                    <div class="welcome-progress">
+                        <div class="welcome-progress-top">
+                            <span>Progreso total</span>
+                            <span id="global-progress-text">0%</span>
+                        </div>
+                        <div class="welcome-progress-track">
+                            <div class="welcome-progress-fill" id="global-progress-fill"></div>
+                        </div>
+                    </div>
+                    <button class="welcome-btn" onclick="window.location.href='desafios_hub.html'" style="margin-top: 1.1rem;">
+                        <i data-lucide="play" class="w-4 h-4"></i>
+                        Entrar a la Arcadia
+                    </button>
+                </div>
+            </section>
+
             <!-- Courses Grid -->
             <div id="courses-grid" class="courses-grid">
                 <!-- Courses will be injected here -->
@@ -497,6 +869,16 @@
                     Estudiantes
                 </h3>
                 <p class="text-gray-400 mb-4">Conecta con otros estudiantes que han alcanzado el nivel 5 en algún curso.</p>
+                <div id="classmates-grid" class="classmates-grid">
+                    <div class="student-avatar-circle">A</div>
+                    <div class="student-avatar-circle">K</div>
+                    <div class="student-avatar-circle">M</div>
+                    <div class="student-avatar-circle">S</div>
+                    <div class="student-avatar-circle">Y</div>
+                    <div class="student-avatar-circle">R</div>
+                    <div class="student-avatar-circle">T</div>
+                    <div class="student-avatar-circle more">+42</div>
+                </div>
                 <button onclick="window.location.href='estudiantes.html'" class="resume-btn">
                     <i data-lucide="users" class="w-4 h-4 inline mr-2"></i>
                     Ver Estudiantes
@@ -510,6 +892,28 @@
 
     <script type="module">
         lucide.createIcons();
+
+        // Sidebar movil: abrir/cerrar con backdrop
+        (function () {
+            const toggle = document.getElementById('sidebar-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (!toggle || !sidebar || !backdrop) return;
+
+            const close = () => {
+                sidebar.classList.remove('open');
+                backdrop.classList.remove('open');
+            };
+            toggle.addEventListener('click', () => {
+                const open = sidebar.classList.toggle('open');
+                backdrop.classList.toggle('open', open);
+            });
+            backdrop.addEventListener('click', close);
+            sidebar.querySelectorAll('.nav-item').forEach(item => item.addEventListener('click', close));
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) close();
+            });
+        })();
         import { 
             listenToUsers, 
             getAllUsersFromFirestore, 
@@ -533,6 +937,8 @@
                 color: "bg-pink-500/20",
                 iconColor: "text-pink-400",
                 key: "arcadia",
+                art: "assets/img/iconos/arcadia.png",
+                accent: "236, 72, 153",
                 totalLevels: 0
             },
             intro: { 
@@ -543,6 +949,8 @@
                 color: "bg-purple-500/20",
                 iconColor: "text-purple-400",
                 key: "intro",
+                art: "assets/img/iconos/intro.png",
+                accent: "167, 139, 250",
                 totalLevels: 9
             },
             web: { 
@@ -553,6 +961,8 @@
                 color: "bg-blue-500/20",
                 iconColor: "text-blue-400",
                 key: "web",
+                art: "assets/img/iconos/web.png",
+                accent: "59, 130, 246",
                 totalLevels: 20
             },
             python: { 
@@ -563,6 +973,8 @@
                 color: "bg-yellow-500/20",
                 iconColor: "text-yellow-400",
                 key: "python",
+                art: "assets/img/iconos/python.png",
+                accent: "234, 179, 8",
                 totalLevels: 20
             },
             ruby: { 
@@ -573,6 +985,8 @@
                 color: "bg-red-500/20",
                 iconColor: "text-red-400",
                 key: "ruby",
+                art: "assets/img/iconos/ruby.png",
+                accent: "244, 63, 94",
                 totalLevels: 20
             },
             db: { 
@@ -583,13 +997,18 @@
                 color: "bg-green-500/20",
                 iconColor: "text-green-400",
                 key: "db",
+                art: "assets/img/iconos/db.png",
+                accent: "16, 185, 129",
                 totalLevels: 20
             }
         };
 
         // Initialize Dashboard
         async function initDashboard() {
-            if (!checkConnection()) return;
+            if (!checkConnection()) {
+                if (window.PageSkeleton) window.PageSkeleton.hide();
+                return;
+            }
             
             const localSession = JSON.parse(localStorage.getItem('currentUser'));
             
@@ -603,6 +1022,7 @@
                 const freshUser = await getUserFromFirestore(localSession.id);
                 
                 if (!freshUser) {
+                    if (window.PageSkeleton) window.PageSkeleton.hide();
                     showGlobalToast('Sesión Expirada', 'Por favor ingresa de nuevo.', 'warning');
                     localStorage.removeItem('currentUser');
                     setTimeout(() => window.location.href = 'index.html', 2000);
@@ -620,7 +1040,7 @@
                 startRealTimeUpdates();
                 startUnreadMessagesListener(freshUser.id);
 
-                document.getElementById('loading-overlay').style.display = 'none';
+                if (window.PageSkeleton) window.PageSkeleton.hide();
                 document.getElementById('app-container').classList.remove('hidden');
                 
                 // Achievements Audit
@@ -686,6 +1106,7 @@
 
             } catch (err) {
                 console.error('Dashboard Init Error:', err);
+                if (window.PageSkeleton) window.PageSkeleton.hide();
                 showGlobalToast('Error', 'Error cargando el dashboard.', 'error');
             }
         }
@@ -713,6 +1134,8 @@
 
         function renderCourses(user) {
             const coursesGrid = document.getElementById('courses-grid');
+            let progressSum = 0;
+            let progressCount = 0;
             
             Object.keys(courses).forEach(key => {
                 const course = courses[key];
@@ -726,6 +1149,11 @@
                 const totalLevels = course.totalLevels || 20;
                 
                 if (completedCount > totalLevels) completedCount = totalLevels;
+
+                if (key !== 'arcadia') {
+                    progressSum += completedCount / totalLevels;
+                    progressCount++;
+                }
                 
                 // Current unlocked level
                 let currentLevel = progressObj.unlockedLevel || 1;
@@ -743,7 +1171,7 @@
                     nextLesson = '¡Pon a prueba tu poder!';
                     progressHtml = `
                     <div class="progress-bar-container" style="background: transparent;"></div>
-                    <p class="text-xs text-pink-400 font-bold mb-3"> Games</p>`;
+                    <p class="text-xs text-pink-400 font-bold mb-3">Minijuegos</p>`;
                 } else {
                     nextLesson = (completedCount === totalLevels) 
                         ? '¡Curso Completado!' 
@@ -762,17 +1190,35 @@
                     card.style.boxShadow = 'inset 0 0 10px rgba(236,72,153,0.1), 0 0 15px rgba(236,72,153,0.1)';
                 }
                 card.id = `course-card-${key}`;
+                card.style.setProperty('--course-accent', course.accent || '122, 162, 247');
+                card.style.setProperty('--course-art', `url('${course.art}')`);
                 card.innerHTML = `
-                    <div class="course-icon-wrapper ${course.color}">
-                        <i data-lucide="${course.icon}" class="w-8 h-8 ${course.iconColor}"></i>
+                    <div class="course-watermark"></div>
+                    <div class="course-icon-badge ${course.color}">
+                        <i data-lucide="${course.icon}" class="w-5 h-5 ${course.iconColor}"></i>
                     </div>
+                    <div class="course-art-spacer"></div>
                     <h3 class="text-xl font-bold text-white mb-1">${course.title}</h3>
                     <p class="text-sm text-gray-400 mb-3">${course.subtitle}</p>
                     ${progressHtml}
                     <p class="text-sm text-gray-300 mb-4">${nextLesson}</p>
-                    <button class="resume-btn" style="${key==='arcadia'?'border-color:#f472b6;color:#f472b6':''}" onclick="window.location.href='${course.url}'">${key==='arcadia'?'Entrar a la Arcadia':'Continuar'}</button>
+                    <button class="resume-btn" style="border-color:rgba(${course.accent || '122, 162, 247'},0.7);color:rgb(${course.accent || '122, 162, 247'})" onclick="window.location.href='${course.url}'">${key==='arcadia'?'Entrar a la Arcadia':'Continuar'}</button>
                 `;
                 coursesGrid.appendChild(card);
+            });
+
+            const globalPct = progressCount ? Math.round((progressSum / progressCount) * 100) : 0;
+            const globalText = document.getElementById('global-progress-text');
+            const globalFill = document.getElementById('global-progress-fill');
+            if (globalText) globalText.textContent = globalPct + '%';
+            if (globalFill) setTimeout(() => { globalFill.style.width = globalPct + '%'; }, 400);
+
+            document.querySelectorAll('.course-card-new').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+                });
             });
             
             lucide.createIcons();
@@ -787,9 +1233,10 @@
             listenToUsers((users) => {
                 const classmatesGrid = document.getElementById('classmates-grid');
                 if (!classmatesGrid) return;
-                classmatesGrid.innerHTML = '';
-                
+
                 const onlineUsers = users.filter(u => u.isOnline).slice(0, 7);
+                if (!onlineUsers.length) return;
+                classmatesGrid.innerHTML = '';
                 
                 onlineUsers.forEach(user => {
                     const avatar = document.createElement('div');
@@ -1134,5 +1581,6 @@
             }
         });
     </script>
+    <script src="assets/js/skeleton.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark academia-ui ac-page-challenge-python">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,7 +32,7 @@
             position: relative;
             overflow-x: hidden;
             height: 100vh;
-            background: var(--tokyo-bg);
+            background: transparent;
             color: var(--tokyo-fg);
         }
 
@@ -73,7 +73,7 @@
         .content-box {
             position: fixed;
             inset: 1.5rem;
-            background: rgba(26, 27, 38, 0.88);
+            background: rgba(26, 27, 38, 0.74);
             border: 1px solid rgba(122, 162, 247, 0.15);
             border-radius: 1.25rem;
             display: flex;
@@ -520,15 +520,16 @@
         }
     </style>
     <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+    <link rel="stylesheet" href="assets/css/skeleton.css">
+
+
+    <!-- Arcadia Nocturne: sistema visual compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/academia-shell.js"></script>
 </head>
 <body>
     <!-- PANTALLA DE CARGA -->
-    <div id="firebase-loader">
-        <div class="loader-spinner"></div>
-        <h2 class="text-xl font-mono text-white font-bold tracking-wider">Conectando a ArcadiaDB...</h2>
-        <p class="text-[#a9b1d6] mt-2 text-sm text-center">Sincronizando progreso validado en la nube<br>Por favor espera</p>
-    </div>
-
+    <div id="firebase-loader" class="sk-overlay" data-skeleton="challenge"></div>
     <!-- Background Animado idéntico a la academia -->
     <div class="background-container">
         <div class="background-day"></div>
@@ -779,11 +780,7 @@ print(dobles)`, options: ["[2, 4, 6]", "[1, 2, 3]", "[1, 4, 9]", "Error"], solut
             lucide.createIcons();
             
             // Ocultar Loader de Firebase
-            const loader = document.getElementById('firebase-loader');
-            if (loader) {
-                loader.style.opacity = '0';
-                setTimeout(() => loader.style.display = 'none', 500);
-            }
+            if (window.PageSkeleton) window.PageSkeleton.hide();
         }
         initProgress();
 
@@ -1148,5 +1145,6 @@ print(dobles)`, options: ["[2, 4, 6]", "[1, 2, 3]", "[1, 4, 9]", "Error"], solut
         }
         createParticles();
     </script>
+    <script src="assets/js/skeleton.js"></script>
 </body>
 </html>

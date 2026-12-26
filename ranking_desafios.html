@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark academia-ui ac-page-ranking-desafios">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -277,8 +277,16 @@
         }
     </style>
     <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+
+
+    <!-- Arcadia Nocturne: sistema visual compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/skeleton.js"></script>
+    <script src="assets/js/academia-shell.js"></script>
 </head>
 <body>
+    <div id="ac-page-skeleton" class="sk-overlay" data-skeleton="ranking"></div>
+
 
     <div class="background-container">
         <div class="background-day"></div>
@@ -382,6 +390,7 @@
         }
 
         function renderRanking(data) {
+        if (window.PageSkeleton) window.PageSkeleton.hide();
             document.getElementById('podium-container').style.display = 'grid';
             document.getElementById('ranking-list-container').style.display = 'block';
 

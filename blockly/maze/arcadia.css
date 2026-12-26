@@ -1,0 +1,187 @@
+/* Skin "Arcadia" para Blockly Maze (Status Code 418 - Tokyo Night).
+   Se inyecta vía maze/arcadia.js DESPUÉS de los CSS que el juego carga en
+   runtime, por eso la mayoría de reglas llevan !important: deben ganarle
+   a los estilos que Blockly inyecta tarde. */
+
+/* ============ FONDO GENERAL ============ */
+body {
+  background-color: #1a1b26 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+h1 {
+  font-family: 'JetBrains Mono', 'Courier New', monospace !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  color: #c0caf5 !important;
+  text-transform: uppercase;
+  font-size: 13px !important;
+}
+
+/* ============ CABECERA Y SELECTORES ============ */
+#languageMenu { display: none !important; }
+#header_cta a, h1 a { display: none !important; }
+.level_dot {
+  border: 1px solid #414868 !important;
+  background-color: rgba(36, 40, 59, 0.6) !important;
+}
+.level_dot:hover { background-color: #7aa2f7 !important; }
+.level_number {
+  border: 1px solid #414868 !important;
+  color: #a9b1d6 !important;
+  background-color: transparent !important;
+}
+.level_number:hover { background-color: rgba(122, 162, 247, 0.25) !important; color: #c0caf5 !important; }
+.level_done {
+  background-color: #7aa2f7 !important;
+  color: #1a1b26 !important;
+  border-color: #7aa2f7 !important;
+  font-weight: 700;
+}
+
+/* ============ WORKSPACE DE BLOCKLY ============ */
+.blocklySvg {
+  background-color: #24283b !important;
+}
+.blocklyMainBackground {
+  stroke: none !important;
+}
+.blocklyWidgetDiv, .blocklyDropDownDiv {
+  background-color: #24283b !important;
+  border: 1px solid #414868 !important;
+}
+.blocklyScrollbarHandle {
+  fill: #565f89 !important;
+  stroke: #565f89 !important;
+}
+.blocklyScrollbarBackground { fill: rgba(36, 40, 59, 0.3) !important; }
+.blocklyTrash { fill: #414868 !important; }
+
+/* ============ FLYOUT / MENÚ DE PIEZAS ============ */
+.blocklyFlyout {
+  border: 1px solid rgba(122, 162, 247, 0.18) !important;
+}
+.blocklyFlyoutBackground {
+  fill: #2a2e3f !important;
+}
+/* Etiquetas ocultas de categoría */
+.blocklyTreeLabel { color: #a9b1d6 !important; }
+.blocklyTreeRow { background-color: transparent !important; border-color: transparent !important; }
+.blocklyTreeSelected {
+  background-color: rgba(122, 162, 247, 0.18) !important;
+}
+
+/* ============ BLOQUES ============ */
+/* Bordes y sombras de bloques a la paleta. Los rellenos de color por
+   categoría se conservan: son útiles de leer. */
+.blocklyPath { stroke: #24283b !important; }
+.blocklyText {
+  fill: #ffffff !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+.blocklyNonEditableText > rect { fill: rgba(0, 0, 0, 0.22) !important; }
+.blocklyEditableText > rect { fill: rgba(0, 0, 0, 0.22) !important; }
+
+/* ============ TOOLBOX (si aparece) ============ */
+.blocklyToolboxDiv {
+  background-color: #24283b !important;
+  border-right: 1px solid #414868 !important;
+  color: #a9b1d6 !important;
+}
+
+/* ============ MENÚS (clic derecho, dropdown) ============ */
+.blocklyMenu, .goog-menu {
+  background-color: #24283b !important;
+  border: 1px solid rgb(122, 162, 247, 0.35) !important;
+}
+.goog-menuitem {
+  color: #c0caf5 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+.goog-menuitem-highlight {
+  background-color: rgba(122, 162, 247, 0.25) !important;
+  border-color: transparent !important;
+}
+
+/* ============ BOTONES DEL JUEGO ============ */
+button {
+  font-family: 'Inter', sans-serif !important;
+  border-radius: 0.55rem !important;
+  border: 1px solid #414868 !important;
+  background-color: #24283b !important;
+  color: #a9b1d6 !important;
+}
+button:hover:not(:disabled) {
+  box-shadow: 0 0 14px rgba(122, 162, 247, 0.3) !important;
+}
+button.primary {
+  border-color: #3d59a1 !important;
+  background-color: #3d59a1 !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) {
+  background-color: #7aa2f7 !important;
+  color: #1a1b26 !important;
+}
+button.secondary {
+  border-color: #bb9af7 !important;
+  background-color: #bb9af7 !important;
+  color: #1a1b26 !important;
+}
+button.secondary:hover:not(:disabled) {
+  background-color: #c0b2ff !important;
+}
+
+/* ============ DIÁLOGOS / TARJETAS ============ */
+#dialog, #dialogBorder {
+  background-color: #24283b !important;
+  color: #c0caf5 !important;
+  border: 1px solid rgb(122, 162, 247, 0.35) !important;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(122, 162, 247, 0.08) !important;
+}
+#dialogShadow {
+  background-color: #0d0d1a !important;
+  opacity: 0.55 !important;
+}
+#dialogHeader {
+  background-color: #3d59a1 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 7px 7px 0 0 !important;
+}
+#dialog a { color: #7dcfff !important; }
+#dialogText, #dialogDoneText {
+  font-family: 'Inter', sans-serif !important;
+  color: #c0caf5 !important;
+  font-size: 15px !important;
+  line-height: 1.55;
+}
+#containerCode {
+  background-color: #16161e !important;
+  color: #9ece6a !important;
+  border: 1px solid #414868 !important;
+  border-radius: 0.5rem !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* ============ AVATAR / MENÚ DE PERSONAJES ============ */
+#pegmanButton {
+  background-color: #2a2e3f !important;
+  border: 1px solid #414868 !important;
+}
+#pegmanMenu {
+  border: 1px solid #414868 !important;
+  background-color: #24283b !important;
+}
+#pegmanMenu > div { background-color: #24283b !important; }
+#pegmanMenu > div:hover { background-color: rgba(122, 162, 247, 0.25) !important; }
+
+/* ============ MAPA / VISUALIZACIÓN ============ */
+#svgMaze { border-radius: 0.75rem; }
+#capacity {
+  background-color: rgba(61, 89, 161, 0.92) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(122, 162, 247, 0.25) !important;
+  border-radius: 0.75rem !important;
+  font-family: 'Inter', sans-serif !important;
+}

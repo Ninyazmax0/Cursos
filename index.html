@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark academia-ui">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -250,6 +250,93 @@
         ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
     </style>
     <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+
+
+    <!-- Arcadia Nocturne: fondo compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/skeleton.js"></script>
+    <script src="assets/js/academia-shell.js"></script>
+    <style>
+        /* Conservar el fondo nuevo, restaurando solo el diseño clásico Tokyo Night de las tarjetas */
+        html.academia-ui .min-h-screen.flex {
+            position: relative;
+            z-index: 10;
+        }
+        html.academia-ui .grid > div {
+            background: rgba(26, 27, 38, 0.95) !important;
+            border: 1px solid rgba(65, 72, 104, 0.5) !important;
+            border-radius: 1.5rem !important;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55) !important;
+            backdrop-filter: blur(24px) !important;
+        }
+        html.academia-ui .grid > div::before {
+            display: none !important;
+        }
+        html.academia-ui .grid > div h1,
+        html.academia-ui .grid > div h2,
+        html.academia-ui .grid > div h3 {
+            font-family: var(--font-sans) !important;
+            letter-spacing: -0.025em !important;
+        }
+        html.academia-ui .grid > div:first-child h1,
+        html.academia-ui.ac-page-index .grid > div:first-child h1 {
+            font-size: 2.25rem !important;
+            line-height: 1.2 !important;
+            font-weight: 800 !important;
+            color: #ffffff !important;
+            background: none !important;
+            -webkit-text-fill-color: currentColor !important;
+            text-wrap: normal !important;
+        }
+        html.academia-ui .grid > div:first-child h1::before,
+        html.academia-ui.ac-page-index .grid > div:first-child h1::before {
+            display: none !important;
+            content: none !important;
+        }
+        html.academia-ui .grid > div h1 .text-accent {
+            color: #7aa2f7 !important;
+            -webkit-text-fill-color: #7aa2f7 !important;
+        }
+        html.academia-ui #auth-panel h2,
+        html.academia-ui.ac-page-index #auth-panel h2 {
+            font-size: 1.5rem !important;
+            line-height: 2rem !important;
+            font-weight: 700 !important;
+            color: #ffffff !important;
+        }
+        html.academia-ui .bg-background\/50 {
+            background-color: rgba(26, 27, 38, 0.5) !important;
+            border: 1px solid var(--border) !important;
+            border-radius: 0.75rem !important;
+        }
+        html.academia-ui .glass-input {
+            background: rgba(26, 27, 38, 0.6) !important;
+            border: 1px solid var(--border) !important;
+            color: #ffffff !important;
+            border-radius: 8px !important;
+            padding: 0.75rem 1rem !important;
+            box-shadow: none !important;
+        }
+        html.academia-ui .glass-input:focus {
+            border-color: var(--accent) !important;
+            background: rgba(26, 27, 38, 0.9) !important;
+            box-shadow: 0 0 10px rgba(122, 162, 247, 0.2) !important;
+        }
+        html.academia-ui .btn-action {
+            background: var(--accent) !important;
+            color: #ffffff !important;
+            border-radius: 8px !important;
+            border: none !important;
+            padding: 0.75rem 1.5rem !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+        }
+        html.academia-ui .btn-action:hover {
+            background: var(--accent-dark) !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 5px 15px rgba(122, 162, 247, 0.3) !important;
+        }
+    </style>
 </head>
 <body class="min-h-screen">
     <!-- FONDO ANIMADO -->

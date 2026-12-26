@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark academia-ui ac-page-tienda">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,8 +24,16 @@
             box-shadow: 0 0 20px rgba(122, 162, 247, 0.2);
         }
     </style>
+
+
+    <!-- Arcadia Nocturne: sistema visual compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/skeleton.js"></script>
+    <script src="assets/js/academia-shell.js"></script>
 </head>
 <body class="p-6 md:p-12">
+    <div id="ac-page-skeleton" class="sk-overlay" data-skeleton="store"></div>
+
     
     <div class="background-container">
         <div class="background-day"></div>
@@ -116,6 +124,7 @@
         }
 
         function renderStore() {
+            if (window.PageSkeleton) window.PageSkeleton.hide();
             renderAuras();
             lucide.createIcons();
         }

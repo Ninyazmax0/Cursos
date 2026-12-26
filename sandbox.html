@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark academia-ui ac-page-sandbox">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -351,6 +351,11 @@
         .error-location { color: #565f89; font-size: 0.75rem; margin-top: 0.25rem; }
     </style>
     <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+
+    <!-- Arcadia Nocturne: sistema visual compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/skeleton.js"></script>
+    <script src="assets/js/academia-shell.js"></script>
 </head>
 <body>
 
@@ -476,12 +481,7 @@
     </div>
 
     <!-- Loading Overlay -->
-    <div id="loading-overlay" class="loading-overlay">
-        <div class="flex flex-col items-center gap-4">
-            <i data-lucide="loader-2" class="w-8 h-8 text-blue-500 animate-spin"></i>
-            <p class="text-white font-medium" id="loading-text">Cargando motor...</p>
-        </div>
-    </div>
+    <div id="loading-overlay" class="sk-overlay" data-skeleton="sandbox"></div>
 
     <!-- Input Modal -->
     <div id="input-modal">
@@ -530,6 +530,7 @@
     body { font-family: sans-serif; padding: 20px; color: #333; }
     h1 { color: #7aa2f7; }
   </style>
+
 </head>
 <body>
   <h1>Hola mundo!</h1>
@@ -554,6 +555,7 @@ end`
         window.addEventListener('load', async () => {
              lucide.createIcons();
              await initMonaco();
+             if (window.PageSkeleton) window.PageSkeleton.hide();
              
              const urlParams = new URLSearchParams(window.location.search);
              const urlLang = urlParams.get('lang');
@@ -588,7 +590,8 @@ end`
                  }
              }
              
-             initPyodide();
+             setTimeout(function () { if (window.PageSkeleton) window.PageSkeleton.hide(); }, 6000);
+              initPyodide();
              initRuby();
         });
 

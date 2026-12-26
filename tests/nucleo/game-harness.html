@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Harness del juego de Núcleo</title></head>
+<body>
+<canvas id="game" width="960" height="540"></canvas>
+<script type="module">
+import { createGame } from '../../assets/js/nucleo/game.js';
+window.game = createGame(document.getElementById('game'));
+</script>
+</body>
+</html>

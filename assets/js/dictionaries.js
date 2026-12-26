@@ -57,6 +57,45 @@ window.getDictionaryLibrary = function (lang) {
 };
 
 /**
+ * Mantiene el resaltado de la leccion compatible con Monaco antiguo y moderno.
+ * Monaco 0.33 usa deltaDecorations; createDecorationsCollection llego despues.
+ */
+window.setLessonCodeDecorations = function (editor, decorations) {
+    if (!editor) return;
+
+    const state = window.lessonCodeDecorationState || (window.lessonCodeDecorationState = {
+        editor: null,
+        collection: null,
+        ids: []
+    });
+
+    if (state.editor !== editor) {
+        state.editor = editor;
+        state.collection = null;
+        state.ids = [];
+    }
+
+    if (typeof editor.createDecorationsCollection === 'function') {
+        if (!state.collection) state.collection = editor.createDecorationsCollection();
+        state.collection.set(decorations);
+    } else {
+        state.ids = editor.deltaDecorations(state.ids, decorations);
+    }
+};
+
+window.clearLessonCodeDecorations = function () {
+    const state = window.lessonCodeDecorationState;
+    if (!state || !state.editor) return;
+
+    if (state.collection) state.collection.clear();
+    else if (state.ids.length) state.editor.deltaDecorations(state.ids, []);
+
+    state.editor = null;
+    state.collection = null;
+    state.ids = [];
+};
+
+/**
  * Pinta la biblioteca completa de comandos de un lenguaje en el panel de la leccion.
  * @param {string} lang      python, ruby, web, database, intro
  * @param {string} langName  nombre legible del lenguaje

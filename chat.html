@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es" class="dark academia-ui ac-page-chat">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="assets/css/auras.css">
     <link rel="stylesheet" href="assets/css/theme.css">
     <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+    <link rel="stylesheet" href="assets/css/skeleton.css">
 
     <style>
         /* ============================================ */
@@ -634,11 +635,15 @@
             sidebar.classList.toggle('open');
         }
     </script>
+
+
+    <!-- Arcadia Nocturne: sistema visual compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/academia-shell.js"></script>
 </head>
 <body>
     <!-- Loading Overlay -->
-    <div id="loading-overlay" class="loading-overlay">
-        <div class="loading-spinner"></div>
+    <div id="loading-overlay" class="sk-overlay" data-skeleton="chat"></div>
         <p style="color: var(--tn-text-muted); font-size: 0.9rem;">Conectando al chat...</p>
     </div>
 
@@ -927,7 +932,7 @@
                 buildEmojiPicker();
                 startHeartbeat();
 
-                document.getElementById('loading-overlay').style.display = 'none';
+                if (window.PageSkeleton) window.PageSkeleton.hide();
                 document.getElementById('chat-app').classList.remove('hidden');
 
                 // Mobile buttons
@@ -945,6 +950,7 @@
                 };
 
             } catch (err) {
+                if (window.PageSkeleton) window.PageSkeleton.hide();
                 console.error('Init error:', err);
                 showGlobalToast('Error', 'Error cargando el chat.', 'error');
             }
@@ -1463,5 +1469,6 @@
         // ============================================
         initChat();
     </script>
+    <script src="assets/js/skeleton.js"></script>
 </body>
 </html>

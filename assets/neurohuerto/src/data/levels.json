@@ -1,0 +1,1161 @@
+{
+  "worlds": [
+    {
+      "id": "world_1",
+      "title": "El primer brote",
+      "subtitle": "Reconecta la vida",
+      "description": "Variables, datos y operaciones convierten recursos simples en vida.",
+      "theme": "verdant",
+      "accent": "#9be18b",
+      "lessons": [
+        "Variables y asignación",
+        "Tipos de datos y cadenas",
+        "Operadores y cálculos",
+        "Entrada, salida y estado"
+      ],
+      "levels": [
+        {
+          "id": "sprout_01",
+          "worldId": "world_1",
+          "title": "Una gota de esperanza",
+          "lesson": "Variables",
+          "story": "El vivero está seco. Un brote conserva una chispa de vida y el depósito aún tiene agua.",
+          "objective": "Eleva la humedad de brote_01 a 60 o más.",
+          "concept": "Asignación · números · multiplicación",
+          "starterCode": "dosis = 3\n\n# Calcula el agua que necesita el brote\nregar(\"brote_01\", dosis * 20)",
+          "hints": [
+            "Una variable guarda un valor para usarlo después.",
+            "Asigna un número a dosis y úsalo en la llamada a regar.",
+            "La planta necesita al menos 60 puntos; la dosis se suma a su humedad actual.",
+            "Prueba: dosis = 3 y después regar(\"brote_01\", dosis * 20)."
+          ],
+          "solutionCode": "dosis = 3\nregar(\"brote_01\", dosis * 20)",
+          "goal": {
+            "all": [
+              {
+                "kind": "plantWet",
+                "id": "brote_01",
+                "min": 60
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [
+            {
+              "id": "brote_01",
+              "x": 7,
+              "y": 3,
+              "moisture": 12,
+              "sprite": 4
+            }
+          ],
+          "doors": [],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 8,
+          "layout": "garden",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "garden",
+            "theme": "verdant"
+          },
+          "reward": {
+            "xp": 35,
+            "badge": "Semilla curiosa"
+          },
+          "order": 1
+        },
+        {
+          "id": "sprout_02",
+          "worldId": "world_1",
+          "title": "La reserva de lluvia",
+          "lesson": "Operaciones y sensores",
+          "story": "El pluviómetro midió la lluvia de anoche. Combina esa reserva con el agua almacenada.",
+          "objective": "Usa lluvia + reserva para hidratar brote_02 hasta 60.",
+          "concept": "Sensores · suma · variables",
+          "starterCode": "lluvia = leer_sensor(\"lluvia\")\nreserva = 15\nagua_total = 0\n\n# Calcula, muestra y aplica la cantidad de agua\nregar(\"brote_02\", agua_total)",
+          "hints": [
+            "leer_sensor devuelve el valor del sensor solicitado.",
+            "Guarda la lectura de lluvia en una variable y suma la reserva.",
+            "Usa el resultado de la suma como dosis de riego.",
+            "agua_total = lluvia + reserva; después llama a regar(\"brote_02\", agua_total)."
+          ],
+          "solutionCode": "lluvia = leer_sensor(\"lluvia\")\nreserva = 15\nagua_total = lluvia + reserva\nprint(\"Agua calculada:\", agua_total)\nregar(\"brote_02\", agua_total)",
+          "goal": {
+            "all": [
+              {
+                "kind": "plantWet",
+                "id": "brote_02",
+                "min": 60
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [
+            {
+              "id": "brote_02",
+              "x": 7,
+              "y": 3,
+              "moisture": 0,
+              "sprite": 1
+            }
+          ],
+          "doors": [],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 0,
+            "lluvia": 52,
+            "luz": 55,
+            "temperatura": 23
+          },
+          "energy": 8,
+          "layout": "garden",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "garden",
+            "theme": "verdant"
+          },
+          "reward": {
+            "xp": 40,
+            "badge": "Semilla curiosa"
+          },
+          "order": 2
+        },
+        {
+          "id": "sprout_03",
+          "worldId": "world_1",
+          "title": "El cristal de agua",
+          "lesson": "Tipos y recursos",
+          "story": "Una semilla luminosa desbloquea la siguiente zona. Calcula la dosis y recupera el cristal del sendero.",
+          "objective": "Riega brote_03 y recoge cristal_azul.",
+          "concept": "Cadenas · listas · operadores",
+          "starterCode": "recurso = \"cristal_azul\"\nagua = 25\n\n# Calcula la dosis y recupera el recurso\nregar(\"brote_03\", 0)",
+          "hints": [
+            "Las cadenas de texto identifican objetos por su nombre.",
+            "Multiplica el agua disponible por el factor de la mezcla.",
+            "El cristal está dos pasos a la derecha de tu posición inicial.",
+            "Usa agua * 3, mueve dos veces a la derecha y recoge recurso."
+          ],
+          "solutionCode": "recurso = \"cristal_azul\"\nagua = 25\nregar(\"brote_03\", agua * 3)\nmover(\"derecha\")\nmover(\"derecha\")\nrecoger(recurso)",
+          "goal": {
+            "all": [
+              {
+                "kind": "plantWet",
+                "id": "brote_03",
+                "min": 70
+              },
+              {
+                "kind": "itemCollected",
+                "id": "cristal_azul"
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [
+            {
+              "id": "brote_03",
+              "x": 8,
+              "y": 2,
+              "moisture": 5,
+              "sprite": 2
+            }
+          ],
+          "doors": [],
+          "switches": [],
+          "items": [
+            {
+              "id": "cristal_azul",
+              "x": 4,
+              "y": 6,
+              "kind": "crystal",
+              "sprite": 5
+            }
+          ],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 9,
+          "layout": "garden",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "garden",
+            "theme": "verdant"
+          },
+          "reward": {
+            "xp": 45,
+            "badge": "Semilla curiosa"
+          },
+          "order": 3
+        },
+        {
+          "id": "sprout_04",
+          "worldId": "world_1",
+          "title": "La compuerta dormida",
+          "lesson": "Operaciones y salida",
+          "story": "El canal necesita abrirse para llevar agua al resto del huerto. La compuerta está justo delante.",
+          "objective": "Abre compuerta_01 y cruza hasta el otro lado.",
+          "concept": "Cadenas · acciones · secuencia",
+          "starterCode": "compuerta = \"compuerta_01\"\n\n# Abre el paso y avanza\nabrir(compuerta)",
+          "hints": [
+            "Las funciones reciben identificadores como cadenas.",
+            "La compuerta está a tu derecha; puedes abrirla desde una casilla vecina.",
+            "Después de abrirla, el camino queda libre.",
+            "abrir(\"compuerta_01\") y luego mover(\"derecha\")."
+          ],
+          "solutionCode": "compuerta = \"compuerta_01\"\nabrir(compuerta)\nmover(\"derecha\")\nmover(\"derecha\")",
+          "goal": {
+            "all": [
+              {
+                "kind": "doorOpen",
+                "id": "compuerta_01"
+              },
+              {
+                "kind": "playerAt",
+                "x": 4,
+                "y": 5
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 5
+          },
+          "plants": [],
+          "doors": [
+            {
+              "id": "compuerta_01",
+              "x": 3,
+              "y": 5,
+              "open": false
+            }
+          ],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 8,
+          "layout": "garden",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "garden",
+            "theme": "verdant"
+          },
+          "reward": {
+            "xp": 50,
+            "badge": "Semilla curiosa"
+          },
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "world_2",
+      "title": "Senderos de decisión",
+      "subtitle": "Elige el camino",
+      "description": "Los sensores y las condiciones cambian el comportamiento del jardín.",
+      "theme": "dusk",
+      "accent": "#72d9d1",
+      "lessons": [
+        "if y else",
+        "Comparaciones y elif",
+        "and, or y not",
+        "Condiciones anidadas"
+      ],
+      "levels": [
+        {
+          "id": "path_01",
+          "worldId": "world_2",
+          "title": "El sensor de humedad",
+          "lesson": "if y else",
+          "story": "El sol secó el suelo, pero el sensor puede decidir si el brote necesita agua.",
+          "objective": "Lee humedad y riega solo si está por debajo de 30.",
+          "concept": "if · else · comparación",
+          "starterCode": "humedad = leer_sensor(\"humedad\")\n\nif humedad < 30:\n    # Riega el brote\n    pass\nelse:\n    esperar(1)",
+          "hints": [
+            "Una condición ejecuta un bloque solo cuando es verdadera.",
+            "Compara humedad con 30 usando el operador <.",
+            "La rama else puede esperar cuando el suelo ya está húmedo.",
+            "Dentro de if, reemplaza pass por regar(\"brote_sensor\", 65)."
+          ],
+          "solutionCode": "humedad = leer_sensor(\"humedad\")\nif humedad < 30:\n    regar(\"brote_sensor\", 65)\nelse:\n    esperar(1)",
+          "goal": {
+            "all": [
+              {
+                "kind": "plantWet",
+                "id": "brote_sensor",
+                "min": 60
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [
+            {
+              "id": "brote_sensor",
+              "x": 7,
+              "y": 3,
+              "moisture": 8,
+              "sprite": 0
+            }
+          ],
+          "doors": [],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 18,
+            "lluvia": 5,
+            "luz": 90,
+            "temperatura": 31
+          },
+          "energy": 8,
+          "layout": "path",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "path",
+            "theme": "dusk"
+          },
+          "reward": {
+            "xp": 35,
+            "badge": "Lógica viva"
+          },
+          "order": 5
+        },
+        {
+          "id": "path_02",
+          "worldId": "world_2",
+          "title": "El panel de luz",
+          "lesson": "elif y sensores",
+          "story": "El panel azul responde a la intensidad solar. Acércate y activa el circuito cuando haya suficiente luz.",
+          "objective": "Activa panel_luz cuando la luz sea al menos 60.",
+          "concept": "if · elif · comparación",
+          "starterCode": "luz = leer_sensor(\"luz\")\n\nif luz >= 60:\n    # Acércate al panel y actívalo\n    pass\nelse:\n    esperar(1)",
+          "hints": [
+            "El sensor luz devuelve un número entre 0 y 100.",
+            "El operador >= incluye el valor límite.",
+            "El panel está una casilla a la derecha; actívalo estando cerca.",
+            "Si luz >= 60, mueve a la derecha y ejecuta activar(\"panel_luz\")."
+          ],
+          "solutionCode": "luz = leer_sensor(\"luz\")\nif luz >= 60:\n    mover(\"derecha\")\n    activar(\"panel_luz\")\nelse:\n    esperar(1)",
+          "goal": {
+            "all": [
+              {
+                "kind": "switchOn",
+                "id": "panel_luz"
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [],
+          "doors": [],
+          "switches": [
+            {
+              "id": "panel_luz",
+              "x": 3,
+              "y": 6,
+              "active": false
+            }
+          ],
+          "items": [],
+          "sensors": {
+            "humedad": 40,
+            "lluvia": 0,
+            "luz": 82,
+            "temperatura": 28
+          },
+          "energy": 8,
+          "layout": "path",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "path",
+            "theme": "dusk"
+          },
+          "reward": {
+            "xp": 40,
+            "badge": "Lógica viva"
+          },
+          "order": 6
+        },
+        {
+          "id": "path_03",
+          "worldId": "world_2",
+          "title": "El sendero bloqueado",
+          "lesson": "and · or · not",
+          "story": "Una puerta inteligente bloquea el paso. Consulta el camino antes de decidir qué hacer.",
+          "objective": "Detecta que la derecha está bloqueada, abre puerta_sendero y cruza.",
+          "concept": "not · hay_camino · condicional",
+          "starterCode": "if not hay_camino(\"derecha\"):\n    # Abre el paso\n    pass\n\n# Cruza la puerta",
+          "hints": [
+            "hay_camino devuelve True si la siguiente casilla está libre.",
+            "not invierte un valor booleano.",
+            "La puerta cerrada hace que hay_camino(\"derecha\") devuelva False.",
+            "Abre puerta_sendero dentro del if y luego avanza dos casillas."
+          ],
+          "solutionCode": "if not hay_camino(\"derecha\"):\n    abrir(\"puerta_sendero\")\nmover(\"derecha\")\nmover(\"derecha\")",
+          "goal": {
+            "all": [
+              {
+                "kind": "doorOpen",
+                "id": "puerta_sendero"
+              },
+              {
+                "kind": "playerAt",
+                "x": 4,
+                "y": 3
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 3
+          },
+          "plants": [],
+          "doors": [
+            {
+              "id": "puerta_sendero",
+              "x": 3,
+              "y": 3,
+              "open": false
+            }
+          ],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 8,
+          "layout": "path",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "path",
+            "theme": "dusk"
+          },
+          "reward": {
+            "xp": 45,
+            "badge": "Lógica viva"
+          },
+          "order": 7
+        },
+        {
+          "id": "path_04",
+          "worldId": "world_2",
+          "title": "El guardián del umbral",
+          "lesson": "Condiciones anidadas",
+          "story": "Un autómata vigila el generador. Si detectas actividad, comprueba la energía antes de activar el mecanismo.",
+          "objective": "Detecta al guardián y activa torreta_azul con energía suficiente.",
+          "concept": "if anidado · and · estado",
+          "starterCode": "if detectar(\"enemigo\"):\n    if obtener_energia() >= 2:\n        # Activa la torreta\n        pass\n    else:\n        esperar(1)\nelse:\n    abrir(\"salida\")",
+          "hints": [
+            "Una condición puede contener otra condición indentada.",
+            "detectar(\"enemigo\") consulta el estado del escenario.",
+            "Comprueba obtener_energia() antes de activar el mecanismo.",
+            "Sustituye pass por activar(\"torreta_azul\")."
+          ],
+          "solutionCode": "if detectar(\"enemigo\"):\n    if obtener_energia() >= 2:\n        activar(\"torreta_azul\")\n    else:\n        esperar(1)\nelse:\n    abrir(\"salida\")",
+          "goal": {
+            "all": [
+              {
+                "kind": "switchOn",
+                "id": "torreta_azul"
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 5
+          },
+          "plants": [],
+          "doors": [],
+          "switches": [
+            {
+              "id": "torreta_azul",
+              "x": 3,
+              "y": 5,
+              "active": false
+            }
+          ],
+          "items": [],
+          "sensors": {
+            "humedad": 50,
+            "lluvia": 5,
+            "luz": 44,
+            "temperatura": 21,
+            "enemigo": true
+          },
+          "energy": 6,
+          "layout": "path",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "path",
+            "theme": "dusk"
+          },
+          "reward": {
+            "xp": 50,
+            "badge": "Lógica viva"
+          },
+          "order": 8
+        }
+      ]
+    },
+    {
+      "id": "world_3",
+      "title": "Invernadero automatizado",
+      "subtitle": "Haz más con menos",
+      "description": "Los ciclos automatizan tareas repetitivas y administran recursos.",
+      "theme": "glass",
+      "accent": "#e8c66c",
+      "lessons": [
+        "for y listas",
+        "range y contadores",
+        "while y acumuladores",
+        "Ciclos anidados"
+      ],
+      "levels": [
+        {
+          "id": "loop_01",
+          "worldId": "world_3",
+          "title": "La ronda de riego",
+          "lesson": "for y listas",
+          "story": "Tres parcelas esperan agua. La lista plantas contiene los identificadores que detectó el dron jardinero.",
+          "objective": "Riega todas las plantas usando un único ciclo for.",
+          "concept": "for · listas · elementos",
+          "starterCode": "for planta in plantas:\n    # Riega cada planta\n    pass",
+          "hints": [
+            "Un for recorre cada elemento de una secuencia.",
+            "La variable planta toma un identificador en cada vuelta.",
+            "Usa regar(planta, 65) dentro del bloque indentado.",
+            "for planta in plantas: regar(planta, 65)."
+          ],
+          "solutionCode": "for planta in plantas:\n    regar(planta, 65)",
+          "goal": {
+            "all": [
+              {
+                "kind": "allPlantsWet",
+                "ids": [
+                  "fila_a",
+                  "fila_b",
+                  "fila_c"
+                ],
+                "min": 60
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [
+            {
+              "id": "fila_a",
+              "x": 6,
+              "y": 2,
+              "moisture": 0,
+              "sprite": 0
+            },
+            {
+              "id": "fila_b",
+              "x": 8,
+              "y": 3,
+              "moisture": 10,
+              "sprite": 1
+            },
+            {
+              "id": "fila_c",
+              "x": 6,
+              "y": 5,
+              "moisture": 5,
+              "sprite": 3
+            }
+          ],
+          "doors": [],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 10,
+          "layout": "glass",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "glass",
+            "theme": "glass"
+          },
+          "reward": {
+            "xp": 35,
+            "badge": "Automatizador"
+          },
+          "order": 9
+        },
+        {
+          "id": "loop_02",
+          "worldId": "world_3",
+          "title": "Cuatro pasos precisos",
+          "lesson": "range y contadores",
+          "story": "Una semilla dorada cayó al otro extremo de la pasarela. Repetir cuatro pasos es más claro con range.",
+          "objective": "Avanza cuatro casillas y recoge semilla_dorada.",
+          "concept": "range() · repetición · contador",
+          "starterCode": "for paso in range(4):\n    # Avanza una casilla\n    pass\n\nrecoger(\"semilla_dorada\")",
+          "hints": [
+            "range(4) produce cuatro iteraciones: 0, 1, 2 y 3.",
+            "Cada vuelta del for debe ejecutar un movimiento.",
+            "La semilla está cuatro casillas a tu derecha.",
+            "Dentro del ciclo usa mover(\"derecha\") y al final recoger(\"semilla_dorada\")."
+          ],
+          "solutionCode": "for paso in range(4):\n    mover(\"derecha\")\nrecoger(\"semilla_dorada\")",
+          "goal": {
+            "all": [
+              {
+                "kind": "itemCollected",
+                "id": "semilla_dorada"
+              },
+              {
+                "kind": "playerAt",
+                "x": 6,
+                "y": 6
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [],
+          "doors": [],
+          "switches": [],
+          "items": [
+            {
+              "id": "semilla_dorada",
+              "x": 6,
+              "y": 6,
+              "kind": "seed",
+              "sprite": 1
+            }
+          ],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 8,
+          "layout": "glass",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "glass",
+            "theme": "glass"
+          },
+          "reward": {
+            "xp": 40,
+            "badge": "Automatizador"
+          },
+          "order": 10
+        },
+        {
+          "id": "loop_03",
+          "worldId": "world_3",
+          "title": "La bomba incansable",
+          "lesson": "while y acumuladores",
+          "story": "La bomba usa una unidad de energía por riego. Mantén el ciclo mientras quede energía para alcanzar la humedad necesaria.",
+          "objective": "Usa while para regar planta_energia hasta agotar la energía.",
+          "concept": "while · condición · acumulación",
+          "starterCode": "while obtener_energia() > 0:\n    # Riega un poco cada vuelta\n    pass",
+          "hints": [
+            "while repite un bloque mientras su condición sea verdadera.",
+            "obtener_energia() cambia después de cada riego.",
+            "Cada llamada a regar consume una unidad de energía.",
+            "Dentro del while usa regar(\"planta_energia\", 30)."
+          ],
+          "solutionCode": "while obtener_energia() > 0:\n    regar(\"planta_energia\", 30)",
+          "goal": {
+            "all": [
+              {
+                "kind": "plantWet",
+                "id": "planta_energia",
+                "min": 75
+              },
+              {
+                "kind": "energyAtLeast",
+                "value": 0
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [
+            {
+              "id": "planta_energia",
+              "x": 7,
+              "y": 3,
+              "moisture": 5,
+              "sprite": 4
+            }
+          ],
+          "doors": [],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 3,
+          "layout": "glass",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "glass",
+            "theme": "glass"
+          },
+          "reward": {
+            "xp": 45,
+            "badge": "Automatizador"
+          },
+          "order": 11
+        },
+        {
+          "id": "loop_04",
+          "worldId": "world_3",
+          "title": "La matriz de cultivo",
+          "lesson": "Ciclos anidados y continue",
+          "story": "El invernadero organiza las parcelas en filas. Recorre cada fila y cada planta, pero riega solo las que lo necesitan.",
+          "objective": "Recorre parcelas con dos for y deja todas las plantas sobre 50.",
+          "concept": "for anidado · if · continue",
+          "starterCode": "parcelas = [[\"fila_1_a\", \"fila_1_b\"], [\"fila_2_a\", \"fila_2_b\"]]\n\nfor fila in parcelas:\n    for planta in fila:\n        # Comprueba su humedad\n        pass",
+          "hints": [
+            "parcelas es una lista que contiene otras listas.",
+            "El primer for recorre filas y el segundo recorre plantas dentro de cada fila.",
+            "leer_sensor(\"humedad:\" + planta) permite consultar cada parcela.",
+            "Si está por debajo de 50, usa regar(planta, 55); también puedes usar continue para saltar las que ya están húmedas."
+          ],
+          "solutionCode": "parcelas = [[\"fila_1_a\", \"fila_1_b\"], [\"fila_2_a\", \"fila_2_b\"]]\nfor fila in parcelas:\n    for planta in fila:\n        if leer_sensor(\"humedad:\" + planta) < 50:\n            regar(planta, 55)\n        else:\n            continue",
+          "goal": {
+            "all": [
+              {
+                "kind": "allPlantsWet",
+                "ids": [
+                  "fila_1_a",
+                  "fila_1_b",
+                  "fila_2_a",
+                  "fila_2_b"
+                ],
+                "min": 50
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [
+            {
+              "id": "fila_1_a",
+              "x": 5,
+              "y": 2,
+              "moisture": 10,
+              "sprite": 0
+            },
+            {
+              "id": "fila_1_b",
+              "x": 7,
+              "y": 2,
+              "moisture": 25,
+              "sprite": 1
+            },
+            {
+              "id": "fila_2_a",
+              "x": 5,
+              "y": 5,
+              "moisture": 45,
+              "sprite": 2
+            },
+            {
+              "id": "fila_2_b",
+              "x": 7,
+              "y": 5,
+              "moisture": 0,
+              "sprite": 3
+            }
+          ],
+          "doors": [],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 10,
+          "layout": "glass",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "glass",
+            "theme": "glass"
+          },
+          "reward": {
+            "xp": 50,
+            "badge": "Automatizador"
+          },
+          "order": 12
+        }
+      ]
+    },
+    {
+      "id": "world_4",
+      "title": "Laboratorio de autómatas",
+      "subtitle": "Diseña sistemas",
+      "description": "Funciones y estructuras de datos dan forma a sistemas reutilizables.",
+      "theme": "ancient",
+      "accent": "#c69cff",
+      "lessons": [
+        "Funciones y parámetros",
+        "Listas e inventario",
+        "Diccionarios y configuración",
+        "Return y composición"
+      ],
+      "levels": [
+        {
+          "id": "lab_01",
+          "worldId": "world_4",
+          "title": "Una función para cada brote",
+          "lesson": "Funciones y parámetros",
+          "story": "El laboratorio repite una calibración. Crea una función que reciba una planta y una dosis.",
+          "objective": "Define hidratar(planta, dosis) y úsala sobre nucleo_01.",
+          "concept": "def · parámetros · return",
+          "starterCode": "def hidratar(planta, dosis):\n    # Aplica el agua\n    pass\n\nresultado = hidratar(\"nucleo_01\", 80)",
+          "hints": [
+            "def crea una función reutilizable.",
+            "Los parámetros planta y dosis reciben valores al llamar la función.",
+            "La función puede devolver el resultado de regar usando return.",
+            "Define return regar(planta, dosis) y llama hidratar(\"nucleo_01\", 80)."
+          ],
+          "solutionCode": "def hidratar(planta, dosis):\n    return regar(planta, dosis)\n\nresultado = hidratar(\"nucleo_01\", 80)\nprint(\"Calibración aplicada:\", resultado)",
+          "goal": {
+            "all": [
+              {
+                "kind": "plantWet",
+                "id": "nucleo_01",
+                "min": 70
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [
+            {
+              "id": "nucleo_01",
+              "x": 7,
+              "y": 3,
+              "moisture": 0,
+              "sprite": 6
+            }
+          ],
+          "doors": [],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 8,
+          "layout": "ancient",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "ancient",
+            "theme": "ancient"
+          },
+          "reward": {
+            "xp": 35,
+            "badge": "Arquitecto del huerto"
+          },
+          "order": 13
+        },
+        {
+          "id": "lab_02",
+          "worldId": "world_4",
+          "title": "Inventario de campo",
+          "lesson": "Listas y recorridos",
+          "story": "Dos recursos quedaron en el sendero. Recógelos en orden utilizando una lista de identificadores.",
+          "objective": "Recoge semilla_rara y cristal_laboratorio.",
+          "concept": "listas · for · inventario",
+          "starterCode": "recursos = [\"semilla_rara\", \"cristal_laboratorio\"]\n\nfor recurso in recursos:\n    # Avanza y recoge el recurso\n    pass",
+          "hints": [
+            "Una lista conserva varios valores en orden.",
+            "Un for puede recorrer la lista sin repetir código manualmente.",
+            "Los objetos están en dos casillas consecutivas hacia la derecha.",
+            "Dentro del for, usa mover(\"derecha\") y después recoger(recurso)."
+          ],
+          "solutionCode": "recursos = [\"semilla_rara\", \"cristal_laboratorio\"]\nfor recurso in recursos:\n    mover(\"derecha\")\n    recoger(recurso)",
+          "goal": {
+            "all": [
+              {
+                "kind": "inventoryHas",
+                "id": "semilla_rara"
+              },
+              {
+                "kind": "inventoryHas",
+                "id": "cristal_laboratorio"
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [],
+          "doors": [],
+          "switches": [],
+          "items": [
+            {
+              "id": "semilla_rara",
+              "x": 3,
+              "y": 6,
+              "kind": "seed",
+              "sprite": 1
+            },
+            {
+              "id": "cristal_laboratorio",
+              "x": 4,
+              "y": 6,
+              "kind": "crystal",
+              "sprite": 5
+            }
+          ],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 8,
+          "layout": "ancient",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "ancient",
+            "theme": "ancient"
+          },
+          "reward": {
+            "xp": 40,
+            "badge": "Arquitecto del huerto"
+          },
+          "order": 14
+        },
+        {
+          "id": "lab_03",
+          "worldId": "world_4",
+          "title": "El reactor configurable",
+          "lesson": "Diccionarios",
+          "story": "El reactor acepta parámetros con nombre. Guarda su configuración en un diccionario y activa el módulo correcto.",
+          "objective": "Usa la clave interruptor para activar reactor_01.",
+          "concept": "diccionarios · claves · valores",
+          "starterCode": "configuracion = {\n    \"interruptor\": \"reactor_01\",\n    \"pasos\": 1\n}\n\n# Acércate y activa el módulo",
+          "hints": [
+            "Un diccionario almacena pares clave: valor.",
+            "Puedes acceder al valor con configuracion[\"interruptor\"].",
+            "El reactor está una casilla a la derecha.",
+            "Usa mover(\"derecha\") y activar(configuracion[\"interruptor\"])."
+          ],
+          "solutionCode": "configuracion = {\"interruptor\": \"reactor_01\", \"pasos\": 1}\nmover(\"derecha\")\nactivar(configuracion[\"interruptor\"])",
+          "goal": {
+            "all": [
+              {
+                "kind": "switchOn",
+                "id": "reactor_01"
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [],
+          "doors": [],
+          "switches": [
+            {
+              "id": "reactor_01",
+              "x": 3,
+              "y": 6,
+              "active": false
+            }
+          ],
+          "items": [],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 8,
+          "layout": "ancient",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "ancient",
+            "theme": "ancient"
+          },
+          "reward": {
+            "xp": 45,
+            "badge": "Arquitecto del huerto"
+          },
+          "order": 15
+        },
+        {
+          "id": "lab_04",
+          "worldId": "world_4",
+          "title": "El núcleo de Neurohuerto",
+          "lesson": "Composición y return",
+          "story": "El núcleo reúne los sistemas del mundo. Combina una función, una configuración y un recorrido de plantas para abrir la salida final.",
+          "objective": "Hidrata todas las plantas, abre salida_final y llega a la plataforma.",
+          "concept": "funciones · return · diccionarios · for",
+          "starterCode": "def calcular_dosis(config):\n    # Devuelve la suma de recursos\n    return 0\n\nconfig = {\"lluvia\": 40, \"reserva\": 30}\n\nfor planta in plantas:\n    regar(planta, calcular_dosis(config))",
+          "hints": [
+            "Una función puede transformar un diccionario y devolver un resultado.",
+            "Suma config[\"lluvia\"] y config[\"reserva\"] dentro de calcular_dosis.",
+            "Recorre plantas con for para aplicar la dosis a cada una.",
+            "Tras el riego, muévete a la derecha, abre salida_final y avanza a través de ella."
+          ],
+          "solutionCode": "def calcular_dosis(config):\n    total = config[\"lluvia\"] + config[\"reserva\"]\n    return total\n\nconfig = {\"lluvia\": 40, \"reserva\": 30}\nfor planta in plantas:\n    regar(planta, calcular_dosis(config))\nmover(\"derecha\")\nabrir(\"salida_final\")\nmover(\"derecha\")",
+          "goal": {
+            "all": [
+              {
+                "kind": "allPlantsWet",
+                "ids": [
+                  "nucleo_a",
+                  "nucleo_b"
+                ],
+                "min": 60
+              },
+              {
+                "kind": "doorOpen",
+                "id": "salida_final"
+              },
+              {
+                "kind": "playerAt",
+                "x": 4,
+                "y": 6
+              }
+            ]
+          },
+          "player": {
+            "x": 2,
+            "y": 6
+          },
+          "plants": [
+            {
+              "id": "nucleo_a",
+              "x": 7,
+              "y": 2,
+              "moisture": 0,
+              "sprite": 1
+            },
+            {
+              "id": "nucleo_b",
+              "x": 7,
+              "y": 5,
+              "moisture": 5,
+              "sprite": 4
+            }
+          ],
+          "doors": [
+            {
+              "id": "salida_final",
+              "x": 4,
+              "y": 6,
+              "open": false
+            }
+          ],
+          "switches": [],
+          "items": [],
+          "sensors": {
+            "humedad": 25,
+            "lluvia": 20,
+            "luz": 70,
+            "temperatura": 22
+          },
+          "energy": 10,
+          "layout": "ancient",
+          "map": {
+            "width": 12,
+            "height": 8,
+            "walls": [],
+            "layout": "ancient",
+            "theme": "ancient"
+          },
+          "reward": {
+            "xp": 50,
+            "badge": "Arquitecto del huerto"
+          },
+          "order": 16
+        }
+      ]
+    }
+  ]
+}

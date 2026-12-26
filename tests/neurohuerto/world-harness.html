@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Harness mundo Neurohuerto</title></head><body>
+<canvas id="network"></canvas>
+<script type="module">
+import kaplay from 'https://unpkg.com/kaplay@3001.0.19/dist/kaplay.mjs';
+window.kaplay = kaplay;
+kaplay({ font: 'happy-o', debugKey: 'r', scale: 1 });
+function load(src) { return new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = reject; document.head.appendChild(s); }); }
+await load('../../assets/js/vendor/cropbots/map.js');
+await load('../../assets/js/vendor/cropbots/ai.js');
+await load('../../assets/js/vendor/cropbots/draw.js');
+const { createWorld } = await import('../../assets/js/neurohuerto/world.js');
+const { createNetworkView } = await import('../../assets/js/neurohuerto/network-view.js');
+window.world = createWorld();
+window.network = createNetworkView(document.getElementById('network'));
+window.harnessReady = true;
+</script></body></html>
