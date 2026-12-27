@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-31 -34 72 62">
+<!-- racimo-fondo: sombra rosa y hojas que van detras de las flores; centro en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-flor3{fill:#a9428a}
+.f-hoja{fill:#1d5a57}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-flor3" d="M9.3 -4.3a13.7 13.7 0 1 0 27.3 0a13.7 13.7 0 1 0 -27.3 0zM-10.4 14.2a10.6 10.6 0 1 0 21.2 0a10.6 10.6 0 1 0 -21.2 0zM-26.3 11.8a9 9 0 1 0 18.1 0a9 9 0 1 0 -18.1 0zM-21 -13.7a12.6 12.6 0 1 0 25.1 0a12.6 12.6 0 1 0 -25.1 0zM11.3 0.1a8.3 8.3 0 1 0 16.5 0a8.3 8.3 0 1 0 -16.5 0zM-24.2 -14.6a13.8 13.8 0 1 0 27.5 0a13.8 13.8 0 1 0 -27.5 0zM-26.6 -5.2a10.8 10.8 0 1 0 21.5 0a10.8 10.8 0 1 0 -21.5 0z" opacity=".5">
+</path>
+<path class="f-hoja" d="M22.7 -16.1q6 -8 15 -6q-4 9 -15 6ZM6.5 2q6 -8 15 -6q-4 9 -15 6Z">
+</path>
+</g>
+</svg>

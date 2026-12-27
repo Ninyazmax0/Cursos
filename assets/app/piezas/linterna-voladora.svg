@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">
+<!-- linterna-voladora: una de las 418 que suben al cielo; centro en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.t-luz-2{stop-color:#ff8b4d}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs data-muestra="">
+<radialGradient id="g-halo"><stop offset="0" class="t-luz-2" stop-opacity="0.55"/><stop offset="0.55" class="t-luz-2" stop-opacity="0.16"/><stop offset="1" class="t-luz-2" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-farol" cx=".5" cy=".5" r=".58"><stop offset="0" stop-color="#fff6c8" stop-opacity="1"/><stop offset="0.34" stop-color="#ffc25c" stop-opacity="1"/><stop offset="0.68" stop-color="#f2643c" stop-opacity="1"/><stop offset="1" stop-color="#a3222f" stop-opacity="1"/></radialGradient>
+</defs>
+<g id="pieza">
+<circle r="36" fill="url(#g-halo)"/>
+<path d="M-10-16C-4-20 4-20 10-16C15-6 13 4 9 14H-9C-13 4-15-6-10-16Z" fill="url(#g-farol)"/>
+<path d="M-9 14H9" stroke="#5c1320" stroke-width="2.500"/>
+<path d="M-4-17C-7-6-6 4-3 14M4-17C7-6 6 4 3 14" fill="none" stroke="#7a1d24" stroke-width=".8" opacity=".5"/>
+<circle cy="12" r="3" fill="#fff6c8"/>
+</g>
+</svg>

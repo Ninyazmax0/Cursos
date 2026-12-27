@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -4 16 29">
+<!-- campana: cuelga desde (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.s-linea{stroke:#090819}
+.f-oro{fill:#f2c35c}
+.f-oro-sombra{fill:#9d661b}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="s-linea nf" stroke-width="1" d="M0 0v8"/>
+<path class="f-oro" d="M-4 15q0-8 4-8t4 8Z"/>
+<path class="f-oro-sombra" d="M-1.5 15v6h3v-6z"/>
+</g>
+</svg>

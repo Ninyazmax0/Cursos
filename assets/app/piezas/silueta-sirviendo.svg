@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -68 59 72">
+<!-- silueta-sirviendo: alguien sirviendo te a contraluz; apoya en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-muro-sombra{fill:#1b1433}
+.s-muro-sombra{stroke:#1b1433}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-muro-sombra" opacity=".82" d="M-15 -50a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM-10 -60a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM-22 0C-22 -30 -18 -40 -6 -40S8 -24 8 0Z"/>
+<path class="s-muro-sombra nf" opacity=".82" stroke-width="5" d="M-4 -30L14 -20"/>
+<use href="emblema.svg#pieza" transform="translate(16 -14) scale(0.9)" style="color:var(--a-muro-sombra,#1b1433)"/>
+</g>
+</svg>

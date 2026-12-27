@@ -1,180 +1,45 @@
 <!DOCTYPE html>
-<html lang="es" class="dark academia-ui ac-page-404">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status Code 418 - Archivando Sueños</title>
-    <link rel="stylesheet" href="assets/css/tailwind.min.css">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --background: #1a1b26;
-            --foreground: #a9b1d6;
-            --accent: #7aa2f7;
-            --pink: #f7768e;
-            --card: rgba(26, 27, 38, 0.8);
-            --border: rgba(65, 72, 104, 0.5);
-        }
-
-        body {
-            background-color: var(--background);
-            color: var(--foreground);
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        /* Fondo Animado de Estrellas/Partículas */
-        .stars-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: radial-gradient(circle at center, #1f2335 0%, #1a1b26 100%);
-        }
-
-        .star {
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-            opacity: 0.3;
-            animation: twinkle var(--duration) infinite ease-in-out;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.2); }
-        }
-
-        /* Glassmorphism Card */
-        .glass-card {
-            background: var(--card);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 3rem;
-            max-width: 500px;
-            width: 90%;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            animation: fadeInScale 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes fadeInScale {
-            from { opacity: 0; transform: scale(0.9) translateY(20px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .teapot-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-            animation: float 4s infinite ease-in-out;
-            color: var(--pink);
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .status-code {
-            font-family: 'JetBrains Mono', monospace;
-            background: linear-gradient(to right, #7aa2f7, #bb9af7);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-weight: 800;
-            font-size: 1.5rem;
-            letter-spacing: 0.2rem;
-        }
-
-        .message {
-            margin-top: 1.5rem;
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #a9b1d6;
-        }
-
-        .sub-message {
-            margin-top: 2rem;
-            font-size: 0.85rem;
-            color: #565f89;
-            font-style: italic;
-        }
-
-        .glow {
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: var(--accent);
-            filter: blur(120px);
-            opacity: 0.1;
-            z-index: -1;
-        }
-    </style>
-    <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
-
-
-    <!-- Arcadia Nocturne: sistema visual compartido -->
-    <link rel="stylesheet" href="assets/css/academia-ui.css">
-    <script src="assets/js/skeleton.js"></script>
-    <script src="assets/js/academia-shell.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status Code 418 - Sala perdida</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    /* Todo va dentro del archivo: el 404 se muestra desde cualquier ruta. */
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100vh; display: grid; place-items: center; padding: 24px; text-align: center; background: #16161f; color: #c5cbe8; font: 500 16px/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    svg { width: min(280px, 70vw); margin: 0 auto 10px; display: block; }
+    h1 { color: #e8eafb; font-size: clamp(1.6rem, 5vw, 2.4rem); margin-bottom: 8px; }
+    p { max-width: 44ch; margin: 0 auto 22px; }
+    a { display: inline-block; padding: 11px 24px; border-radius: 10px; background: #ffa066; color: #11121a; font-weight: 800; text-decoration: none; box-shadow: 0 4px 0 rgba(0, 0, 0, .5); }
+    .f { transform-origin: 140px 20px; animation: mecer 3.6s ease-in-out infinite; }
+    @keyframes mecer { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    @media (prefers-reduced-motion: reduce) { .f { animation: none; } }
+  </style>
 </head>
 <body>
-    <div class="stars-container" id="stars"></div>
-    <div class="glow" style="top: 20%; left: 30%;"></div>
-    <div class="glow" style="bottom: 20%; right: 30%;"></div>
-
-    <div class="glass-card">
-        <div class="teapot-icon">
-            <i data-lucide="coffee"></i>
-        </div>
-        <div class="status-code">STATUS CODE 418</div>
-        <h1 class="text-2xl font-bold text-white mt-4">I'm a teapot.</h1>
-        
-        <p class="message">
-            La academia ha entrado en un sueño profundo. 
-            <br>
-            Los servidores han sido archivados y el tiempo se ha detenido entre estas líneas de código.
-        </p>
-
-        <p class="message text-sm opacity-80 mt-4">
-            Gracias por haber sido parte de este breve destello. 
-            Nos vemos en la siguiente versión de la realidad.
-        </p>
-
-        <div class="sub-message">
-            — El Arquitecto —
-        </div>
-    </div>
-
-    <script>
-        // Inicializar iconos
-        lucide.createIcons();
-
-        // Generar estrellas aleatorias
-        const starsContainer = document.getElementById('stars');
-        const count = 100;
-        for (let i = 0; i < count; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            const size = Math.random() * 3;
-            star.style.width = `${size}px`;
-            star.style.height = `${size}px`;
-            star.style.left = `${Math.random() * 100}%`;
-            star.style.top = `${Math.random() * 100}%`;
-            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
-            starsContainer.appendChild(star);
-        }
-    </script>
+  <main>
+    <svg viewBox="0 0 280 220" aria-hidden="true">
+      <circle cx="214" cy="54" r="30" fill="#f1ecff"/>
+      <g class="f">
+        <path d="M140 0v44" stroke="#4a5078" stroke-width="3"/>
+        <rect x="112" y="42" width="56" height="14" rx="5" fill="#4a5078"/>
+        <ellipse cx="140" cy="108" rx="52" ry="58" fill="#272a3f" stroke="#4a5078" stroke-width="3"/>
+        <path d="M94 82h92M89 108h102M94 134h92" stroke="#11121a" stroke-width="3" opacity=".45" fill="none"/>
+        <text x="140" y="120" text-anchor="middle" font-size="34" font-weight="900" fill="#8d94bb">404</text>
+        <rect x="112" y="160" width="56" height="14" rx="5" fill="#4a5078"/>
+        <path d="M140 174v26" stroke="#4a5078" stroke-width="7" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <h1>Esta linterna está apagada</h1>
+    <p>La dirección no lleva a ninguna sala de la academia. Quizá se mudó, o quizá nunca estuvo.</p>
+    <a id="volver" href="/">Volver a la academia</a>
+  </main>
+  <script>
+    // En GitHub Pages el sitio vive en /nombre-del-repositorio/.
+    var partes = location.pathname.split('/').filter(Boolean);
+    if (/\.github\.io$/.test(location.hostname) && partes.length) document.getElementById('volver').href = '/' + partes[0] + '/';
+  </script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+/* Esqueletos de carga: siluetas con un barrido de luz de farol. */
+
+:root {
+  --hueso: color-mix(in srgb, var(--borde) 62%, var(--indigo));
+  --hueso-luz: color-mix(in srgb, var(--azul) 26%, var(--borde));
+}
+:root[data-tema='dia'] {
+  --hueso: #dde1f2;
+  --hueso-luz: #f7f8fe;
+}
+
+.hueso {
+  display: block;
+  max-width: 100%;
+  border-radius: 7px;
+  background-color: var(--hueso);
+  /* La luz se ancla a la ventana: un solo barrido cruza todos los huesos a la vez. */
+  background-image: linear-gradient(105deg, transparent 38%, var(--hueso-luz) 50%, transparent 62%);
+  background-size: 200vw 100%;
+  background-attachment: fixed;
+  background-repeat: repeat;
+  animation: barrido 1.6s linear infinite;
+}
+@keyframes barrido { from { background-position-x: -100vw; } to { background-position-x: 100vw; } }
+
+/* La silueta aparece enseguida pero con suavidad; si todo llega de golpe casi ni se ve. */
+.esq { animation: aparecer .18s ease-out; }
+.esq > div > * + * { margin-top: 20px; }
+.esq.suelto { display: contents; }
+.esq .hoja, .esq .lugar, .esq .caseta, .esq .estampa, .esq .puesto { pointer-events: none; }
+
+.huesos { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.huesos.holgados { gap: 14px; }
+.huesos.esq-parrafo { gap: 13px; padding: 6px 0 7px; }
+
+.esq-portada { background: var(--indigo); }
+.esq-portada .portada-texto, .esq-portada .relato-titulo { gap: 14px; }
+/* Sin paisaje no hace falta el velo oscuro que protege el texto. */
+.esq-portada::after { content: none !important; }
+
+.esq-duelo { height: 380px; border-radius: 20px; margin: 4px; }
+@media (max-width: 620px) { .esq-duelo { height: 320px; } }
+
+.esq-codigo { display: flex; flex-direction: column; gap: 13px; padding: 16px 18px; }
+
+.esq-camino { width: min(100%, 760px); margin: 8px auto 0; display: flex; flex-direction: column; gap: 42px; }
+.esq-nodo { display: flex; gap: 12px; align-items: center; margin-left: calc(var(--x) - 23px); }
+@media (max-width: 620px) { .esq-nodo { margin-left: calc(var(--x) * .6); } }
+
+.esq-relleno { padding: 16px; display: flex; flex-direction: column; gap: 18px; height: 100%; }
+.esq-burbujas { display: flex; flex-direction: column; gap: 14px; justify-content: flex-end; height: 100%; }
+
+/* Menu y cinta mientras se abre la sesion. */
+.esq-riel { display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 4px; }
+.esq-barra { display: contents; }
+.esq-barra .hueso { width: 34px; height: 34px; margin: 4px auto; }
+
+:root[data-movimiento='no'] .hueso { animation: none; background-image: none; }

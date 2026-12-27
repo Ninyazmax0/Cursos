@@ -121,7 +121,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: un JSON que es una lista devuelve
     ],
     challenge: {
       title: 'Escribir un JSON legible',
-      prompt: 'Escribe una función `guardar_json(ruta, datos)` que escriba la estructura `datos` en el fichero `ruta` como JSON con dos espacios de indentación y con los acentos sin escapar. Devuelve el número de caracteres escritos en el fichero. Debes usar `with open(...) as f`.',
+      prompt: 'Escribe una función `guardar_json(ruta, datos)` que escriba la estructura `datos` en el fichero `ruta` como JSON con dos espacios de indentación y con los acentos sin escapar. Devuelve el número de caracteres escritos en el fichero. Usa `with open(...) as f` y `json.dump` con `indent=2` y `ensure_ascii=False`.',
       starter: 'import json\n\n\ndef guardar_json(ruta, datos):\n    # Tu codigo aqui\n    pass\n',
       hints: [
         'Abre con `with open(ruta, "w", encoding="utf-8") as f:`.',
@@ -517,7 +517,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: un valor que no es cadena se desc
     ],
     challenge: {
       title: 'Una clave canónica',
-      prompt: 'Escribe una función `normalizar(texto)` que reciba una cadena y devuelva su forma canónica: sin espacios al principio ni al final, en minúsculas, sin acentos y con los espacios interiores convertidos en guiones bajos. Por ejemplo, `"  Nombre Completo  "` debe devolver `"nombre_completo"`. Si la cadena está vacía después de recortarla, devuelve la cadena vacía.',
+      prompt: 'Escribe una función `normalizar(texto)` que reciba una cadena y devuelva su forma canónica: sin espacios al principio ni al final, en minúsculas, sin acentos y con cada espacio interior convertido en un guion bajo (dos espacios seguidos dan dos guiones). Por ejemplo, `"  Nombre Completo  "` debe devolver `"nombre_completo"`. Si la cadena está vacía después de recortarla, devuelve la cadena vacía.',
       starter: 'import unicodedata\n\n\ndef normalizar(texto):\n    # Tu codigo aqui\n    pass\n',
       hints: [
         'Recorta y pasa a minúsculas con strip().lower().',
@@ -596,7 +596,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: dos espacios internos se conviert
     ],
     challenge: {
       title: 'Agrupar ventas por región',
-      prompt: 'Escribe una función `agrupar_por(registros, clave)` que reciba una lista de diccionarios y el nombre de la clave por la que agrupar, y devuelva un diccionario con la lista de registros de cada grupo. Los registros que no tengan esa clave se descartan. Si la clave existe pero su valor es None, ese registro se agrupa bajo la clave `None`.',
+      prompt: 'Escribe una función `agrupar_por(registros, clave)` que reciba una lista de diccionarios y el nombre de la clave por la que agrupar, y devuelva un diccionario con la lista de registros de cada grupo. Los registros que no tengan esa clave se descartan. Si la clave existe pero su valor es None, ese registro se agrupa bajo la clave `None`. Usa `defaultdict`.',
       starter: 'from collections import defaultdict\n\n\ndef agrupar_por(registros, clave):\n    # Tu codigo aqui\n    pass\n',
       hints: [
         'Crea `grupos = defaultdict(list)`.',
@@ -673,7 +673,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: un valor None se agrupa bajo la c
     ],
     challenge: {
       title: 'Totales y medias por grupo',
-      prompt: 'Escribe una función `resumir(registros)` que reciba una lista de diccionarios con la clave `"importe"` y devuelva un diccionario con tres claves: `"total"` (la suma de los importes numéricos), `"media"` (la media de esos importes, 0 si no hay ninguno) y `"cuenta"` (el número de registros con un importe numérico). Los registros sin la clave `"importe"` o con un valor que no sea número se ignoran, pero no cuentan.',
+      prompt: 'Escribe una función `resumir(registros)` que reciba una lista de diccionarios con la clave `"importe"` y devuelva un diccionario con tres claves: `"total"` (la suma de los importes numéricos), `"media"` (la media de esos importes, 0 si no hay ninguno) y `"cuenta"` (el número de registros con un importe numérico). Los registros sin la clave `"importe"` o con un valor que no sea número se ignoran, pero no cuentan. Filtra los importes con una comprensión y súmalos con `sum`.',
       starter: 'def resumir(registros):\n    # Tu codigo aqui\n    pass\n',
       hints: [
         'Filtra primero con una comprehension que compruebe la clave y el tipo.',
@@ -808,7 +808,7 @@ __TEST_RESULTS__.append({"label": "Restricción: el código recorre los registro
 
 __TEST_RESULTS__.append({"label": "Restricción: el código convierte los importes con try/except", "ok": academy_function_has_try(_fuente, "limpiar_facturas"), "detail": "La conversión del importe debe ir dentro de un try con except"})
 
-__TEST_RESULTS__.append({"label": "Restricción: el código normaliza las dos formas de fecha", "ok": ("split" in _fuente) and ("/" in _fuente) and ("-" in _fuente), "detail": "Debe partir la fecha para distinguir el formato con barras del formato con guiones"})
+__TEST_RESULTS__.append({"label": "Restricción: el código normaliza las dos formas de fecha", "ok": ("/" in _fuente) and ("-" in _fuente), "detail": "Debe aceptar la fecha con barras y la fecha con guiones"})
 
 __TEST_RESULTS__.append({"label": "Restricción: no se permite eval ni exec", "ok": len(academy_banned_calls(_fuente, ["eval", "exec"])) == 0, "detail": "El código debe ser Python de verdad"})
 
@@ -1398,7 +1398,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: los valores negativos se suman co
     ],
     challenge: {
       title: 'Una tabla alineada',
-      prompt: 'Escribe una función `tabla(cabeceras, filas)` que devuelva el texto de una tabla. La primera línea son las cabeceras separadas por `" | "`. La segunda línea es un separador con `"-+-"` entre guiones del ancho de cada columna. Después va una línea por fila, también con `" | "`. Cada celda se alinea a la izquierda con espacios hasta el ancho de su columna, y el ancho de cada columna es el máximo entre la cabecera y sus celdas.',
+      prompt: 'Escribe una función `tabla(cabeceras, filas)` que devuelva el texto de una tabla. La primera línea son las cabeceras separadas por `" | "`. La segunda línea es un separador con `"-+-"` entre guiones del ancho de cada columna. Después va una línea por fila, también con `" | "`. Cada celda se alinea a la izquierda con espacios hasta el ancho de su columna, y el ancho de cada columna es el máximo entre la cabecera y sus celdas. Alinea con `ljust`.',
       starter: 'def tabla(cabeceras, filas):\n    # Tu codigo aqui\n    pass\n',
       hints: [
         'Empieza con `anchos = [len(c) for c in cabeceras]`.',
@@ -1414,7 +1414,7 @@ _detalle = "No se pudo invocar tabla"
 if callable(_fn):
     try:
         _texto = _fn(["id", "nombre"], [[1, "Ana"], [20, "Bea"]])
-        _lineas = _texto.split("\\n")
+        _lineas = [_l.rstrip() for _l in _texto.split("\\n")]
         _ok = _lineas[0] == "id | nombre" and _lineas[1] == "---+-------" and _lineas[2] == "1  | Ana" and _lineas[3] == "20 | Bea"
         _detalle = "tabla(...) devolvio " + repr(_texto)
     except Exception as _exc:
@@ -1465,7 +1465,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: los valores numéricos se alinean
     ],
     challenge: {
       title: 'Valores fuera de rango',
-      prompt: 'Escribe una función `anomalias(valores, minimo, maximo)` que devuelva la lista de los valores que quedan fuera del rango indicado: los menores que `minimo` o los mayores que `maximo`. Ignora los valores que no sean números. Si `minimo` es mayor que `maximo`, el rango es inválido y la función devuelve una lista vacía.',
+      prompt: 'Escribe una función `anomalias(valores, minimo, maximo)` que devuelva la lista de los valores que quedan fuera del rango indicado: los menores que `minimo` o los mayores que `maximo`. Ignora los valores que no sean números. Si `minimo` es mayor que `maximo`, el rango es inválido y la función devuelve una lista vacía. Filtra con una comprensión.',
       starter: 'def anomalias(valores, minimo, maximo):\n    # Tu codigo aqui\n    pass\n',
       hints: [
         'Filtra con `isinstance(v, (int, float))` y excluye los booleanos.',
@@ -1517,7 +1517,7 @@ __TEST_RESULTS__.append({"label": "Restricción: no se permite eval ni exec", "o
 
 __TEST_RESULTS__.append({"label": "Caso borde: una lista vacía devuelve una lista vacía", "ok": callable(_fn) and _fn([], 1, 2) == [], "detail": "Sin datos no hay anomalías"})
 
-__TEST_RESULTS__.append({"label": "Caso borde: los valores no numéricos se ignoran", "ok": callable(_fn) and _fn(["abc", 5, None], 1, 3) == [], "detail": "Solo los números se comparan con el rango"})
+__TEST_RESULTS__.append({"label": "Caso borde: los valores no numéricos se ignoran", "ok": callable(_fn) and _fn(["abc", 5, None], 1, 3) == [5], "detail": "Solo los números se comparan con el rango"})
 `
     }
   },
@@ -1552,7 +1552,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: los valores no numéricos se igno
     ],
     challenge: {
       title: 'Pipeline de ventas por región',
-      prompt: 'Escribe una función `pipeline(registros)` que reciba una lista de diccionarios con las claves `"importe"` y `"region"`, y devuelva un diccionario con `"total"` (la suma de todos los importes válidos) y `"por_region"` (un diccionario con el total de cada región). Descarta los registros sin importe numérico. Si un registro no tiene región, cuenta como la región `"desconocida"`.',
+      prompt: 'Escribe una función `pipeline(registros)` que reciba una lista de diccionarios con las claves `"importe"` y `"region"`, y devuelva un diccionario con `"total"` (la suma de todos los importes válidos) y `"por_region"` (un diccionario con el total de cada región). Descarta los registros sin importe numérico. Si un registro no tiene región, cuenta como la región `"desconocida"`. Usa `defaultdict`.',
       starter: 'from collections import defaultdict\n\n\ndef pipeline(registros):\n    # Tu codigo aqui\n    pass\n',
       hints: [
         'Filtra primero con una comprehension que compruebe el tipo del importe.',
@@ -1619,7 +1619,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: una lista vacía devuelve total 0
     ],
     challenge: {
       title: 'Pipeline de ventas semanal',
-      prompt: 'Implementa `procesar_ventas(registros)` que reciba una lista de diccionarios con las claves `"importe"`, `"region"` y `"producto"`.\n\nReglas:\n1. Descarta los registros cuyo `"importe"` no sea un número, y también los que no tengan `"region"`. Los descartados se cuentan.\n2. Agrupa los importes válidos por región.\n3. Calcula el total general y el total de cada región. El total de cada región debe ser un float.\n4. Detecta las anomalías: un registro es anómalo si su importe es mayor que el doble de la media de los importes válidos de su propia región. Devuelve la lista de los índices de los registros anómalos.\n5. Devuelve un diccionario con las claves `"total"`, `"por_region"`, `"anomalias"` (la lista de índices), `"descartados"` (cuántos se descartaron) y `"reporte"` (un texto con una línea por región con el formato `"<region>: <total>"`, en el orden en que aparecen las regiones, y una última línea `"TOTAL: <total general>"`).\n\nLa función debe devolver el resultado, no imprimirlo.',
+      prompt: 'Implementa `procesar_ventas(registros)` que reciba una lista de diccionarios con las claves `"importe"`, `"region"` y `"producto"`.\n\nReglas:\n1. Descarta los registros cuyo `"importe"` no sea un número, y también los que no tengan `"region"`. Los descartados se cuentan.\n2. Agrupa los importes válidos por región usando `defaultdict`.\n3. Calcula el total general y el total de cada región. El total de cada región debe ser un float.\n4. Detecta las anomalías: un registro es anómalo si su importe es mayor que el doble de la media de los importes válidos de su propia región. Devuelve la lista de los índices de los registros anómalos.\n5. Devuelve un diccionario con las claves `"total"`, `"por_region"`, `"anomalias"` (la lista de índices), `"descartados"` (cuántos se descartaron) y `"reporte"` (un texto con una línea por región con el formato `"<region>: <total>"`, en el orden en que aparecen las regiones, y una última línea `"TOTAL: <total general>"`).\n\nLa función debe devolver el resultado, no imprimirlo.',
       starter: '# Tu codigo aqui\n\n',
       hints: [],
       setupCode: `from pathlib import Path
@@ -1704,7 +1704,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: una lista vacía devuelve total 0
       scenario: 'El informe de ventas semanal se arma a mano, con hojas de cálculo y errores de copiado. El responsable de ventas pide una herramienta que reciba los registros del mes, ignore lo que no es utilizable, diga cuánto se ha dejado fuera, agrupe por región, detecte las ventas que se salen del comportamiento normal de su zona y entregue un texto listo para enviar por correo.',
       criteria: [
         'Descarta los importes no numéricos y los registros sin región, y cuenta cuántos son',
-        'Agrupa los importes válidos por región y calcula el total de cada una',
+        'Agrupa los importes válidos por región con defaultdict y calcula el total de cada una',
         'Detecta como anomalía los registros que superan el doble de la media de su región',
         'Devuelve los índices de los registros anómalos y de los descartados por separado',
         'Construye el reporte con una línea por región y una última línea con el total general'

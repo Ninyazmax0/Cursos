@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-44 -81 93 47">
+<!-- torii-soga: soga sagrada con papeles -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.s-oro-sombra{stroke:#9d661b}
+.s-oro{stroke:#f2c35c}
+.f-nieve{fill:#f1f2ff}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="s-oro-sombra nf" stroke-width="6" d="M-38.3 -74.2Q0 -54.2 38.3 -74.2">
+</path>
+<path class="s-oro nf" stroke-width="1.6" d="M-40.3 -71.2l4 -6M-34.8 -68.5l4 -6M-29.3 -66.3l4 -6M-23.9 -64.4l4 -6M-18.4 -63l4 -6M-12.9 -62l4 -6M-7.5 -61.4l4 -6M-2 -61.1l4 -6M3.5 -61.4l4 -6M8.9 -62l4 -6M14.4 -63l4 -6M19.9 -64.4l4 -6M25.3 -66.3l4 -6M30.8 -68.5l4 -6M36.3 -71.2l4 -6">
+</path>
+<path class="f-nieve" d="M-27.3 -66.3l5 7h-4l5 8h-4l4 8l-9 -9h3.5l-6 -8h4ZM-5.5 -61.4l5 7h-4l5 8h-4l4 8l-9 -9h3.5l-6 -8h4ZM16.4 -63l5 7h-4l5 8h-4l4 8l-9 -9h3.5l-6 -8h4ZM38.3 -71.2l5 7h-4l5 8h-4l4 8l-9 -9h3.5l-6 -8h4Z">
+</path>
+</g>
+</svg>

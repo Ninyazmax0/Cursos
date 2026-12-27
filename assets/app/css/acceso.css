@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Acceso: la ciudad de noche a un lado, el letrero de la puerta al otro
+   ========================================================================== */
+.acceso { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(400px, 1fr); min-height: 100dvh; }
+.hidden { display: none !important; }
+#theme-toggle { position: fixed; top: 16px; right: 16px; z-index: 30; }
+#movimiento-toggle { position: fixed; top: 16px; right: 64px; z-index: 30; }
+#theme-icon { display: grid; place-items: center; }
+
+.acceso-escena { position: sticky; top: 0; height: 100dvh; overflow: hidden; isolation: isolate; background: #141433; border-right: 4px solid var(--sello); }
+#escena { position: absolute; inset: 0; z-index: -2; }
+#escena .paisaje [data-prof] { transition: transform .4s ease-out; }
+.acceso-escena::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(200deg, transparent 30%, rgba(14, 15, 30, .55) 62%, rgba(14, 15, 30, .94) 100%); }
+#chai3d { position: absolute; z-index: 0; left: 4%; top: 3%; width: 92%; height: 46%; opacity: 0; transition: opacity .8s; cursor: grab; touch-action: pan-y; }
+#chai3d:active { cursor: grabbing; }
+#chai3d.lista { opacity: 1; }
+.acceso-marca { z-index: 1; pointer-events: none; position: absolute; left: clamp(18px, 4vw, 56px); bottom: clamp(18px, 6vh, 60px); right: 18px; max-width: 560px; color: #c9cdf0; }
+#marca svg { width: 62px; height: 62px; margin-bottom: 14px; }
+.acceso-marca h1 { color: #fff; font-size: clamp(2.2rem, 4.6vw, 3.8rem); margin-bottom: 8px; text-shadow: 0 3px 18px rgba(0, 0, 0, .5); }
+.acceso-marca h1 span { color: #ffa066; }
+.acceso-marca strong { color: #fff; }
+.acceso-lema { font: 700 1.08rem/1.5 var(--f-titulo); color: #ffd2ae; }
+.placas { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.placas li { display: flex; align-items: center; gap: 12px; font-size: .9rem; }
+.placas .ico { width: 34px; height: 34px; padding: 8px; border-radius: 9px; background: rgba(20, 21, 44, .85); border: 1px solid rgba(255, 255, 255, .18); color: #ffa066; }
+.placas b { color: #fff; }
+
+.acceso-puerta {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: 90px 20px 26px;
+  background-color: var(--noche);
+  /* Olas seigaiha, muy tenues */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32'%3E%3Cg fill='none' stroke='%237aa2f7' stroke-opacity='.09'%3E%3Ccircle cx='32' cy='32' r='31'/%3E%3Ccircle cx='32' cy='32' r='22'/%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Ccircle cx='0' cy='16' r='31'/%3E%3Ccircle cx='0' cy='16' r='22'/%3E%3Ccircle cx='64' cy='16' r='31'/%3E%3Ccircle cx='64' cy='16' r='22'/%3E%3C/g%3E%3C/svg%3E");
+}
+.letrero {
+  position: relative; width: min(400px, 100%);
+  background: var(--indigo); border: 1px solid var(--borde-fuerte); border-top: 8px solid var(--farol);
+  border-radius: var(--r-g); box-shadow: 8px 10px 0 var(--sombra); padding: 46px 28px 24px;
+  transform-origin: 50% -60vh;
+}
+/* Los dos cordeles de los que cuelga */
+.letrero::before, .letrero::after { content: ''; position: absolute; bottom: 100%; margin-bottom: 8px; height: 100vh; width: 2px; background: var(--borde-fuerte); }
+.letrero::before { left: 38px; }
+.letrero::after { right: 38px; }
+.acceso-puerta { overflow: hidden; }
+#guardian { position: absolute; top: -54px; left: 50%; translate: -50% 0; width: 104px; }
+#guardian svg { width: 104px; height: 99px; }
+.letrero h2 { text-align: center; margin-bottom: 4px; }
+.letrero > p { text-align: center; }
+#form-subtitle { color: var(--tenue); font-size: .9rem; margin-bottom: 18px; }
+#auth-form { display: flex; flex-direction: column; gap: 14px; }
+
+#avatar-section { display: grid; grid-template-rows: 1fr; justify-items: center; max-height: 110px; overflow: hidden; transition: max-height .35s ease, opacity .25s, margin .35s; }
+#avatar-section.plegado { max-height: 0; opacity: 0; margin-bottom: -14px; }
+#avatar-drop-zone { position: relative; width: 92px; height: 92px; border-radius: 50%; border: 3px dashed var(--borde-fuerte); background: var(--tinta); display: grid; place-items: center; cursor: pointer; overflow: hidden; transition: border-color .2s, transform .2s; }
+#avatar-drop-zone:hover { border-color: var(--farol); transform: rotate(-4deg) scale(1.04); }
+#avatar-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#avatar-icon { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--tenue); }
+#avatar-icon .ico { width: 26px; height: 26px; }
+#avatar-icon small { font-size: .66rem; font-weight: 800; }
+
+.con-ojo { position: relative; display: block; }
+.con-ojo .entrada { padding-right: 46px; }
+#ver-clave { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; display: grid; place-items: center; background: none; border: 0; border-radius: 8px; color: var(--tenue); cursor: pointer; }
+#ver-clave[aria-pressed='true'] { color: var(--farol); }
+#ver-clave .ico { width: 19px; height: 19px; }
+#auth-error { margin: 0; text-align: center; font-size: .84rem; font-weight: 700; color: var(--sello); background: color-mix(in srgb, var(--sello) 12%, transparent); border: 1px solid color-mix(in srgb, var(--sello) 35%, transparent); border-radius: var(--r); padding: 8px 12px; }
+.acceso-cambio { margin-top: 18px !important; font-size: .9rem; color: var(--tenue); }
+.acceso-cambio button { background: none; border: 0; padding: 0 0 0 4px; font-weight: 800; color: var(--azul); cursor: pointer; }
+.acceso-cambio button:hover { text-decoration: underline; }
+.acceso-pie { font-size: .74rem; color: var(--tenue); text-align: center; }
+
+.acceso-mayus { margin: -6px 0 0; font-size: .8rem; font-weight: 800; color: var(--oro); }
+.acceso-olvido, .acceso-mirar { margin: 10px 0 0; font-size: .78rem; color: var(--tenue); }
+.acceso-mirar a { font-weight: 800; color: var(--farol); }
+.campo .entrada { transition: border-color .2s, box-shadow .2s, translate .2s; }
+.campo .entrada:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--farol) 28%, transparent); border-color: var(--farol); translate: 0 -2px; }
+
+/* ---------- La puerta cobra vida ---------- */
+:root[data-movimiento='si'] .letrero.llega { animation: colgar 1.7s cubic-bezier(.33, .6, .4, 1) backwards; }
+:root[data-movimiento='si'] .letrero.temblar { animation: temblar .25s 2; }
+:root[data-movimiento='si'] #guardian svg { animation: respirar 3s ease-in-out infinite; }
+:root[data-movimiento='si'] .acceso-marca > * { animation: asomar .8s cubic-bezier(.2, .9, .3, 1.2) backwards; }
+:root[data-movimiento='si'] .acceso-marca > :nth-child(2) { animation-delay: .18s; }
+:root[data-movimiento='si'] .acceso-marca > :nth-child(3) { animation-delay: .34s; }
+:root[data-movimiento='si'] .acceso-marca > :nth-child(4) { animation-delay: .5s; }
+:root[data-movimiento='si'] .placas li { animation: asomar .7s cubic-bezier(.2, .9, .3, 1.3) backwards; animation-delay: .75s; }
+:root[data-movimiento='si'] .placas li:nth-child(2) { animation-delay: .9s; }
+:root[data-movimiento='si'] .placas li:nth-child(3) { animation-delay: 1.05s; }
+:root[data-movimiento='si'] .placas .ico { animation: respirar 2.8s ease-in-out infinite; }
+:root[data-movimiento='si'] .placas li:nth-child(2) .ico { animation-delay: -.9s; }
+:root[data-movimiento='si'] .placas li:nth-child(3) .ico { animation-delay: -1.8s; }
+:root[data-movimiento='si'] .acceso-marca h1 span { animation: farolear 3s ease-in-out infinite; }
+@keyframes farolear { 50% { text-shadow: 0 0 22px rgba(255, 160, 102, .95), 0 0 46px rgba(255, 120, 80, .55); } }
+@keyframes colgar {
+  0% { translate: 0 -115%; rotate: 0deg; } 46% { translate: 0 16px; rotate: 2.2deg; } 63% { translate: 0 -5px; rotate: -1.5deg; }
+  78% { translate: 0 0; rotate: .9deg; } 90% { rotate: -.4deg; } 100% { translate: 0 0; rotate: 0deg; }
+}
+
+@media (max-width: 900px) {
+  .acceso { display: block; }
+  .acceso-escena { position: relative; height: auto; min-height: 390px; border-right: 0; border-bottom: 4px solid var(--sello); display: flex; align-items: flex-end; }
+  .acceso-marca { position: static; padding: 70px 20px 22px; max-width: none; }
+  .acceso-marca h1 { font-size: 2.1rem; }
+  #marca svg { width: 46px; height: 46px; margin-bottom: 8px; }
+  .placas { display: none; }
+  #chai3d { left: auto; right: -12px; top: 46px; width: 190px; height: 150px; }
+  .acceso-marca { padding-top: 120px; }
+  .acceso-puerta { padding-top: 76px; }
+}

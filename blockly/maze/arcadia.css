@@ -76,7 +76,6 @@ h1 {
 .blocklyPath { stroke: #24283b !important; }
 .blocklyText {
   fill: #ffffff !important;
-  font-family: 'JetBrains Mono', monospace !important;
 }
 .blocklyNonEditableText > rect { fill: rgba(0, 0, 0, 0.22) !important; }
 .blocklyEditableText > rect { fill: rgba(0, 0, 0, 0.22) !important; }

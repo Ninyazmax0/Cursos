@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-56 -56 112 112">
+<!-- perla: la perla del jardin; centro en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs data-muestra="">
+<radialGradient id="g-luciernaga"><stop offset="0" stop-color="#fff4a8" stop-opacity="0.85"/><stop offset="0.45" stop-color="#ffd96b" stop-opacity="0.28"/><stop offset="1" stop-color="#ffd96b" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="pieza">
+<g class="flota">
+<circle cx="0" cy="0" r="52" fill="url(#g-luciernaga)"/>
+<circle cx="0" cy="0" r="13" fill="#fff6c9"/>
+<circle cx="-3.9" cy="-4.16" r="3.6400000000000006" fill="#fff"/>
+<path d="M-19.5 5.2C-28.6 -18.2 0 -31.2 7.8 -33.800000000000004C-2.6 -23.400000000000002 13 -18.2 20.8 -7.8" fill="none" stroke="#ffb45c" stroke-width="2.500" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

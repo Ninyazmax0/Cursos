@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-316 -316 632 632">
+<!-- sol: sol rayado; centro en (0,0), radio 122 -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.s-oro-luz{stroke:#ffeaab}
+.t-luna{stop-color:#fff7e2}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs data-muestra="">
+<radialGradient id="g-halolun"><stop offset="0.3" class="t-luna" stop-opacity="0.34"/><stop offset="0.6" class="t-luna" stop-opacity="0.1"/><stop offset="1" class="t-luna" stop-opacity="0"/></radialGradient>
+<linearGradient id="g-sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c2" stop-opacity="1"/><stop offset="0.45" stop-color="#ffb04f" stop-opacity="1"/><stop offset="1" stop-color="#e8404b" stop-opacity="1"/></linearGradient>
+</defs>
+<g id="pieza">
+<circle cx="0" cy="0" r="292.8" fill="url(#g-halolun)"/>
+<mask id="local-rayas">
+<circle cx="0" cy="0" r="122" fill="#fff"/>
+<path d="M-122 2.4v2h244v-2zM-122 19.5v3.5h244v-3.5zM-122 36.6v5h244v-5zM-122 53.7v6.5h244v-6.5zM-122 70.8v8h244v-8zM-122 87.8v9.5h244v-9.5zM-122 104.9v11h244v-11z" fill="#000"/>
+</mask>
+<circle cx="0" cy="0" r="122" fill="url(#g-sol)" mask="url(#local-rayas)"/>
+<circle class="s-oro-luz nf" cx="0" cy="0" r="131" stroke-width="1.4" opacity=".5"/>
+</g>
+</svg>

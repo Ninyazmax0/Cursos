@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -13 34 24">
+<!-- emblema: la tetera de la academia; toma el color de quien la pone -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+path{stroke-linecap:round;stroke-linejoin:round}
+svg{color:#f1f2ff}
+</style>
+<g id="pieza">
+<path fill="currentColor" transform="translate(0 0) scale(1)" d="M-7 -3C-6 -6 6 -6 7 -3C9 -1 9 5 4 7H-4C-9 5 -9 -1 -7 -3ZM-8 -2C-13 -3 -13 4 -7 4L-7.500 2.200C-11 2.200 -11 -1 -8 0ZM8 1C11 0 10 -3 13 -5L14 -3.500C12 -2 13 3 8 4.500ZM-1.800 -7.500A1.800 1.800 0 1 0 1.800 -7.500A1.800 1.800 0 1 0 -1.800 -7.500Z"/>
+</g>
+</svg>

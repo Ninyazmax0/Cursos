@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-59 -52 118 56">
+<!-- pagoda-piso: paredes y columnas de un piso (sin ventanas ni tejado); apoya en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-muro{fill:#33274f}
+.f-muro-luz{fill:#4b3a6c}
+.f-muro-sombra{fill:#1b1433}
+.f-torii{fill:#e2474d}
+.f-torii-luz{fill:#ff8570}
+.f-madera{fill:#6a3550}
+.s-oro-sombra{stroke:#9d661b}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-muro" d="M-50 -46v46h100v-46z"/>
+<path class="f-muro-luz" d="M-50 -46v46h30v-46z"/>
+<path class="f-muro-sombra" d="M24 -46v46h26v-46z"/>
+<path class="f-torii" d="M-52.6 -46v46h5.2v-46zM-20.6 -46v46h5.2v-46zM15.4 -46v46h5.2v-46zM47.4 -46v46h5.2v-46z"/>
+<path class="f-torii-luz" d="M-52.6 -46v46h1.6v-46zM-20.6 -46v46h1.6v-46zM15.4 -46v46h1.6v-46zM47.4 -46v46h1.6v-46z"/>
+<path class="f-madera" d="M-55 -48v6h110v-6z"/>
+<path class="s-oro-sombra nf" stroke-width="1" d="M-55 -42h110"/>
+</g>
+</svg>

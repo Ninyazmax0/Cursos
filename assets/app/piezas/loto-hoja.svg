@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-33 -15 66 28">
+<!-- loto-hoja: hoja de loto sola; centro en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-hoja{fill:#1d5a57}
+.s-hoja-luz{stroke:#45ad8c}
+.s-linea{stroke:#090819}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-hoja" d="M0 0L26 -6A30 10 0 1 0 29 2.5Z"/>
+<path class="s-hoja-luz nf" stroke-width="1.1" opacity=".8" d="M0 0l-24 -3M0 0l-17 6M0 0l4 8.5M0 0l21 6M0 0l-6 -8.5"/>
+<path class="s-linea nf" stroke-width="1" opacity=".55" d="M26 -6A30 10 0 1 0 29 2.5"/>
+</g>
+</svg>

@@ -1381,7 +1381,7 @@ if _fn is not None:
 
 __TEST_RESULTS__.append({"label": "Criterio: vaciar deja la cache sin entradas", "ok": _vacia_ok, "detail": _detalle_v})
 
-__TEST_RESULTS__.append({"label": "Restricción: el código recorre una copia de las claves", "ok": "list(" in _fuente, "detail": "Debes copiar las claves antes de borrar"})
+__TEST_RESULTS__.append({"label": "Restricción: el código recorre una copia de las claves", "ok": "list(" in _fuente or academy_has_comprehension(_fuente), "detail": "Debes copiar las claves antes de borrar"})
 
 __TEST_RESULTS__.append({"label": "Restricción: el código usa startswith para la familia", "ok": academy_uses_calls(_fuente, ["startswith"]), "detail": "Debes usar startswith"})
 
@@ -1576,7 +1576,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: un límite negativo también se t
       {
         title: 'Calcular la espera',
         dialogo: `<p>La función de espera es pura y fácil de probar: dado el número de intento, devuelve los segundos que hay que esperar.</p>`,
-        codigo: 'def espera(INTENTO, base=1, tope=60):\n    segundos = base * (2 ** intento)\n    return min(segundos, tope)\n\ndef esperas(intentos, base=1, tope=60):\n    return [espera(i, base, tope) for i in range(intentos)]\n\nprint(esperas(5))',
+        codigo: 'def espera(intento, base=1, tope=60):\n    segundos = base * (2 ** intento)\n    return min(segundos, tope)\n\ndef esperas(intentos, base=1, tope=60):\n    return [espera(i, base, tope) for i in range(intentos)]\n\nprint(esperas(5))',
         tourSteps: [
           { text: 'La espera es la base por dos elevado al intento', line: 2 },
           { text: 'El tope evita esperas eternas', line: 3 },
@@ -1739,7 +1739,7 @@ if callable(_fn):
             and _res3.get("datos") is None
             and _res3.get("origen") == "error"
             and _res3.get("error") == "No se pudo obtener la respuesta"
-            and _log3.count("peticion https://api.ejemplo.com/fallo") == 3
+            and sum(_x.replace("ó", "o") == "peticion https://api.ejemplo.com/fallo" for _x in _log3) == 3
             and "espera 1" in _log3
             and "espera 2" in _log3
         )

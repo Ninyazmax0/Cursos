@@ -1,8 +1,10 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
+const { juntarSiCambio } = require('./scripts/juntar-piezas.cjs');
 
-const PORT = 8080;
+const PORT = Number(process.env.PORT) || 8080;
 const BASE = __dirname;
 
 const MIME = {
@@ -19,9 +21,12 @@ const MIME = {
     '.jpg': 'image/jpeg',
     '.webp': 'image/webp',
     '.svg': 'image/svg+xml',
+    '.glb': 'model/gltf-binary',
     '.ico': 'image/x-icon',
     '.md': 'text/markdown; charset=utf-8',
 };
+
+const COMPRIMIR = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt', '.md', '.py']);
 
 const SECURITY_HEADERS = {
     'X-Content-Type-Options': 'nosniff',
@@ -65,6 +70,11 @@ http.createServer((req, res) => {
         return;
     }
 
+    // Al editar un dibujo de assets/app/piezas basta con recargar la pagina.
+    if (url.endsWith('/js/arte/piezas.js')) {
+        try { juntarSiCambio(); } catch (e) { console.error('No se pudieron juntar las piezas:', e.message); }
+    }
+
     fs.readFile(filePath, (err, data) => {
         if (err) {
             const body = '404 Not Found: ' + url;
@@ -73,7 +83,13 @@ http.createServer((req, res) => {
             return;
         }
         const ext = path.extname(filePath);
-        res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', ...SECURITY_HEADERS });
+        const cabeceras = { 'Content-Type': MIME[ext] || 'application/octet-stream', ...SECURITY_HEADERS };
+        if (COMPRIMIR.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+            cabeceras['Content-Encoding'] = 'gzip';
+            cabeceras.Vary = 'Accept-Encoding';
+            data = zlib.gzipSync(data);
+        }
+        res.writeHead(200, cabeceras);
         res.end(req.method === 'HEAD' ? undefined : data);
     });
 }).listen(PORT, () => {

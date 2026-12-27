@@ -156,6 +156,7 @@ with tempfile.TemporaryDirectory() as tmp:
     res = _fn(base) if callable(_fn) else []
     __TEST_RESULTS__.append({"label": "Criterio: define función listar_con_tamaño", "ok": callable(_fn), "detail": "Debe existir def listar_con_tamaño(carpeta):"})
     __TEST_RESULTS__.append({"label": "Criterio: solo archivos directos, ordenados", "ok": res == [("a.txt", 4), ("b.txt", 11)], "detail": f"Obtenido: {res}"})
+    (Path(tmp) / "vacia").mkdir()
     __TEST_RESULTS__.append({"label": "Caso borde: carpeta vacía", "ok": callable(_fn) and _fn(Path(tmp) / "vacia") == [], "detail": "Debe devolver lista vacía"})
 `
     }
@@ -451,6 +452,7 @@ with tempfile.TemporaryDirectory() as tmp:
     
     __TEST_RESULTS__.append({"label": "Criterio: define función organizar_por_tipo", "ok": callable(_fn), "detail": "Debe existir def organizar_por_tipo(carpeta):"})
     __TEST_RESULTS__.append({"label": "Criterio: mueve y cuenta correctamente", "ok": res.get("txt") == 2 and res.get("jpg") == 1 and res.get("sin_extension") == 1, "detail": f"Obtenido: {res}"})
+    (Path(tmp) / "vacia").mkdir()
     __TEST_RESULTS__.append({"label": "Caso borde: carpeta vacía", "ok": callable(_fn) and _fn(Path(tmp) / "vacia") == {}, "detail": "Debe devolver dict vacío"})
 `
     }
@@ -778,21 +780,26 @@ from datetime import date, timedelta
 
 __TEST_RESULTS__.append({"label": "Criterio: define función dias_hasta_cumple", "ok": callable(_fn), "detail": "Debe existir def dias_hasta_cumple(año_nacimiento, mes, dia):"})
 
-# Test con fecha conocida: si hoy es 2024-06-15
-hoy = date(2024, 6, 15)
-# Cumple 2024-06-20 -> 5 días
-# No podemos mockear date.today() fácilmente, así que probamos lógica:
-# Creamos una versión que acepte fecha de referencia para test
-def _test_dias_hasta(ref, año_nac, mes, dia):
-    cumple_año = ref.year
-    cumple = date(cumple_año, mes, dia)
-    if cumple < ref:
-        cumple = date(cumple_año + 1, mes, dia)
-    return (cumple - ref).days
+# Fechas relativas a hoy: la prueba vale cualquier día del año.
+def _cercana(dias):
+    f = date.today() + timedelta(days=dias)
+    return f + timedelta(days=1) if (f.month, f.day) == (2, 29) else f
 
-__TEST_RESULTS__.append({"label": "Criterio: cumple futuro este año", "ok": _test_dias_hasta(date(2024,6,15), 1990, 6, 20) == 5, "detail": "5 días hasta 20 jun"})
-__TEST_RESULTS__.append({"label": "Criterio: cumple ya pasado -> siguiente año", "ok": _test_dias_hasta(date(2024,6,15), 1990, 5, 1) == 321, "detail": "Hasta 1 mayo 2025"})
-__TEST_RESULTS__.append({"label": "Caso borde: hoy es cumpleaños", "ok": _test_dias_hasta(date(2024,6,15), 1990, 6, 15) == 0, "detail": "0 días si hoy es cumple"})
+def _esperado(f):
+    hoy = date.today()
+    cumple = date(hoy.year, f.month, f.day)
+    if cumple < hoy:
+        cumple = date(hoy.year + 1, f.month, f.day)
+    return (cumple - hoy).days
+
+for _etiqueta, _dias in [("Criterio: un cumpleaños dentro de pocos días", 5), ("Criterio: si ya pasó, cuenta hasta el del año que viene", -40), ("Caso borde: hoy es el cumpleaños", 0)]:
+    _f = _cercana(_dias)
+    try:
+        _dio = _fn(1990, _f.month, _f.day)
+        _ok, _det = _dio == _esperado(_f), f"Para {_f.day}/{_f.month} devolvió {_dio}, se esperaba {_esperado(_f)}"
+    except Exception as _e:
+        _ok, _det = False, f"{type(_e).__name__}: {_e}"
+    __TEST_RESULTS__.append({"label": _etiqueta, "ok": _ok, "detail": _det})
 `
     }
   },
@@ -845,16 +852,16 @@ from datetime import date, timedelta
 
 __TEST_RESULTS__.append({"label": "Criterio: define función calcular_vencimiento", "ok": callable(_fn), "detail": "Debe existir def calcular_vencimiento(fecha_inicio, dias_plazo, dias_alerta=3):"})
 
-# Usamos fecha fija para test determinista
-inicio = date(2024, 1, 1)
+# Desde hoy, para que los días restantes no dependan del año en que se pruebe
+inicio = date.today()
 res = _fn(inicio, 10, 3) if callable(_fn) else {}
 
-__TEST_RESULTS__.append({"label": "Criterio: vencimiento correcto", "ok": res.get("vencimiento") == date(2024, 1, 11), "detail": f"Vencimiento: {res.get('vencimiento')}"})
-__TEST_RESULTS__.append({"label": "Criterio: días restantes desde hoy (mock)", "ok": "dias_restantes" in res, "detail": "Debe incluir dias_restantes"})
+__TEST_RESULTS__.append({"label": "Criterio: vencimiento correcto", "ok": res.get("vencimiento") == inicio + timedelta(days=10), "detail": f"Vencimiento: {res.get('vencimiento')}"})
+__TEST_RESULTS__.append({"label": "Criterio: días restantes contados desde hoy", "ok": res.get("dias_restantes") == 10, "detail": "Debe incluir dias_restantes"})
 __TEST_RESULTS__.append({"label": "Criterio: alerta True si <= dias_alerta", "ok": res.get("alerta") == False, "detail": f"Alerta: {res.get('alerta')} (esperado False con 10 días)"})
 
 # Test alerta True
-res2 = _fn(date(2024, 1, 1), 2, 3) if callable(_fn) else {}
+res2 = _fn(date.today(), 2, 3) if callable(_fn) else {}
 __TEST_RESULTS__.append({"label": "Caso borde: alerta True", "ok": res2.get("alerta") == True, "detail": f"Con 2 días y alerta 3 -> True, obtenido: {res2.get('alerta')}"})
 `
     }
@@ -975,6 +982,7 @@ with tempfile.TemporaryDirectory() as tmp:
     res = _fn(base) if callable(_fn) else []
     __TEST_RESULTS__.append({"label": "Criterio: define función archivos_este_mes", "ok": callable(_fn), "detail": "Debe existir def archivos_este_mes(carpeta):"})
     __TEST_RESULTS__.append({"label": "Criterio: solo archivos de este mes", "ok": "reciente.txt" in res and "viejo.txt" not in res, "detail": f"Obtenido: {res}"})
+    (Path(tmp) / "vacia").mkdir()
     __TEST_RESULTS__.append({"label": "Caso borde: carpeta vacía", "ok": callable(_fn) and _fn(Path(tmp) / "vacia") == [], "detail": "Debe devolver lista vacía"})
 `
     }

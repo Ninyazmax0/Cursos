@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-43 -30 81 38">
+<!-- gato: gato dormido; apoya en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<g transform="translate(0 0) scale(1)">
+<path d="M-26 0C-30-18-14-27 4-25C22-24 32-12 28 0Z" fill="#f2a65a" stroke="#3a1a1a" stroke-width="1.600"/>
+<path d="M-2-25C2-18 2-12-1-8M10-23C14-16 13-11 11-7M-14-23C-11-18-11-13-13-10" fill="none" stroke="#b9602a" stroke-width="3" stroke-linecap="round"/>
+<path d="M26-4C38-4 36 6 22 4C10 2-6 6-18 2C-14-4 0-2 14-3Z" fill="#f2a65a" stroke="#3a1a1a" stroke-width="1.600"/>
+<path d="M-32-10L-33-26L-24-20C-20-22-15-22-12-19L-4-23L-7-9C-7-2-13 0-19 0C-27 0-32-3-32-10Z" fill="#f7b76e" stroke="#3a1a1a" stroke-width="1.600" stroke-linejoin="round"/>
+<path d="M-27-10q3 3 6 0M-17-10q3 3 6 0M-19-5l1 1.500 1-1.500" fill="none" stroke="#3a1a1a" stroke-width="1.300" stroke-linecap="round"/>
+<path d="M-30-7l-9-2M-30-5l-9 2M-9-7l9-2M-9-5l9 2" stroke="#ffe9c8" stroke-width=".8" fill="none"/>
+</g>
+</g>
+</svg>

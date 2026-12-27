@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-33 -35 66 48">
+<!-- loto: hoja con flor; centro en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-hoja{fill:#1d5a57}
+.s-hoja-luz{stroke:#45ad8c}
+.s-linea{stroke:#090819}
+.f-flor2{fill:#f58bbb}
+.f-flor1{fill:#ffd3e6}
+.s-flor3{stroke:#a9428a}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<use href="loto-hoja.svg#pieza"/>
+<path class="f-flor2" d="M-4 -3Q-18.3 -2.6 -25.3 -11.8Q-13.8 -13.3 -4 -3ZM-4 -3Q-17 -8.8 -19.3 -20.2Q-8.3 -16.6 -4 -3ZM-4 -3Q0.2 -16.6 11.2 -20.3Q9 -8.9 -4 -3ZM-4 -3Q5.7 -13.4 17.2 -12Q10.3 -2.7 -4 -3Z">
+</path>
+<path class="f-flor1" d="M-4 -3Q-16.1 -13.6 -15.3 -26.4Q-4.8 -19.1 -4 -3ZM-4 -3Q-3.2 -19.1 7.3 -26.4Q8.1 -13.6 -4 -3Z">
+</path>
+<path class="f-flor2" d="M-4 -3Q-9.8 -19.4 -4 -31Q1.8 -19.4 -4 -3Z">
+</path>
+<path class="s-flor3 nf" stroke-width="1" d="M-4 -3L-18.8 -9.1M-4 -3L-10.9 -17.4M-4 -3L-4 -19M-4 -3L3 -17.4M-4 -3L10.7 -9.2">
+</path>
+</g>
+</svg>

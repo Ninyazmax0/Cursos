@@ -31,7 +31,7 @@ export const TRACK_D_LEVELS = [
     challenge: {
       title: 'Tu primer módulo',
       prompt: 'Crea un módulo llamado `formatters` con una función `saludar(nombre)` que devuelva el texto `Hola, {nombre}!`. Importa el módulo completo y muestra el resultado de `saludar("Mundo")` usando el prefijo del módulo.',
-      starter: '# Crea el modulo formatters.py con la funcion saludar\n# y despues importalo aqui\n\nprint(saludar("Mundo"))\n',
+      starter: 'import sys, types\n\n# 1. Completa la función.\ndef saludar(nombre):\n    pass\n\n# 2. Aquí no hay carpetas: el módulo se arma en memoria. Esto ya está hecho.\nformatters = types.ModuleType("formatters")\nformatters.saludar = saludar\nsys.modules["formatters"] = formatters\n\n# 3. Importa el módulo completo y muestra saludar("Mundo") usando su prefijo.\n',
       hints: [
         'Un módulo se importa con `import nombre_modulo` y se usa con `nombre_modulo.funcion()`.',
         'La función debe devolver una cadena: `return f"Hola, {nombre}!"`.',
@@ -127,7 +127,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: saludar funciona con otro nombre"
     challenge: {
       title: 'Un módulo con API clara',
       prompt: 'Crea un módulo `textos` con la API pública `contar_palabras(texto)` y `es_vacio(texto)`, y una función interna `_normalizar(texto)` que quite espacios y baje a minúsculas. `contar_palabras` debe devolver 0 cuando el texto no tiene palabras. Importa el módulo y comprueba con `textos.contar_palabras("Hola mundo")` que devuelve 2.',
-      starter: '# Crea textos.py con _normalizar, contar_palabras y es_vacio\n\nimport textos\n\nprint(textos.contar_palabras("Hola mundo"))\n',
+      starter: 'import sys, types\n\n# 1. Completa las tres funciones (ahora no hacen nada).\ndef _normalizar(texto):\n    pass\n\ndef contar_palabras(texto):\n    pass\n\ndef es_vacio(texto):\n    pass\n\n# 2. Aquí no hay carpetas: el módulo "textos" se arma en memoria. Esto ya está hecho.\nmodulo = types.ModuleType("textos")\nmodulo._normalizar = _normalizar\nmodulo.contar_palabras = contar_palabras\nmodulo.es_vacio = es_vacio\nsys.modules["textos"] = modulo\n\nimport textos\nprint(textos.contar_palabras("Hola mundo"))\n',
       hints: [
         'Empieza con `_normalizar(texto)` que devuelva `texto.strip().lower()`.',
         'Si el texto normalizado queda vacío, `contar_palabras` devuelve 0 sin llamar a split.',
@@ -206,7 +206,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: es_vacio de '' es True y de 'x' e
     challenge: {
       title: 'Un paquete con dos módulos',
       prompt: 'Simula un paquete `tienda` con dos módulos: `productos` (con `catalogo()` que devuelve una lista de nombres) y `precios` (con `precio_de(nombre)` que devuelve un número). Importa ambos con `from tienda import productos, precios` y comprueba que el catálogo tiene 3 elementos y que `precios.precio_de("pan")` devuelve 2.5.',
-      starter: '# Simula el paquete tienda con los modulos productos y precios\n\nfrom tienda import productos, precios\n\nprint(len(productos.catalogo()))\nprint(precios.precio_de("pan"))\n',
+      starter: 'import sys, types\n\n# 1. Completa las dos funciones.\ndef catalogo():\n    pass  # una lista con 3 nombres\n\ndef precio_de(nombre):\n    pass  # "pan" cuesta 2.5\n\n# 2. Aquí no hay carpetas: el paquete se arma en memoria. Esto ya está hecho.\ntienda = types.ModuleType("tienda")\nsys.modules["tienda"] = tienda\n\ntienda.productos = types.ModuleType("tienda.productos")\ntienda.productos.catalogo = catalogo\nsys.modules["tienda.productos"] = tienda.productos\n\ntienda.precios = types.ModuleType("tienda.precios")\ntienda.precios.precio_de = precio_de\nsys.modules["tienda.precios"] = tienda.precios\n\nfrom tienda import productos, precios\nprint(productos.catalogo())\nprint(precios.precio_de("pan"))\n',
       hints: [
         'Crea el paquete con types.ModuleType y registra cada módulo en sys.modules bajo su nombre completo.',
         'El nombre completo de un módulo dentro de un paquete es "tienda.productos".',
@@ -289,7 +289,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: el catálogo no puede ser None", 
     challenge: {
       title: 'Import relativo dentro de un paquete',
       prompt: 'Simula un paquete `app` con un módulo `base` que expone `saludo_base()` y un módulo `servicio` que usa un import relativo `from .base import saludo_base` para definir `saludo_completo()` que devuelve `"app: " + saludo_base()`. Simula también el paquete `herramientas` en la raíz con `formato()` que devuelve `"formato"`, e importalo de forma absoluta. Imprime ambos resultados.',
-      starter: '# Simula el paquete app con base y servicio, y el paquete herramientas\n\nprint(servicio.saludo_completo())\nprint(herramientas.formato())\n',
+      starter: 'from pathlib import Path\nimport sys\n\n# Creamos los archivos de verdad, en la memoria del navegador.\nPath("app").mkdir(exist_ok=True)\nPath("app/__init__.py").write_text("")\nPath("app/base.py").write_text(\'\'\'\ndef saludo_base():\n    return "base"\n\'\'\')\n\n# 1. Este es app/servicio.py. Trae saludo_base con un import RELATIVO\n#    y haz que saludo_completo() devuelva "app: " + saludo_base()\nPath("app/servicio.py").write_text(\'\'\'\ndef saludo_completo():\n    pass\n\'\'\')\n\n# 2. Este es herramientas.py, en la raíz: formato() debe devolver "formato"\nPath("herramientas.py").write_text(\'\'\'\ndef formato():\n    pass\n\'\'\')\n\nsys.path.insert(0, ".")\nfrom app import servicio\nimport herramientas\n\nprint(servicio.saludo_completo())\nprint(herramientas.formato())\n',
       hints: [
         'Registra en sys.modules: "app", "app.base", "app.servicio", "herramientas".',
         'El paquete "app" debe tener el atributo "base" y "servicio" para que los imports funcionen.',
@@ -364,7 +364,7 @@ __TEST_RESULTS__.append({"label": "Restricción: el código usa un import relati
     challenge: {
       title: 'Un módulo con entrada propia',
       prompt: 'Crea una función `doblar(n)` que devuelva `n * 2` y un bloque `if __name__ == "__main__":` que imprima `doblar(21)`. La función debe existir siempre, pero la impresión solo debe ocurrir cuando el archivo se ejecuta como programa.',
-      starter: 'def doblar(n):\n    return n * 2\n\n\nif __name__ == "__main__":\n    print(doblar(21))\n',
+      starter: '# 1. Completa doblar para que devuelva el doble.\ndef doblar(n):\n    pass\n\n# 2. Imprime doblar(21) SOLO cuando este archivo sea el programa principal.\n',
       hints: [
         'La comparación exacta es `if __name__ == "__main__":`.',
         'La función va fuera del bloque; solo la llamada dentro.',
@@ -1051,7 +1051,7 @@ __TEST_RESULTS__.append({"label": "Restricción: el código comprueba la entrada
 
 __TEST_RESULTS__.append({"label": "Restricción: no se permite eval ni exec", "ok": len(academy_banned_calls(_fuente, ["eval", "exec"])) == 0, "detail": "El programa debe ser código Python de verdad"})
 
-__TEST_RESULTS__.append({"label": "Caso borde: un solo argumento produce 'Procesados 1 elementos'", "ok": callable(_fn) and (lambda: (_s, _e) is None)() is False, "detail": "El recuento debe ser el número de elementos de argv"})
+__TEST_RESULTS__.append({"label": "Caso borde: un solo argumento produce 'Procesados 1 elementos'", "ok": callable(_fn) and (lambda _s, _e: (_fn(["a"], _s, _e), _s)[1])([], []) == ["Procesados 1 elementos"], "detail": "El recuento debe ser el número de elementos de argv"})
 `
     }
   },
@@ -1214,7 +1214,7 @@ if callable(_fn):
 
 __TEST_RESULTS__.append({"label": "Criterio: con email sin arroba añade el mensaje del email", "ok": _email_ok, "detail": _detalle_m})
 
-__TEST_RESULTS__.append({"label": "Restricción: el código acumula los errores en una lista", "ok": academy_has_loop(_fuente, "validar") or academy_uses_calls(_fuente, ["append"]), "detail": "Debes acumular los mensajes con append"})
+__TEST_RESULTS__.append({"label": "Restricción: el código acumula los errores en una lista", "ok": academy_uses_calls(_fuente, ["append"]), "detail": "Debes acumular los mensajes con append"})
 
 __TEST_RESULTS__.append({"label": "Restricción: no se permite eval ni exec", "ok": len(academy_banned_calls(_fuente, ["eval", "exec"])) == 0, "detail": "El validador debe ser código Python de verdad"})
 
@@ -1389,7 +1389,7 @@ if callable(_fn):
 
 __TEST_RESULTS__.append({"label": "Criterio: un límite menor que 1 queda en 1", "ok": _limite_ok, "detail": _detalle_l})
 
-__TEST_RESULTS__.append({"label": "Restricción: el código copia el diccionario antes de modificarlo", "ok": academy_uses_calls(_fuente, ["dict"]) or academy_uses_calls(_fuente, ["copy"]), "detail": "Debes hacer una copia del diccionario recibido"})
+__TEST_RESULTS__.append({"label": "Restricción: el código copia el diccionario antes de modificarlo", "ok": academy_uses_calls(_fuente, ["dict", "copy", "update"]) or "**" in _fuente, "detail": "Debes hacer una copia del diccionario recibido"})
 
 __TEST_RESULTS__.append({"label": "Restricción: el código comprueba el límite con if", "ok": academy_function_has_if(_fuente, "aplicar"), "detail": "Debe haber un if dentro de aplicar"})
 
@@ -1611,7 +1611,7 @@ __TEST_RESULTS__.append({"label": "Caso borde: escribir_log con lista vacía cre
     challenge: {
       title: 'Documentar y ejecutar el ejemplo',
       prompt: 'Escribe una función `area_rectangulo(base, altura)` con una docstring que contenga un ejemplo ejecutable de doctest: la línea `>>> area_rectangulo(3, 4)` seguida de `12`. La función debe devolver `base * altura` como número. El ejemplo debe ser ejecutable con `doctest.testmod()` sin que falle.',
-      starter: 'def area_rectangulo(base, altura):\n    """Calcula el area de un rectangulo.\n\n    >>> area_rectangulo(3, 4)\n    12\n    """\n    return base * altura\n',
+      starter: 'def area_rectangulo(base, altura):\n    """Calcula el área a partir de base y altura.\n\n    (escribe aquí un ejemplo de doctest: una línea que empiece con >>>\n    y debajo el resultado que esperas)\n    """\n    pass\n\n# Importa doctest y ejecuta doctest.testmod()\n',
       hints: [
         'La docstring va como la primera sentencia de la función.',
         'El formato del ejemplo es una línea con >>> y la llamada, y la línea siguiente con el resultado esperado.',

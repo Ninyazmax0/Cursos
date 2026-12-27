@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piezas de la academia</title>
+<link rel="icon" type="image/svg+xml" href="assets/app/piezas/emblema.svg">
+<style>
+  body{margin:0;padding:24px;background:#15161f;color:#c8cbe8;font:15px/1.5 system-ui,sans-serif}
+  h1{margin:0 0 4px;font-size:24px}
+  p{margin:0 0 20px;color:#9aa0c3;max-width:70ch}
+  ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0;margin:0;list-style:none}
+  li{border:1px solid #32354d;border-radius:12px;overflow:hidden;background:#1d1f2e}
+  /* cuadricula: lo que se ve a cuadros es fondo transparente */
+  a{display:block;height:170px;padding:10px;background:repeating-conic-gradient(#3b3f5c 0 25%,#44496a 0 50%) 0 0/20px 20px}
+  object{width:100%;height:100%;pointer-events:none}
+  div{padding:8px 12px}
+  b{display:block;color:#ffeaab;font-family:ui-monospace,monospace;font-size:13px}
+  span{display:block;font-size:13px;color:#9aa0c3}
+</style>
+</head>
+<body>
+<h1>Piezas sueltas</h1>
+<p>Cada dibujo es un archivo en <code>assets/app/piezas/</code>. Al cambiar uno, cambia en todas las escenas
+donde aparece. Lo que se ve a cuadros es transparente. Toca una pieza para abrirla sola.</p>
+<ul id="lista"></ul>
+<script type="module">
+  import { NOTAS } from './assets/app/js/arte/piezas.js';
+  const lista = document.getElementById('lista');
+  for (const [nombre, nota] of Object.entries(NOTAS)) {
+    const ruta = `assets/app/piezas/${nombre}.svg`;
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="${ruta}" target="_blank"><object type="image/svg+xml" data="${ruta}" aria-label="${nombre}"></object></a><div><b></b><span></span></div>`;
+    li.querySelector('b').textContent = `${nombre}.svg`;
+    li.querySelector('span').textContent = nota;
+    lista.append(li);
+  }
+</script>
+</body>
+</html>

@@ -88,8 +88,14 @@ def academy_function_has_if(source, name):
     for node in _academy_walk(source):
         if isinstance(node, (_academy_ast.FunctionDef, _academy_ast.AsyncFunctionDef)) and node.name == name:
             for child in _academy_ast.walk(node):
-                if isinstance(child, _academy_ast.If):
+                if isinstance(child, (_academy_ast.If, _academy_ast.IfExp)) or (isinstance(child, _academy_ast.comprehension) and child.ifs):
                     return True
+    return False
+
+def academy_function_has_raise(source, name):
+    for node in _academy_walk(source):
+        if isinstance(node, (_academy_ast.FunctionDef, _academy_ast.AsyncFunctionDef)) and node.name == name:
+            return any(isinstance(child, _academy_ast.Raise) for child in _academy_ast.walk(node))
     return False
 
 def academy_function_has_try(source, name):
@@ -112,7 +118,7 @@ def academy_function_has_loop(source, name):
     for node in _academy_walk(source):
         if isinstance(node, (_academy_ast.FunctionDef, _academy_ast.AsyncFunctionDef)) and node.name == name:
             for child in _academy_ast.walk(node):
-                if isinstance(child, (_academy_ast.For, _academy_ast.While)):
+                if isinstance(child, (_academy_ast.For, _academy_ast.While, _academy_ast.comprehension)):
                     return True
     return False
 
@@ -154,14 +160,16 @@ def academy_uses_calls(source, names):
     return len(academy_banned_calls(source, names)) > 0
 
 def academy_imports(source, modules):
-    wanted = set(modules)
+    wanted = list(modules)
+    def coincide(nombre):
+        return any(nombre == w or nombre.startswith(w + ".") for w in wanted)
     for node in _academy_walk(source):
         if isinstance(node, _academy_ast.Import):
             for alias in node.names:
-                if alias.name.split(".")[0] in wanted:
+                if coincide(alias.name):
                     return True
-        elif isinstance(node, _academy_ast.ImportFrom):
-            if node.module and node.module.split(".")[0] in wanted:
+        elif isinstance(node, _academy_ast.ImportFrom) and node.module:
+            if coincide(node.module) or any(coincide(node.module + "." + a.name) for a in node.names):
                 return True
     return False
 
@@ -256,6 +264,7 @@ _ACADEMY_HELPERS = {
     "academy_defines_function": academy_defines_function,
     "academy_function_info": academy_function_info,
     "academy_function_has_if": academy_function_has_if,
+    "academy_function_has_raise": academy_function_has_raise,
     "academy_function_has_try": academy_function_has_try,
     "academy_function_has_return": academy_function_has_return,
     "academy_function_has_loop": academy_function_has_loop,

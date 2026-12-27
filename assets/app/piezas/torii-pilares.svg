@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-63 -119 126 124">
+<!-- torii-pilares: los dos pilares y la viga baja; apoya en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-torii{fill:#e2474d}
+.f-torii-sombra{fill:#8c2240}
+.s-torii-luz{stroke:#ff8570}
+.f-teja-sombra{fill:#0f102c}
+.s-oro-sombra{stroke:#9d661b}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-torii" d="M-51.1 0L-37.1 0L-33.4 -114L-45.5 -114Z">
+</path>
+<path class="f-torii-sombra" d="M-42.7 0L-37.1 0L-33.4 -114L-38 -114Z">
+</path>
+<path class="s-torii-luz nf" stroke-width="1.8" d="M-47.9 -14L-42.9 -112">
+</path>
+<path class="f-teja-sombra" d="M-54.1 0L-34.1 0L-35.6 -16L-52.6 -16Z">
+</path>
+<path class="s-oro-sombra nf" stroke-width="2" d="M-53.1 -16h18">
+</path>
+<path class="f-torii" d="M37.1 0L51.1 0L45.5 -114L33.4 -114Z">
+</path>
+<path class="f-torii-sombra" d="M45.5 0L51.1 0L45.5 -114L40.8 -114Z">
+</path>
+<path class="s-torii-luz nf" stroke-width="1.8" d="M40.2 -14L35.9 -112">
+</path>
+<path class="f-teja-sombra" d="M34.1 0L54.1 0L52.6 -16L35.6 -16Z">
+</path>
+<path class="s-oro-sombra nf" stroke-width="2" d="M35.1 -16h18">
+</path>
+<path class="f-torii" d="M-58 -88.2v9h116v-9z">
+</path>
+<path class="s-torii-luz nf" stroke-width="1.4" d="M-58 -87.2h116">
+</path>
+<path class="f-teja-sombra" d="M-49.9 -90.2v13h5v-13zM44.9 -90.2v13h5v-13z">
+</path>
+</g>
+</svg>

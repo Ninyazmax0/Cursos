@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-108 -48 216 64">
+<!-- tejado: alero en y=0, centrado en x=0, 200 de ancho -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-linea{fill:#090819}
+.f-madera{fill:#6a3550}
+.f-teja{fill:#23265a}
+.f-teja-sombra{fill:#0f102c}
+.s-teja-sombra{stroke:#0f102c}
+.s-teja-luz{stroke:#4f569f}
+.f-teja-luz{fill:#4f569f}
+.s-oro-sombra{stroke:#9d661b}
+.s-linea{stroke:#090819}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-linea" opacity=".55" d="M-68 0v8h136v-8z"/>
+<path class="f-madera" d="M-62.4 2.8v5.2h4.8v-5.2zM-47.4 2.8v5.2h4.8v-5.2zM-32.4 2.8v5.2h4.8v-5.2zM-17.4 2.8v5.2h4.8v-5.2zM-2.4 2.8v5.2h4.8v-5.2zM12.6 2.8v5.2h4.8v-5.2zM27.6 2.8v5.2h4.8v-5.2zM42.6 2.8v5.2h4.8v-5.2zM57.6 2.8v5.2h4.8v-5.2z"/>
+<path class="f-teja" d="M-100 -13.6Q-76 2 -48 0L48 0Q76 2 100 -13.6Q58 -16.8 50 -40L-50 -40Q-58 -16.8 -100 -13.6Z"/>
+<path class="f-teja-sombra" opacity=".42" d="M10 -40L50 -40Q58 -16.8 100 -13.6Q76 2 48 0L28 0Z"/>
+<path class="s-teja-sombra nf" stroke-width="2.4" d="M-47 -38Q-58 -16 -90 -9.9M-39.2 -38Q-48.3 -16 -75 -4.7M-31.3 -38Q-38.7 -16 -60 -1.7M-23.5 -38Q-29 -16 -45 -1M-15.7 -38Q-19.3 -16 -30 -1M-7.8 -38Q-9.7 -16 -15 -1M0 -38Q0 -16 0 -1M7.8 -38Q9.7 -16 15 -1M15.7 -38Q19.3 -16 30 -1M23.5 -38Q29 -16 45 -1M31.3 -38Q38.7 -16 60 -1.7M39.2 -38Q48.3 -16 75 -4.7M47 -38Q58 -16 90 -9.9"/>
+<path class="s-teja-luz nf" stroke-width="1" opacity=".85" d="M-44.6 -38Q-55 -16 -86.8 -9.9M-36.8 -38Q-45.3 -16 -71.8 -4.7M-28.9 -38Q-35.7 -16 -56.8 -1.7M-21.1 -38Q-26 -16 -41.8 -1M-13.3 -38Q-16.3 -16 -26.8 -1M-5.4 -38Q-6.7 -16 -11.8 -1M2.4 -38Q3 -16 3.2 -1M10.2 -38Q12.7 -16 18.2 -1M18.1 -38Q22.3 -16 33.2 -1M25.9 -38Q32 -16 48.2 -1M33.7 -38Q41.7 -16 63.2 -1.7M41.6 -38Q51.3 -16 78.2 -4.7M49.4 -38Q61 -16 93.2 -9.9"/>
+<path class="s-teja-sombra nf" stroke-width="4.4" d="M-100 -13.6Q-76 2 -48 0L48 0Q76 2 100 -13.6"/>
+<path class="f-teja-luz" d="M-92.5 -8.9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM-77.5 -3.7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM-62.5 -0.7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM-47.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM-32.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM-17.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM12.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM27.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM42.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM57.5 -0.7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM72.5 -3.7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM87.5 -8.9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"/>
+<path class="s-oro-sombra nf" stroke-width="1.2" d="M-100 -13.6Q-76 2 -48 0L48 0Q76 2 100 -13.6" transform="translate(0 3.4)"/>
+<path class="s-linea nf" stroke-width="1.6" d="M-100 -13.6Q-76 2 -48 0L48 0Q76 2 100 -13.6Q58 -16.8 50 -40L-50 -40Q-58 -16.8 -100 -13.6Z"/>
+</g>
+</svg>

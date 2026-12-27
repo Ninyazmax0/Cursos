@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-37 -26 74 35">
+<!-- letrero-418: cartel de la casa de te; el borde de arriba de la pared en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-madera{fill:#6a3550}
+.s-oro{stroke:#f2c35c}
+.f-oro-luz{fill:#ffeaab}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-madera" d="M-33 -22v27h66v-27z"/>
+<path class="s-oro nf" stroke-width="2" d="M-29 -18.5v20h58v-20z"/>
+<text class="f-oro-luz" x="0" y="-3.5" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-weight="800" font-size="15">418</text>
+</g>
+</svg>

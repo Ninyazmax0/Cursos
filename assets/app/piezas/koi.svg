@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -27 114 53">
+<!-- koi: pez; mira a la derecha, centro en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<g transform="translate(0 0) rotate(0) scale(1)">
+<g>
+<path d="M-30 0C-42-4-48-18-60-16C-52-6-52 6-60 16C-48 18-42 4-30 0Z" style="fill:var(--koi-mancha,#f2603a)" opacity=".85"/>
+<path d="M-32 0L-55-12M-32 0L-52 0M-32 0L-55 12" stroke="#fff" stroke-width="1" opacity=".6" fill="none"/>
+<path d="M8-10C2-22-8-24-16-22C-10-18-6-12-6-10ZM8 10C2 22-8 24-16 22C-10 18-6 12-6 10Z" style="fill:var(--koi-cuerpo,#fff4e8)" opacity=".8" stroke="#3a1a2a" stroke-width=".8"/>
+<path d="M34 0C30-11 14-14 0-11C-14-8-24-3-32 0C-24 3-14 8 0 11C14 14 30 11 34 0Z" style="fill:var(--koi-cuerpo,#fff4e8)"/>
+<path d="M24-9C16-12 8-9 10-2C12 4 22 2 26-2ZM2-10C-8-8-12-2-4 2C4 4 8-4 2-10ZM-10 6C-16 2-22 1-26 2C-20 6-14 8-10 6Z" style="fill:var(--koi-mancha,#f2603a)"/>
+<path d="M-18 0C-6-2 8-2 20 0M-8-6q4 3 0 6M0-7q4 3.500 0 7M8-7q4 3.500 0 7" fill="none" stroke="#7a3a2a" stroke-width=".9" opacity=".55"/>
+<circle cx="25" cy="-5" r="2.600" fill="#14102a"/>
+<circle cx="25" cy="5" r="2.600" fill="#14102a"/>
+<circle cx="26" cy="-6" r=".8" fill="#fff"/>
+<path d="M33-3C40-6 40-12 46-12M33 3C40 6 40 12 46 12" fill="none" stroke="#c98a4a" stroke-width="1.200" stroke-linecap="round"/>
+<path d="M34 0C30-11 14-14 0-11C-14-8-24-3-32 0C-24 3-14 8 0 11C14 14 30 11 34 0Z" fill="none" stroke="#3a1a2a" stroke-width="1.500"/>
+</g>
+</g>
+</g>
+</svg>

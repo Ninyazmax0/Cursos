@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 24 26">
+<!-- ventana-chica: ventanita de dos hojas; esquina en (0,0), 16 x 18 -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-luz-2{fill:#ff8b4d}
+.f-luz{fill:#ffd27a}
+.s-muro-sombra{stroke:#1b1433}
+.s-madera{stroke:#6a3550}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-luz-2" d="M0 0v18h16v-18z"/>
+<path class="f-luz" d="M1.3 10.1a6.7 7.2 0 1 0 13.4 0a6.7 7.2 0 1 0 -13.4 0z"/>
+<path class="s-muro-sombra nf" stroke-width="1" d="M8 0v18M0 9h16"/>
+<path class="s-madera nf" stroke-width="2.2" d="M0 0v18h16v-18z"/>
+</g>
+</svg>

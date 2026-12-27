@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-405 -406 810 498">
+<!-- cueva: la montana de cristal y su cueva; apoya en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-piedra-sombra{fill:#282a54}
+.f-piedra{fill:#4f5388}
+.s-piedra-luz{stroke:#868cc2}
+.s-linea{stroke:#090819}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs data-muestra="">
+<radialGradient id="g-gema"><stop offset="0" stop-color="#ff6f86" stop-opacity="0.6"/><stop offset="0.5" stop-color="#d0244f" stop-opacity="0.2"/><stop offset="1" stop-color="#d0244f" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="pieza">
+<g transform="translate(-1135 -590)">
+<path class="f-piedra-sombra" d="M760 590L812 500L872 478L902 390L968 404L1010 300L1070 318L1118 214L1180 300L1232 282L1270 380L1344 372L1392 470L1466 486L1510 590Z"/>
+<path class="f-piedra" d="M1118 214L1070 318L1096 372L1046 420L1130 330ZM1010 300L968 404L990 450L940 520L1040 380ZM902 390L872 478L896 530L836 590L938 470ZM1232 282L1218 370L1262 420L1240 470L1270 380Z"/>
+<path class="s-piedra-luz nf" stroke-width="2.5" d="M1118 214L1070 318L1096 372M1010 300L968 404L990 450M902 390L872 478L896 530M1232 282L1218 370L1262 420"/>
+<path class="s-linea nf" stroke-width="2.4" d="M760 590L812 500L872 478L902 390L968 404L1010 300L1070 318L1118 214L1180 300L1232 282L1270 380L1344 372L1392 470L1466 486L1510 590"/>
+<path d="M980 590C976 470 1016 412 1100 412C1184 412 1226 470 1222 590Z" fill="#12030f"/>
+<ellipse cx="1100" cy="548" rx="112" ry="104" fill="url(#g-gema-rubi)"/>
+<path class="s-piedra-luz nf" stroke-width="4" d="M980 590C976 470 1016 412 1100 412C1184 412 1226 470 1222 590"/>
+<path class="f-piedra-sombra" d="M1002 462l10 40 8-46 14 26 10-38 16 58 14-62 18 36 14-38 16 60 12-52 16 44 10-28 14 26-12-36-40-24h-60l-44 28Z"/>
+</g>
+</g>
+</svg>

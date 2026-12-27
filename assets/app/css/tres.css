@@ -1,0 +1,82 @@
+/* ==========================================================================
+   2D contra 3D: el duelo de teteras y la tetera en volumen
+   ========================================================================== */
+.duelo { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 380px; border: 2px solid var(--oro); border-radius: 20px; overflow: hidden; isolation: isolate; background: #100d28; box-shadow: 0 0 0 4px var(--fondo), 0 0 0 5px color-mix(in srgb, var(--oro) 55%, transparent), 7px 9px 0 5px var(--sombra); margin: 4px; }
+.duelo-lado { position: relative; min-width: 0; overflow: hidden; }
+
+/* ---------- Lado dibujado ---------- */
+.duelo-lado.plano { margin-right: -18px; clip-path: polygon(0 0, 100% 0, calc(100% - 36px) 100%, 0 100%);
+  background:
+    radial-gradient(circle at 50% 62%, #ffe6a8 0 17%, #ffd27a 17.300% 19%, transparent 19.300%),
+    repeating-conic-gradient(from 4deg at 50% 62%, #d03c55 0 7.500deg, #a9273f 7.500deg 15deg); }
+.duelo-lado.plano::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle, rgba(23, 17, 43, .28) 1.300px, transparent 1.700px) 0 0 / 9px 9px; -webkit-mask-image: linear-gradient(transparent 35%, #000); mask-image: linear-gradient(transparent 35%, #000); }
+.duelo-luchador { position: absolute; z-index: 2; left: 50%; bottom: 66px; width: min(74%, 286px); translate: -50% 0; padding: 0; background: none; border: 0; cursor: pointer; perspective: 900px; }
+.duelo-luchador .chai { display: block; width: 100%; height: auto; filter: drop-shadow(6px 7px 0 rgba(23, 17, 43, .5)); }
+.duelo-luchador.ataca { animation: tajo-salto .8s cubic-bezier(.3, 1.4, .5, 1); }
+.duelo-luchador.gira .chai { animation: de-canto 3.2s ease-in-out; }
+@keyframes tajo-salto { 30% { transform: translateX(-14px) rotate(-9deg); } 55% { transform: translateX(30%) rotate(14deg) scale(1.1); } }
+@keyframes de-canto { to { transform: rotateY(360deg); } }
+.duelo-tajo { position: absolute; z-index: 3; left: 45%; top: 48%; width: 80%; height: 16px; border-radius: 50%; background: linear-gradient(90deg, transparent, #17112b 25%, #17112b 80%, transparent); transform: rotate(-22deg) scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.duelo-lado.plano.lanza .duelo-tajo { animation: tajo .8s ease-out; }
+@keyframes tajo { 30% { transform: rotate(-22deg) scaleX(0); opacity: 1; } 60% { transform: rotate(-22deg) scaleX(1.3); opacity: 1; } 100% { transform: rotate(-22deg) scaleX(1.3); opacity: 0; } }
+.duelo-adorno { position: absolute; left: 14px; top: -2px; animation: mecer 4s ease-in-out infinite; transform-origin: 50% 0; z-index: 1; }
+
+/* ---------- Lado modelado ---------- */
+.duelo-lado.volumen { margin-left: -18px; clip-path: polygon(36px 0, 100% 0, 100% 100%, 0 100%);
+  background:
+    radial-gradient(ellipse 60% 45% at 52% 62%, rgba(125, 160, 255, .42), transparent 70%),
+    radial-gradient(circle 1.200px at 30% 20%, #fff 98%, transparent) 0 0 / 83px 71px,
+    radial-gradient(circle 1px at 70% 60%, rgba(255, 255, 255, .7) 98%, transparent) 0 0 / 127px 97px,
+    linear-gradient(180deg, #131038 0%, #33236b 66%, #100c2a 66.200%, #1b1446 100%); }
+.duelo-piso { position: absolute; left: -45%; right: -45%; bottom: 0; height: 40%; transform-origin: 50% 100%; transform: perspective(230px) rotateX(58deg);
+  background: repeating-linear-gradient(90deg, rgba(125, 207, 255, .5) 0 1.500px, transparent 1.500px 42px), repeating-linear-gradient(0deg, rgba(187, 154, 247, .5) 0 1.500px, transparent 1.500px 34px);
+  -webkit-mask-image: linear-gradient(transparent, #000 60%); mask-image: linear-gradient(transparent, #000 60%); }
+.duelo-sombra { position: absolute; left: 20%; right: 20%; bottom: 17%; height: 11%; border-radius: 50%; background: radial-gradient(closest-side, rgba(5, 3, 16, .75), transparent); }
+.duelo-lienzo { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .5s; }
+.duelo-lienzo:active { cursor: grabbing; }
+.duelo-lado.volumen.lista .duelo-lienzo { opacity: 1; }
+.duelo-lado.volumen.rota::after { content: 'Tu navegador no pudo con las 3D.'; position: absolute; inset: 45% 20px auto; text-align: center; color: #cfd6ff; font-size: .85rem; }
+.duelo-onda { position: absolute; z-index: 1; left: 50%; top: 58%; width: 60px; height: 60px; translate: -50% -50%; border-radius: 50%; border: 5px solid #9fe7ff; opacity: 0; pointer-events: none; }
+.duelo-lado.volumen.lanza .duelo-onda { animation: onda .8s ease-out; }
+@keyframes onda { 0% { opacity: .95; transform: scale(.4); } 100% { opacity: 0; transform: scale(6.5); border-width: 1px; } }
+.duelo-lado.golpe { animation: sacudida .5s linear; }
+@keyframes sacudida { 15%, 55% { translate: -7px 2px; } 35%, 75% { translate: 7px -2px; } }
+
+/* ---------- Comun a los dos ---------- */
+.duelo-marca { position: absolute; z-index: 1; top: 8px; font: italic 900 3.4rem/1 var(--f-titulo); color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, .5); pointer-events: none; }
+.plano .duelo-marca { right: 46px; }
+.volumen .duelo-marca { left: 46px; }
+.duelo-globo { position: absolute; z-index: 4; top: 16px; margin: 0; padding: 8px 13px; max-width: calc(100% - 175px); background: #fdf8ee; color: #17112b; border: 2.500px solid #17112b; border-radius: 16px; font-weight: 800; font-size: .86rem; line-height: 1.3; box-shadow: 4px 5px 0 rgba(10, 6, 28, .4); opacity: 0; transform: translateY(6px) scale(.92); transition: opacity .25s, transform .3s cubic-bezier(.3, 1.6, .5, 1); overflow-wrap: anywhere; }
+.duelo-globo::after { content: ''; position: absolute; bottom: -9px; width: 13px; height: 13px; background: #fdf8ee; border-right: 2.500px solid #17112b; border-bottom: 2.500px solid #17112b; transform: rotate(45deg); }
+.duelo-globo.dice { opacity: 1; transform: none; }
+.plano .duelo-globo { left: 72px; }
+.plano .duelo-globo::after { left: 55%; }
+.volumen .duelo-globo { right: 16px; }
+.volumen .duelo-globo::after { right: 55%; }
+.duelo-nombre { position: absolute; z-index: 3; bottom: 10px; display: flex; flex-direction: column; align-items: center; padding: 3px 14px 4px; background: #17112b; border: 1.500px solid var(--oro); border-radius: 999px; color: #fff; font: 900 .86rem/1.1 var(--f-titulo); white-space: nowrap; }
+.duelo-nombre small { font: 600 .66rem var(--f-codigo); color: #ffd98a; }
+.plano .duelo-nombre { left: calc(50% - 12px); translate: -50% 0; }
+.volumen .duelo-nombre { left: calc(50% + 12px); translate: -50% 0; }
+.duelo-costura { position: absolute; z-index: 5; top: 0; bottom: 0; left: calc(50% - 20px); width: 40px; pointer-events: none; }
+.duelo-costura svg { width: 100%; height: 100%; }
+.duelo-costura path { fill: none; stroke: var(--oro); stroke-width: 4px; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 5px rgba(255, 214, 120, .8)); }
+.duelo-vs { position: absolute; z-index: 6; left: 50%; top: 50%; width: 92px; height: 92px; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 5px 8px rgba(5, 3, 16, .55)); }
+.duelo-vs svg { width: 100%; height: 100%; overflow: visible; }
+.duelo-vs .vs-rayos { transform-origin: 50px 50px; animation: girar 26s linear infinite; }
+
+@media (max-width: 620px) {
+  .duelo { height: 320px; }
+  .duelo-lado.plano { margin-right: -12px; clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%); }
+  .duelo-lado.volumen { margin-left: -12px; clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%); }
+  .duelo-marca { font-size: 2.2rem; }
+  .plano .duelo-marca { right: 28px; }
+  .volumen .duelo-marca { left: 28px; }
+  .duelo-adorno { display: none; }
+  .duelo-globo { top: 50px; max-width: calc(100% - 30px); font-size: .72rem; padding: 6px 8px; }
+  .plano .duelo-globo { left: 8px; }
+  .volumen .duelo-globo { right: 8px; }
+  .duelo-luchador { width: 90%; bottom: 66px; }
+  .duelo-nombre { font-size: .76rem; padding: 2px 9px 3px; }
+  .duelo-nombre small { font-size: .58rem; }
+  .duelo-vs { top: auto; bottom: 2px; translate: -50% 0; width: 52px; height: 52px; }
+}

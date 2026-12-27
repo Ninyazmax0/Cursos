@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-65 -61 130 66">
+<!-- pared: muro liso con sombra; apoya en (0,0), 120 x 56 -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-muro{fill:#33274f}
+.f-muro-sombra{fill:#1b1433}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-muro" d="M-60 -56v56h120v-56z"/>
+<path class="f-muro-sombra" d="M26.4 -56v56h33.6v-56z"/>
+</g>
+</svg>

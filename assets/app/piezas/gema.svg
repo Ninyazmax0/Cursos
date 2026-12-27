@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-67 -67 134 134">
+<!-- gema: gema tallada flotante; centro en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs data-muestra="">
+<radialGradient id="g-gema"><stop offset="0" stop-color="#ff6f86" stop-opacity="0.6"/><stop offset="0.5" stop-color="#d0244f" stop-opacity="0.2"/><stop offset="1" stop-color="#d0244f" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="pieza">
+<g transform="translate(0 0) scale(1)">
+<g>
+<circle r="62" fill="url(#g-gema)"/>
+<path d="M-34-10-18-28-8-12Z" style="fill:var(--gema-2,#d0244f)"/>
+<path d="M-18-28 0-28-8-12Z" style="fill:var(--gema-4,#ffd0d8)"/>
+<path d="M-8-12 0-28 8-12Z" style="fill:var(--gema-3,#ff6f86)"/>
+<path d="M0-28 18-28 8-12Z" style="fill:var(--gema-4,#ffd0d8)"/>
+<path d="M18-28 34-10 8-12Z" style="fill:var(--gema-1,#7a0f35)"/>
+<path d="M-34-10-8-12 0 34Z" style="fill:var(--gema-1,#7a0f35)"/>
+<path d="M-8-12 8-12 0 34Z" style="fill:var(--gema-2,#d0244f)"/>
+<path d="M8-12 34-10 0 34Z" style="fill:var(--gema-3,#ff6f86)"/>
+<path d="M-34-10-18-28-8-12Z" style="fill:var(--gema-3,#ff6f86)"/>
+<path d="M-34-10-18-28H18L34-10 0 34ZM-34-10-8-12H8L34-10M-8-12 0 34 8-12M-18-28-8-12 0-28 8-12 18-28" fill="none" style="stroke:var(--gema-4,#ffd0d8)" stroke-width="1.1" opacity=".8"/>
+<path d="M-34-10-18-28H18L34-10 0 34Z" fill="none" stroke="#14051a" stroke-width="1.8"/>
+<path d="M-14-30Q-12-22-6-20Q-12-18-14-10Q-16-18-22-20Q-16-22-14-30Z" fill="#fff"/>
+</g>
+</g>
+</g>
+</svg>
