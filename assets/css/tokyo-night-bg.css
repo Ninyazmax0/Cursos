@@ -9,8 +9,8 @@
     --tn-base: #1a1b26;
     --tn-deep: #16161e;
 
-    --bg-day: url('/assets/img/fondos/dia-desktop.jpg');
-    --bg-night: url('/assets/img/fondos/noche-desktop.jpg');
+    --bg-day: url('../img/fondos/dia-desktop.jpg');
+    --bg-night: url('../img/fondos/noche-desktop.jpg');
 }
 
 html:not(.dark) {
@@ -20,8 +20,8 @@ html:not(.dark) {
 
 @media (max-width: 768px) {
     :root {
-        --bg-day: url('/assets/img/fondos/dia-mobile.jpg');
-        --bg-night: url('/assets/img/fondos/noche-mobile.jpg');
+        --bg-day: url('../img/fondos/dia-mobile.jpg');
+        --bg-night: url('../img/fondos/noche-mobile.jpg');
     }
 }
 

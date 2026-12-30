@@ -1,7 +1,7 @@
 export function createWorld() {
     const sprites = ['robot', ...[24, 10, 11, 12, 13, 14, 15, 56, 57, 157, 158, 174, 175, 191, 192].map(id => `tile-${id}`)];
-    for (const name of sprites) loadSprite(name, `/assets/img/neurohuerto/${name}.png`);
-    loadSprite('chunk-24', '/assets/img/neurohuerto/chunk-24.png');
+    for (const name of sprites) loadSprite(name, new URL(`../../img/neurohuerto/${name}.png`, import.meta.url).href);
+    loadSprite('chunk-24', new URL('../../img/neurohuerto/chunk-24.png', import.meta.url).href);
 
     const plots = [
         { id: 0, x: 22, y: 24, moisture: 0.24, light: 0.62 },

@@ -15,15 +15,15 @@
     /* Background images - set by background-manager.js
        Por defecto, artwork local Tokyo Night (día y noche).
        background-manager.js sobrescribe estas variables si el usuario elige un fondo propio. */
-    --bg-day: url('/assets/img/fondos/dia-desktop.jpg');
-    --bg-night: url('/assets/img/fondos/noche-desktop.jpg');
+    --bg-day: url('../img/fondos/dia-desktop.jpg');
+    --bg-night: url('../img/fondos/noche-desktop.jpg');
     --bg-fallback: #1a1b26;
 }
 
 @media (max-width: 768px) {
     :root {
-        --bg-day: url('/assets/img/fondos/dia-mobile.jpg');
-        --bg-night: url('/assets/img/fondos/noche-mobile.jpg');
+        --bg-day: url('../img/fondos/dia-mobile.jpg');
+        --bg-night: url('../img/fondos/noche-mobile.jpg');
     }
 }
 

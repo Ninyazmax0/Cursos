@@ -250,9 +250,9 @@ async function initWorld() {
         script.src = src; script.onload = resolve; script.onerror = () => reject(new Error(`No se pudo cargar ${src}`));
         document.head.appendChild(script);
     });
-    await load('/assets/js/vendor/cropbots/map.js');
-    await load('/assets/js/vendor/cropbots/ai.js');
-    await load('/assets/js/vendor/cropbots/draw.js');
+    await load(new URL('../vendor/cropbots/map.js', import.meta.url).href);
+    await load(new URL('../vendor/cropbots/ai.js', import.meta.url).href);
+    await load(new URL('../vendor/cropbots/draw.js', import.meta.url).href);
     world = createWorld();
     network = createNetworkView($('#network'));
     window.nhWorld = world;

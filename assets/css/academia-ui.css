@@ -156,14 +156,14 @@ html.academia-ui .background-night {
 }
 
 html.academia-ui .background-night {
-    background-image: var(--bg-night, url('/assets/img/fondos/noche-desktop.jpg')) !important;
+    background-image: var(--bg-night, url('../img/fondos/noche-desktop.jpg')) !important;
     opacity: 1 !important;
 
     transform: scale(1.03);
 }
 
 html.academia-ui .background-day {
-    background-image: var(--bg-day, url('/assets/img/fondos/dia-desktop.jpg')) !important;
+    background-image: var(--bg-day, url('../img/fondos/dia-desktop.jpg')) !important;
     opacity: 0 !important;
 
 }
@@ -834,7 +834,7 @@ html.academia-ui .welcome-banner {
             rgba(12, 13, 24, 0.1) 72%,
             rgba(12, 13, 24, 0.03) 100%),
         radial-gradient(120% 120% at 84% 18%, rgba(var(--ac-hero-accent-2), 0.18), transparent 56%),
-        url('/assets/img/fondos/banner-noche.jpg') right center / cover no-repeat !important;
+        url('../img/fondos/banner-noche.jpg') right center / cover no-repeat !important;
     box-shadow:
         0 34px 90px rgba(0, 0, 0, 0.42),
         inset 0 1px 0 rgba(255, 255, 255, 0.06),
@@ -1804,7 +1804,7 @@ html.academia-ui.ac-page-ready .content-box {
                 rgba(9, 10, 19, 0.42) 32%,
                 rgba(9, 10, 19, 0.88) 64%,
                 rgba(9, 10, 19, 0.97) 100%),
-            url('/assets/img/fondos/banner-noche.jpg') 62% center / cover no-repeat !important;
+            url('../img/fondos/banner-noche.jpg') 62% center / cover no-repeat !important;
     }
 
     html.academia-ui .welcome-content {
@@ -1955,7 +1955,7 @@ html.academia-ui:not(.dark) .content-box {
 html.academia-ui:not(.dark) .welcome-banner {
     background:
         linear-gradient(90deg, rgba(248, 250, 255, 0.96) 0%, rgba(248, 250, 255, 0.78) 34%, rgba(248, 250, 255, 0.22) 68%, rgba(248, 250, 255, 0.04) 100%),
-        url('/assets/img/fondos/banner-noche.jpg') right center / cover no-repeat !important;
+        url('../img/fondos/banner-noche.jpg') right center / cover no-repeat !important;
 }
 
 html.academia-ui:not(.dark) .welcome-content h2 {
