@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Status Code 418 · Academia</title>
+  <meta name="description" content="Academia de programación para entender el código, también el que escribe la IA.">
+  <meta name="theme-color" content="#11121a">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700;800&family=Shippori+Mincho+B1:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app/css/base.css">
+  <link rel="stylesheet" href="assets/app/css/vistas.css">
+  <link rel="stylesheet" href="assets/app/css/salas.css">
+  <link rel="stylesheet" href="assets/app/css/arte.css">
+  <link rel="stylesheet" href="assets/app/css/tres.css">
+  <link rel="stylesheet" href="assets/app/css/esqueleto.css">
+  <link rel="stylesheet" href="assets/app/css/movimiento.css">
+  <link rel="stylesheet" href="assets/app/css/entender.css">
+  <script>
+    // Tema, movimiento y puertas antes de pintar, para que no parpadee.
+    try {
+      var d = document.documentElement.dataset, m = localStorage.getItem('movimiento');
+      if (localStorage.getItem('theme') === 'light') d.tema = 'dia';
+      d.movimiento = (m ? m === 'no' : matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'no' : 'si';
+      if (sessionStorage.getItem('sc418:puertas') && d.movimiento === 'si') d.puertas = 'cerradas';
+      sessionStorage.removeItem('sc418:puertas');
+    } catch (e) {}
+  </script>
+    <link rel="modulepreload" href="assets/app/js/arte/piezas.js">
+</head>
+<body>
+  <a class="salto" href="#vista">Saltar al contenido</a>
+  <div class="lienzo">
+    <nav class="riel" id="riel" aria-label="Principal"><div class="esq-riel" aria-hidden="true"><i class="hueso" style="width:52px;height:52px;border-radius:16px"></i><i class="hueso" style="width:36px;height:36px;border-radius:10px"></i><i class="hueso" style="width:36px;height:36px;border-radius:10px"></i><i class="hueso" style="width:36px;height:36px;border-radius:10px"></i><i class="hueso" style="width:36px;height:36px;border-radius:10px"></i><i class="hueso" style="width:36px;height:36px;border-radius:10px"></i><i class="hueso" style="width:36px;height:36px;border-radius:10px"></i><i class="hueso" style="width:36px;height:36px;border-radius:10px"></i></div></nav>
+    <div class="marco-app">
+      <header class="cinta" id="cinta"><i class="hueso" style="width:120px;height:20px" aria-hidden="true"></i><div class="cinta-fin" aria-hidden="true"><i class="hueso" style="width:54px;height:24px;border-radius:999px"></i><i class="hueso" style="width:66px;height:24px;border-radius:999px"></i><i class="hueso" style="width:32px;height:32px;border-radius:10px"></i></div></header>
+      <main class="vista" id="vista" tabindex="-1">
+        <div class="cargando" role="status">Encendiendo las linternas…</div>
+      </main>
+    </div>
+    <nav class="barra-movil" id="barra" aria-label="Principal (móvil)"><div class="esq-barra" aria-hidden="true"><i class="hueso"></i><i class="hueso"></i><i class="hueso"></i><i class="hueso"></i><i class="hueso"></i></div></nav>
+  </div>
+  <noscript><p style="padding:24px">La academia necesita JavaScript para funcionar.</p></noscript>
+  <script type="module" src="assets/app/js/arranque.js"></script>
+  <script type="module" src="assets/app/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 32 25">
+<!-- cortina-puerta: tres panos sobre la puerta de una casa; esquina en (0,0), 25 x 17 -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-teja{fill:#23265a}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-teja" d="M0 0v17h6.8v-17zM8.3 0v17h6.8v-17zM16.7 0v17h6.8v-17z"/>
+</g>
+</svg>

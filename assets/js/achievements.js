@@ -11,7 +11,7 @@ export const achievements = [
     // --- BÁSICOS ---
     { id: 'first_login', name: 'Hola Mundo', desc: 'Inicia sesión por primera vez.', hint: 'El primer paso siempre es el más difícil.', rarity: 'common', icon: 'log-in' },
     { id: 'first_blood', name: 'First Blood', desc: 'Completa el Nivel 1 de cualquier curso.', hint: 'Supera el primer cuestionario.', rarity: 'common', icon: 'sword' },
-    { id: 'profile_updated', name: 'Nueva Identidad', desc: 'Cambia tu nombre desde el Perfil.', hint: 'Reinventarse.', rarity: 'common', icon: 'user-cog' },
+    { id: 'profile_updated', name: 'Nueva Identidad', desc: 'Edita tu perfil: bio, avatar, etiquetas o redes.', hint: 'Reinventarse.', rarity: 'common', icon: 'user-cog' },
     { id: 'explorer', name: 'Visitante', desc: 'Explora 5 páginas diferentes de la academia.', hint: 'Descubre todo lo que hay.', rarity: 'common', icon: 'compass' },
     
     // --- CURSOS ---
@@ -19,7 +19,7 @@ export const achievements = [
     { id: 'novice_dev', name: 'Principiante Prometedor', desc: 'Completa los primeros 5 niveles.', hint: 'Comienzas a entender tu primer lenguaje.', rarity: 'common', icon: 'star' },
     { id: 'half_way', name: 'A Medio Camino', desc: 'Alcanza el Nivel 10 de cualquier curso.', hint: 'Ya estás entendiendo la lógica de los lenguajes.', rarity: 'rare', icon: 'zap' },
     { id: 'bug_master', name: 'Maestro Cazador', desc: 'Completa 5 niveles de Bug Hunter.', hint: 'Encuentra los errores ocultos.', rarity: 'rare', icon: 'bug' },
-    { id: 'arcade_master', name: 'Rey del Arcade', desc: 'Completa un Desafío Arcade interactivo.', hint: 'Pon a prueba tus habilidades sin piedad.', rarity: 'epic', icon: 'gamepad-2' },
+    { id: 'arcade_master', name: 'Rey del Arcade', desc: 'Supera 5 niveles en los Desafíos de cualquier curso.', hint: 'Pon a prueba tus habilidades sin piedad.', rarity: 'epic', icon: 'gamepad-2' },
     
     // --- MAESTROS ---
     { id: 'web_expert', name: 'Arquitecto Frontend', desc: 'Alcanza el Nivel 15 de Desarrollo Web.', hint: 'Maquillando el DOM a la perfección.', rarity: 'rare', icon: 'layout' },
@@ -41,6 +41,10 @@ export const achievements = [
     // --- SOCIAL ---
     { id: 'social_butterfly', name: 'Sociable', desc: 'Envía tu primer mensaje en el chat.', hint: 'Conéctate con otros.', rarity: 'common', icon: 'message-circle' },
     
+    // --- SECRETOS ---
+    { id: 'secret_void', name: 'El Vacío', desc: 'Desbloquea el aura secreta del Vacío.', hint: 'Diez logros te abren una puerta que no debería existir.', rarity: 'legendary', icon: 'circle-off' },
+    { id: 'secret_nature', name: 'Ciclo de Vida', desc: 'Desbloquea el aura secreta del Ciclo de Vida.', hint: 'Hay códigos más viejos que la academia.', rarity: 'legendary', icon: 'sprout' },
+    
     // --- RACHA ---
     { id: 'streak_3', name: 'Consistente', desc: 'Completa 1 nivel por día durante 3 días seguidos.', hint: 'La práctica diaria hace al maestro.', rarity: 'rare', icon: 'flame' },
     { id: 'streak_7', name: 'Dedicado', desc: 'Mantén una racha de 7 días completos.', hint: 'Una semana de dedicación.', rarity: 'epic', icon: 'trophy' },
@@ -48,7 +52,21 @@ export const achievements = [
     // --- ESPECIAL (Fundadores) ---
     { id: 'steven_moon', name: 'Mi Luna', desc: 'Solo hay una luna en este cielo...', hint: 'Una recompensa por un momento especial.', rarity: 'legendary', icon: 'moon-star' },
     { id: 'marriage_contract', name: 'Mi Prometido', desc: 'Un juramento que el tiempo no podrá borrar.', hint: 'Para el dueño de mis latidos.', rarity: 'legendary', icon: 'heart' },
-    { id: 'founder_stalker', name: 'Stalker', desc: 'Visitaste a los creadores.', hint: 'Visitaste los perfiles de Steven y Amelia.', rarity: 'rare', icon: 'eye' }
+    { id: 'founder_stalker', name: 'Stalker', desc: 'Visitaste a los creadores.', hint: 'Visitaste los perfiles de Steven y Amelia.', rarity: 'rare', icon: 'eye' },
+    
+    // --- EXCLUSIVOS FUNDADORES ---
+    { id: 'pixel_perfect', name: 'Pixel Perfect', desc: 'Ni un solo píxel fuera de lugar.', hint: 'Obsesión por el detalle.', rarity: 'legendary', icon: 'target' },
+    { id: 'dream_architect', name: 'Arquitecto de Sueños', desc: 'Fundador de Status Code 418.', hint: 'Construyendo el futuro línea a línea.', rarity: 'legendary', icon: 'layout' },
+    { id: 'coffee_overdose', name: 'Sobredosis de Café', desc: 'Convertiste cafeína en código puro.', hint: '¿Dormir? ¿Qué es eso?', rarity: 'epic', icon: 'coffee' },
+    { id: 'bug_lord', name: 'Señor de los Bugs', desc: 'Ellos no te encuentran, tú los dominas.', hint: 'Control total sobre el caos.', rarity: 'legendary', icon: 'terminal' },
+    { id: 'frontend_god', name: 'Dios del Frontend', desc: 'El DOM se arrodilla ante ti.', hint: 'Soberano absoluto de la interfaz.', rarity: 'legendary', icon: 'palette' },
+
+    // --- EXCLUSIVOS AMELIA ---
+    { id: 'backend_queen', name: 'Reina del Backend', desc: 'Dominando los servidores desde las sombras.', hint: 'Donde vive la lógica verdadera.', rarity: 'legendary', icon: 'database' },
+    { id: 'database_keeper', name: 'Guardián de Datos', desc: 'Tus consultas son ley.', hint: 'Ni un bit se pierde bajo tu guardia.', rarity: 'legendary', icon: 'hard-drive' },
+    { id: 'logic_master', name: 'Maestra de la Lógica', desc: 'Algoritmos perfectos, mente brillante.', hint: 'El código fluye a través de ti.', rarity: 'epic', icon: 'cpu' },
+    { id: 'server_whisperer', name: 'Server Whisperer', desc: 'Hablas el lenguaje de las máquinas.', hint: 'Los servidores te obedecen.', rarity: 'epic', icon: 'wifi' },
+    { id: 'security_protocol', name: 'Protocolo de Seguridad', desc: 'Inexpugnable, impenetrable, perfecta.', hint: 'Nada cruza tu cortafuegos.', rarity: 'legendary', icon: 'shield-check' }
 ];
 
 // === LOGIC ===
@@ -72,9 +90,16 @@ export async function syncAchievementsData() {
     return currentUser;
 }
 
-export async function checkAchievement(achievementId) {
-    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+export async function checkAchievement(achievementId, options = {}) {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
     if (!currentUser || !currentUser.id) return false;
+
+    // Un ID que no existe en la lista de logros no se desbloquea ni se paga.
+    const ach = achievements.find(a => a.id === achievementId);
+    if (!ach) {
+        console.warn('[achievements] Logro desconocido, ignorado:', achievementId);
+        return false;
+    }
 
     // Check localStorage first for speed
     let userAchievements = currentUser.achievements || [];
@@ -85,13 +110,10 @@ export async function checkAchievement(achievementId) {
     currentUser.achievements = userAchievements;
 
     // AWARD COINS BASED ON RARITY
-    const ach = achievements.find(a => a.id === achievementId);
     let reward = 100; // Default Common
-    if (ach) {
-        if (ach.rarity === 'rare') reward = 300;
-        if (ach.rarity === 'epic') reward = 500;
-        if (ach.rarity === 'legendary') reward = 1000;
-    }
+    if (ach.rarity === 'rare') reward = 300;
+    if (ach.rarity === 'epic') reward = 500;
+    if (ach.rarity === 'legendary') reward = 1000;
     
     // Init coins if missing
     if (!currentUser.coins) currentUser.coins = 0;
@@ -100,7 +122,7 @@ export async function checkAchievement(achievementId) {
     localStorage.setItem('currentUser', JSON.stringify(currentUser));
 
     // Show Notification
-    showToast(achievementId, reward);
+    if (!options.silent) showToast(achievementId, reward);
 
     // Sync to Firestore
     try {
@@ -134,11 +156,23 @@ export async function auditUserAchievements() {
     if (rubyLevels >= 20) checks.push('ruby_master');
     if (dbLevels >= 20) checks.push('db_master');
     
+    // Polyglot: started all 4 courses
+    if (webLevels >= 1 && pyLevels >= 1 && rubyLevels >= 1 && dbLevels >= 1) checks.push('polyglot_starter');
+    
+    // First Blood: completed at least level 1 in any course
+    if (webLevels >= 1 || pyLevels >= 1 || rubyLevels >= 1 || dbLevels >= 1) checks.push('first_blood');
+    
     if (webLevels >= 10 || pyLevels >= 10 || rubyLevels >= 10 || dbLevels >= 10) checks.push('half_way');
-    if (webLevels >= 1 || pyLevels >= 1 || rubyLevels >= 1 || dbLevels >= 1) checks.push('novice_dev');
+    if (webLevels >= 5 || pyLevels >= 5 || rubyLevels >= 5 || dbLevels >= 5) checks.push('novice_dev');
 
-    // Bug hunter
-    if (currentUser.challengeProgress?.bug_hunter >= 5) checks.push('bug_master');
+    // Bug hunter: niveles de tipo bug_hunter superados en ArcadiaDB
+    try {
+        const { getUserChallengeCounts } = await import('./firebase-secondary.js');
+        const challengeCounts = await getUserChallengeCounts();
+        if ((challengeCounts.bug_hunter || 0) >= 5) checks.push('bug_master');
+    } catch (e) {
+        console.error('[achievements] Audit sin ArcadiaDB:', e);
+    }
     
     // Streaks
     if (currentUser.streak >= 3) checks.push('streak_3');
@@ -159,7 +193,7 @@ export async function auditUserAchievements() {
     // Run checks silently
     for (let achId of checks) {
         if (!currentUser.achievements?.includes(achId)) {
-            await checkAchievement(achId);
+            await checkAchievement(achId, { silent: true });
         }
     }
 }
@@ -174,7 +208,7 @@ function showToast(achId, reward) {
     if (!ach) return;
 
     const toast = document.createElement('div');
-    toast.className = 'fixed bottom-4 right-4 bg-gray-800 border border-yellow-500 text-white p-4 rounded-xl shadow-2xl flex items-center gap-4 transform translate-y-20 opacity-0 transition-all duration-500 z-50';
+    toast.className = 'fixed bottom-4 left-4 md:left-[280px] bg-gray-800 border border-yellow-500 text-white p-4 rounded-xl shadow-2xl flex items-center gap-4 transform translate-y-20 opacity-0 transition-all duration-500 z-50';
     toast.innerHTML = `
         <div class="p-2 bg-yellow-500/20 rounded-full text-yellow-500">
             <i data-lucide="${ach.icon}"></i>
@@ -204,8 +238,11 @@ function showToast(achId, reward) {
 }
 
 // === GLOBAL LISTENERS ===
-export function initAchievementListeners() {
-    // 1. EXPLORER - Rastrear páginas visitadas
+/**
+ * Cuenta las paginas distintas visitadas para el logro "Visitante".
+ * Es idempotente: la misma pagina no se cuenta dos veces.
+ */
+function trackVisitedPage() {
     const visitedPages = JSON.parse(localStorage.getItem('visitedPages') || '[]');
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     if (!visitedPages.includes(currentPage)) {
@@ -213,6 +250,148 @@ export function initAchievementListeners() {
         localStorage.setItem('visitedPages', JSON.stringify(visitedPages));
         if (visitedPages.length >= 5) checkAchievement('explorer');
     }
+}
+
+/**
+ * Logros de Desafios: Bug Master y Rey del Arcade.
+ * La fuente de verdad son los niveles superados en ArcadiaDB (no un contador local).
+ */
+export async function checkBugMaster() {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    if (!currentUser || !currentUser.id) return;
+    try {
+        const { getUserChallengeCounts } = await import('./firebase-secondary.js');
+        const counts = await getUserChallengeCounts();
+        if ((counts.bug_hunter || 0) >= 5) {
+            await checkAchievement('bug_master');
+        }
+    } catch (e) {
+        console.error('[achievements] No se pudo comprobar Bug Master:', e);
+    }
+}
+
+export async function checkArcadeMaster() {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    if (!currentUser || !currentUser.id) return;
+    try {
+        const { getUserChallengeCounts } = await import('./firebase-secondary.js');
+        const counts = await getUserChallengeCounts();
+        const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+        if (total >= 5) {
+            await checkAchievement('arcade_master');
+        }
+    } catch (e) {
+        console.error('[achievements] No se pudo comprobar Rey del Arcade:', e);
+    }
+}
+
+export async function checkChallengeAchievements() {
+    await checkBugMaster();
+    await checkArcadeMaster();
+}
+
+/**
+ * Instala los hooks de logros en window.
+ * Se ejecuta al cargar el modulo para que existan en cualquier pagina de la
+ * academia, no solo en las que llaman a initAchievementListeners().
+ */
+export function installAchievementHooks() {
+    trackVisitedPage();
+
+    // PROFILE UPDATED - Se llama desde perfil_usuario.html cuando renombra
+    window.checkProfileUpdated = () => checkAchievement('profile_updated');
+
+    // BUG MASTER - Se llama desde los challenges
+    window.checkBugMaster = checkBugMaster;
+
+    // ARCADE MASTER - Se llama desde los challenges
+    window.checkArcadeMaster = checkArcadeMaster;
+
+    // Logros de Desafíos: Bug Master + Rey del Arcade
+    window.checkChallengeAchievements = checkChallengeAchievements;
+
+    // BUYER - Se llama desde la tienda
+    window.checkBuyerAchievement = () => checkAchievement('buyer');
+
+    // COLLECTOR - Se llama cuando equipar aura
+    window.checkCollectorAchievement = () => {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        if (!currentUser || !currentUser.id) return;
+        const inventory = currentUser.inventory?.auras || [];
+        if (inventory.length >= 5) checkAchievement('collector');
+    };
+
+    // SOCIAL BUTTERFLY - Se llama desde chat
+    window.checkSocialAchievement = () => checkAchievement('social_butterfly');
+
+    // STREAK - Se llama cuando completa un nivel
+    window.checkStreakAchievement = () => {
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        if (!currentUser || !currentUser.id) return;
+
+        const today = new Date().toDateString();
+        const lastActive = currentUser.lastActiveDate;
+        const streak = currentUser.streak || 0;
+
+        if (lastActive === today) return; // Ya activity hoy
+
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+
+        let newStreak = 1;
+        if (lastActive === yesterday.toDateString()) {
+            newStreak = streak + 1;
+        }
+
+        currentUser.lastActiveDate = today;
+        currentUser.streak = newStreak;
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+        if (newStreak >= 3) checkAchievement('streak_3');
+        if (newStreak >= 7) checkAchievement('streak_7');
+    };
+
+    // SECRET UNLOCKS - Verificar condiciones de secretos
+    window.checkSecretUnlocks = () => {        const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        if (!currentUser || !currentUser.id) return;
+
+        const achievementsList = currentUser.achievements || [];
+
+        // Verificar Void (10 logros)
+        if (achievementsList.length >= 10) {
+            // Desbloquear aura-secret-void
+            if (!currentUser.inventory?.auras?.includes('aura-secret-void')) {
+                if (!currentUser.inventory) currentUser.inventory = { auras: [] };
+                currentUser.inventory.auras.push('aura-secret-void');
+                checkAchievement('secret_void');
+            }
+        }
+
+        // Verificar Course Completions para secretos
+        const webLevels = currentUser.webProgress?.completedLevels?.length || 0;
+        const pyLevels = currentUser.pythonProgress?.completedLevels?.length || 0;
+
+        if (webLevels >= 20) {
+            if (!currentUser.inventory?.auras?.includes('aura-secret-hacker')) {
+                if (!currentUser.inventory) currentUser.inventory = { auras: [] };
+                currentUser.inventory.auras.push('aura-secret-hacker');
+            }
+        }
+
+        if (pyLevels >= 20) {
+            if (!currentUser.inventory?.auras?.includes('aura-secret-fire')) {
+                if (!currentUser.inventory) currentUser.inventory = { auras: [] };
+                currentUser.inventory.auras.push('aura-secret-fire');
+            }
+        }
+    };
+}
+
+installAchievementHooks();
+
+export function initAchievementListeners() {
+    // 1. EXPLORER - Rastrear páginas visitadas
+    trackVisitedPage();
     
     // 2. FOUNDER STALKER CHECK
     if (window.location.href.includes('perfil_usuario.html')) {
@@ -229,93 +408,7 @@ export function initAchievementListeners() {
         }
     }
     
-    // 3. PROFILE UPDATED - Se llama desde perfil_usuario.html cuando renombra
-    window.checkProfileUpdated = () => checkAchievement('profile_updated');
-    
-    // 4. BUG MASTER - Se llama desde los challenges
-    window.checkBugMaster = () => {
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-        if (!currentUser) return;
-        const bugLevels = currentUser.challengeProgress?.bug_hunter || 0;
-        if (bugLevels >= 5) checkAchievement('bug_master');
-    };
-    
-    // 5. BUYER - Se llama desde la tienda
-    window.checkBuyerAchievement = () => checkAchievement('buyer');
-    
-    // 6. COLLECTOR - Se llama cuando equipar aura
-    window.checkCollectorAchievement = () => {
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-        if (!currentUser) return;
-        const inventory = currentUser.inventory?.auras || [];
-        if (inventory.length >= 5) checkAchievement('collector');
-    };
-    
-    // 7. SOCIAL BUTTERFLY - Se llama desde chat
-    window.checkSocialAchievement = () => checkAchievement('social_butterfly');
-    
-    // 8. STREAK - Se llama cuando completa un nivel
-    window.checkStreakAchievement = () => {
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-        if (!currentUser) return;
-        
-        const today = new Date().toDateString();
-        const lastActive = currentUser.lastActiveDate;
-        const streak = currentUser.streak || 0;
-        
-        if (lastActive === today) return; // Ya activity hoy
-        
-        const yesterday = new Date();
-        yesterday.setDate(yesterday.getDate() - 1);
-        
-        let newStreak = 1;
-        if (lastActive === yesterday.toDateString()) {
-            newStreak = streak + 1;
-        }
-        
-        currentUser.lastActiveDate = today;
-        currentUser.streak = newStreak;
-        localStorage.setItem('currentUser', JSON.stringify(currentUser));
-        
-        if (newStreak >= 3) checkAchievement('streak_3');
-        if (newStreak >= 7) checkAchievement('streak_7');
-    };
-    
-    // 9. SECRET UNLOCKS - Verificar condiciones de secretos
-    window.checkSecretUnlocks = () => {
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
-        if (!currentUser) return;
-        
-        const achievementsList = currentUser.achievements || [];
-        
-        // Verificar Void (10 logros)
-        if (achievementsList.length >= 10) {
-            // Desbloquear aura-secret-void
-            if (!currentUser.inventory?.auras?.includes('aura-secret-void')) {
-                if (!currentUser.inventory) currentUser.inventory = { auras: [] };
-                currentUser.inventory.auras.push('aura-secret-void');
-                checkAchievement('secret_void');
-            }
-        }
-        
-        // Verificar Course Completions para secretos
-        const webLevels = currentUser.webProgress?.completedLevels?.length || 0;
-        const pyLevels = currentUser.pythonProgress?.completedLevels?.length || 0;
-        
-        if (webLevels >= 20) {
-            if (!currentUser.inventory?.auras?.includes('aura-secret-hacker')) {
-                if (!currentUser.inventory) currentUser.inventory = { auras: [] };
-                currentUser.inventory.auras.push('aura-secret-hacker');
-            }
-        }
-        
-        if (pyLevels >= 20) {
-            if (!currentUser.inventory?.auras?.includes('aura-secret-fire')) {
-                if (!currentUser.inventory) currentUser.inventory = { auras: [] };
-                currentUser.inventory.auras.push('aura-secret-fire');
-            }
-        }
-    };
+    installAchievementHooks();
 }
 
 // Konami Code Listener
@@ -377,7 +470,8 @@ document.addEventListener('keydown', (e) => {
                 
                 // Change Background to Kurumi Theme
                 if (window.backgroundManager) {
-                    window.backgroundManager.setCustomBackground('https://i.pinimg.com/originals/3f/1f/27/3f1f274a2cc46f1cb6dc948b89410ea8.gif');
+                    window.backgroundManager.setCustomBackground('https://i.pinimg.com/originals/3f/1f/27/3f1f274a2cc46f1cb6dc948b89410ea8.gif')
+                        .catch(e => console.error('[achievements] No se pudo aplicar el fondo Kurumi:', e));
                 }
 
                 // Restart cosmetic effects to show new aura instantly

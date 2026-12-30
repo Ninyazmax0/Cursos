@@ -1,0 +1,158 @@
+// Retos "Hazlo" de cada nivel. La llave es el indice original del nivel.
+// js/ruby: `pruebas` se ejecuta despues del codigo del alumno.
+// html: `criterios` son expresiones evaluadas en la pagina (d = document).
+// sql: `solucion` es una consulta de referencia; se comparan los resultados.
+
+const js = (titulo, enunciado, inicio, pruebas, pistas) => ({ lenguaje: 'js', titulo, enunciado, inicio, pruebas, pistas });
+const web = (titulo, enunciado, inicio, criterios, pistas) => ({ lenguaje: 'html', titulo, enunciado, inicio, criterios, pistas });
+const rb = (titulo, enunciado, inicio, pruebas, pistas) => ({ lenguaje: 'ruby', titulo, enunciado, inicio, pruebas, pistas });
+const sql = (titulo, enunciado, inicio, solucion, pistas, extra = {}) => ({ lenguaje: 'sql', titulo, enunciado, inicio, solucion, pistas, ...extra });
+
+const fnJs = (nombre, casos) => casos.map(([args, esperado, txt]) =>
+  `prueba(${JSON.stringify(txt || `${nombre}(${args}) da ${esperado}`)}, typeof ${nombre} === 'function' && igual(${nombre}(${args}), ${esperado}));`).join('\n');
+
+const INTRO = {
+  0: js('La receta en orden', 'Los tres pasos para hacer té están desordenados. Cambia el orden de las líneas para que el programa los diga bien.',
+    'console.log("Servir en la taza");\nconsole.log("Calentar el agua");\nconsole.log("Poner el té");\n',
+    `prueba('Primero se calienta el agua', salida[0] === 'Calentar el agua');\nprueba('Después se pone el té', salida[1] === 'Poner el té');\nprueba('Al final se sirve', salida[2] === 'Servir en la taza');`,
+    ['La computadora hace las líneas de arriba hacia abajo, sin adivinar tu intención.']),
+  1: js('Semáforo', 'Completa la función para que devuelva "cruza" si la luz es "verde" y "espera" en cualquier otro caso.',
+    'function decidir(luz) {\n  // tu decisión aquí\n}\n',
+    fnJs('decidir', [['"verde"', '"cruza"'], ['"rojo"', '"espera"'], ['"amarillo"', '"espera"']]),
+    ['Usa if (luz === "verde") { return "cruza"; }', 'Lo que va después del if atiende a todos los demás casos.']),
+  2: js('Tu ficha', 'Crea una variable nombre (texto) y otra edad (número). Luego imprime las dos.',
+    '// crea nombre y edad, y muéstralas\n',
+    `prueba('nombre es un texto', typeof nombre === 'string' && nombre.length > 0);\nprueba('edad es un número', typeof edad === 'number');\nprueba('Se imprimieron las dos', salida.join(' ').includes(String(nombre)) && salida.join(' ').includes(String(edad)));`,
+    ['const nombre = "Ana";  los textos llevan comillas, los números no.', 'console.log(nombre) muestra el valor.']),
+  3: js('La cuenta', 'Escribe total(precio, cantidad) que devuelva cuánto se paga. Si la compra pasa de 100, se descuentan 10.',
+    'function total(precio, cantidad) {\n  \n}\n',
+    fnJs('total', [['10, 3', '30'], ['50, 3', '140'], ['25, 4', '100', 'Exactamente 100 no tiene descuento']]),
+    ['Primero multiplica y guarda el resultado.', 'Solo descuenta cuando el subtotal es mayor que 100 (no igual).']),
+  4: js('Nota en letra', 'letra(nota) devuelve "A" desde 9, "B" desde 7, "C" desde 6 y "R" si no llega.',
+    'function letra(nota) {\n  \n}\n',
+    fnJs('letra', [['10', '"A"'], ['9', '"A"'], ['7', '"B"'], ['6', '"C"'], ['5.9', '"R"']]),
+    ['Pregunta primero por el caso más alto.', 'Usa >= para incluir el borde.']),
+  5: js('Sumar hasta n', 'sumarHasta(n) debe sumar 1 + 2 + ... + n usando un bucle.',
+    'function sumarHasta(n) {\n  let total = 0;\n  \n  return total;\n}\n',
+    fnJs('sumarHasta', [['1', '1'], ['4', '10'], ['100', '5050'], ['0', '0']]),
+    ['for (let i = 1; i <= n; i++) recorre del 1 al n.', 'En cada vuelta: total = total + i']),
+  6: js('Una función para saludar', 'saludar(nombre) devuelve "Hola, " seguido del nombre. Devuélvelo, no lo imprimas.',
+    'function saludar(nombre) {\n  \n}\n',
+    fnJs('saludar', [['"Ana"', '"Hola, Ana"'], ['"Leo"', '"Hola, Leo"']]),
+    ['return entrega el valor a quien llamó la función; console.log solo lo muestra.']),
+  7: js('El mayor de la lista', 'mayor(lista) devuelve el número más grande. No uses Math.max: recórrela tú.',
+    'function mayor(lista) {\n  \n}\n',
+    fnJs('mayor', [['[3, 9, 2]', '9'], ['[-5, -2, -9]', '-2', 'Funciona con números negativos'], ['[7]', '7']]) + `\nprueba('Sin usar Math.max', !fuente.includes('Math.max'));`,
+    ['Empieza suponiendo que el mayor es el primero.', 'Con negativos, empezar en 0 da un resultado falso.']),
+  8: js('Proyecto: el monedero', 'resumen(gastos) recibe una lista de números y devuelve { total, mayor, cantidad }.',
+    'function resumen(gastos) {\n  \n}\n',
+    fnJs('resumen', [['[5, 20, 8]', '{ total: 33, mayor: 20, cantidad: 3 }', 'Tres gastos'], ['[]', '{ total: 0, mayor: 0, cantidad: 0 }', 'Una lista vacía no rompe nada']]),
+    ['cantidad es gastos.length.', 'Piensa qué pasa con la lista vacía: es lo primero que una IA suele olvidar.'])
+};
+
+const WEB = {
+  0: web('Tu primera página', 'Escribe una página con un título <h1> y un párrafo <p> que hable de ti.', '<!DOCTYPE html>\n<html lang="es">\n<body>\n  \n</body>\n</html>\n',
+    [['Hay un h1 con texto', "!!d.querySelector('h1')?.textContent.trim()"], ['Hay un párrafo con al menos 15 letras', "(d.querySelector('p')?.textContent.trim().length||0) >= 15"]], ['Cada etiqueta se abre <h1> y se cierra </h1>.']),
+  1: web('Jerarquía', 'Crea un h1, dos h2 debajo y marca una palabra como importante con <strong>.', '<h1>Mis recetas</h1>\n',
+    [['Un solo h1', "d.querySelectorAll('h1').length === 1"], ['Al menos dos h2', "d.querySelectorAll('h2').length >= 2"], ['Una palabra importante', "!!d.querySelector('strong')?.textContent.trim()"]], ['Los títulos ordenan el contenido: no los uses solo para agrandar letra.']),
+  2: web('Enlazar y mostrar', 'Añade un enlace que abra en otra pestaña y una imagen con texto alternativo.', '<h1>Favoritos</h1>\n',
+    [['Un enlace con destino', "!!d.querySelector('a[href]')"], ['Abre en otra pestaña', "d.querySelector('a')?.target === '_blank'"], ['La imagen describe lo que muestra', "(d.querySelector('img')?.getAttribute('alt')||'').trim().length > 2"]], ['target="_blank"', 'El atributo alt lo lee quien no puede ver la imagen.']),
+  3: web('Lista y tabla', 'Haz una lista con tres elementos y una tabla con encabezados y dos filas de datos.', '<h1>Inventario</h1>\n',
+    [['Lista con tres elementos', "d.querySelectorAll('ul li, ol li').length >= 3"], ['Encabezados con th', "d.querySelectorAll('table th').length >= 2"], ['Dos filas de datos', "[...d.querySelectorAll('table tr')].filter(f => f.querySelector('td')).length >= 2"]], ['tr es una fila, th una celda de título, td una celda de dato.']),
+  4: web('Formulario que se entiende', 'Crea un formulario con un campo de correo obligatorio, su etiqueta y un botón.', '<form>\n  \n</form>\n',
+    [['Campo de tipo email', "!!d.querySelector('input[type=email]')"], ['Es obligatorio', "!!d.querySelector('input[type=email][required]')"], ['La etiqueta apunta al campo', "(() => { const i = d.querySelector('input[type=email]'); return !!i && (!!i.closest('label') || !!(i.id && d.querySelector('label[for=\"'+i.id+'\"]'))) })()"], ['Hay un botón para enviar', "!!d.querySelector('button, input[type=submit]')"]], ['<label for="correo"> y <input id="correo">']),
+  5: web('Estructura con sentido', 'Organiza la página con header, nav, main, article y footer.', '',
+    [['header', "!!d.querySelector('header')"], ['nav con un enlace', "!!d.querySelector('nav a')"], ['main con un article', "!!d.querySelector('main article')"], ['footer', "!!d.querySelector('footer')"]], ['Son como <div>, pero dicen para qué sirve cada zona.']),
+  6: web('Primer estilo', 'Con CSS, pinta el h1 de color rojo puro (red) y centra su texto.', '<style>\n  \n</style>\n<h1>Aviso</h1>\n',
+    [['El h1 es rojo', "getComputedStyle(d.querySelector('h1')).color === 'rgb(255, 0, 0)'"], ['Está centrado', "getComputedStyle(d.querySelector('h1')).textAlign === 'center'"]], ['h1 { color: red; }', 'text-align: center;']),
+  7: web('La caja', 'Dale a .tarjeta 20px de relleno, un borde de 2px y 30px de margen.', '<style>\n  .tarjeta {\n    \n  }\n</style>\n<div class="tarjeta">Hola</div>\n',
+    [['padding de 20px', "getComputedStyle(d.querySelector('.tarjeta')).paddingTop === '20px'"], ['borde de 2px', "getComputedStyle(d.querySelector('.tarjeta')).borderTopWidth === '2px'"], ['margen de 30px', "getComputedStyle(d.querySelector('.tarjeta')).marginTop === '30px'"]], ['border: 2px solid black;  sin el estilo (solid) no se ve.']),
+  8: web('Fila con Flexbox', 'Pon las tres cajas en fila, separadas 12px y centradas en horizontal.', '<style>\n  .fila {\n    \n  }\n  .fila div { border: 1px solid; padding: 10px; }\n</style>\n<div class="fila"><div>1</div><div>2</div><div>3</div></div>\n',
+    [['Usa flex', "getComputedStyle(d.querySelector('.fila')).display === 'flex'"], ['Separación de 12px', "getComputedStyle(d.querySelector('.fila')).columnGap === '12px'"], ['Centradas', "getComputedStyle(d.querySelector('.fila')).justifyContent === 'center'"]], ['display: flex; gap; justify-content.']),
+  9: web('Rejilla', 'Haz una rejilla de 3 columnas iguales con las seis cajas.', '<style>\n  .rejilla {\n    \n  }\n  .rejilla div { border: 1px solid; padding: 10px; }\n</style>\n<div class="rejilla"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div>\n',
+    [['Usa grid', "getComputedStyle(d.querySelector('.rejilla')).display === 'grid'"], ['Tres columnas iguales', "(() => { const c = getComputedStyle(d.querySelector('.rejilla')).gridTemplateColumns.split(' '); return c.length === 3 && new Set(c.map(x => Math.round(parseFloat(x)))).size === 1 })()"]], ['grid-template-columns: repeat(3, 1fr);']),
+  10: web('Adaptable', 'El bloque .aviso debe ser azul (blue) en pantallas anchas y verde (green) cuando midan 600px o menos.', '<style>\n  .aviso { background: blue; color: white; padding: 12px; }\n  /* tu media query */\n</style>\n<div class="aviso">Mírame al cambiar de ancho</div>\n',
+    [['Hay una media query de 600px', "[...d.styleSheets].some(s => [...s.cssRules].some(r => r.media && /max-width:\\s*600px/.test(r.media.mediaText)))"], ['Dentro se pone verde', "[...d.styleSheets].some(s => [...s.cssRules].some(r => r.media && [...r.cssRules].some(x => x.style.background.includes('green') || x.style.backgroundColor === 'green')))"]], ['@media (max-width: 600px) { .aviso { background: green; } }']),
+  11: web('Utilidades', 'Con clases de Tailwind: fondo azul (bg-blue-600), texto blanco, relleno p-4 y bordes redondeados.', '<div class="">\n  Tarjeta\n</div>\n',
+    [['bg-blue-600', "!!d.querySelector('.bg-blue-600')"], ['text-white', "!!d.querySelector('.bg-blue-600.text-white')"], ['p-4', "!!d.querySelector('.bg-blue-600.p-4')"], ['Esquinas redondeadas', "!!d.querySelector('.bg-blue-600[class*=rounded]')"]], ['Cada clase hace una sola cosa.']),
+  12: web('Layout con utilidades', 'Coloca tres cajas en una rejilla de 3 columnas con separación gap-4.', '<div class="">\n  <div>A</div><div>B</div><div>C</div>\n</div>\n',
+    [['grid', "!!d.querySelector('.grid')"], ['3 columnas', "!!d.querySelector('[class*=grid-cols-3]')"], ['gap-4', "!!d.querySelector('.grid.gap-4')"]], ['grid grid-cols-3 gap-4']),
+  13: web('Estados', 'Haz un botón que cambie de color al pasar el puntero (hover:) y tenga una transición.', '<button class="">Enviar</button>\n',
+    [['Cambia con hover', "/hover:bg-/.test(d.querySelector('button').className)"], ['Tiene transición', "/transition/.test(d.querySelector('button').className)"], ['Se distingue con un fondo', "/(^|\\s)bg-\\w+-\\d+/.test(d.querySelector('button').className)"]], ['bg-blue-600 hover:bg-blue-500 transition']),
+  14: js('Primeras variables', 'Crea const pais con un texto y let visitas en 0. Súmale 1 a visitas e imprime ambas.', '',
+    `prueba('pais es texto', typeof pais === 'string');\nprueba('visitas quedó en 1', visitas === 1);\nprueba('Se imprimió algo', salida.length > 0);`, ['const no se puede reasignar; let sí.', 'visitas += 1']),
+  15: js('Pares', 'pares(n) devuelve una lista con los números pares de 1 a n.', 'function pares(n) {\n  \n}\n',
+    fnJs('pares', [['6', '[2, 4, 6]'], ['1', '[]'], ['2', '[2]']]), ['i % 2 === 0 pregunta si es par.', 'Recorre hasta i <= n, no i < n.']),
+  16: js('Transformar listas', 'mayores(edades) devuelve solo las de 18 o más, usando filter.', 'const mayores = (edades) => {\n  \n};\n',
+    fnJs('mayores', [['[12, 18, 30]', '[18, 30]'], ['[]', '[]']]) + `\nprueba('Usa filter', fuente.includes('.filter('));`, ['edades.filter(e => e >= 18)', 'No olvides el return si usas llaves.']),
+  17: web('Contador con DOM', 'Haz que cada clic en el botón sume 1 al número.', '<p id="n">0</p>\n<button id="mas">Sumar</button>\n<script>\n  \n</script>\n',
+    [['Un clic pone 1', "(() => { d.querySelector('#mas').click(); return d.querySelector('#n').textContent.trim() === '1' })()"], ['Otro clic pone 2', "(() => { d.querySelector('#mas').click(); return d.querySelector('#n').textContent.trim() === '2' })()"]], ['document.querySelector("#mas").addEventListener("click", ...)', 'El texto es una cadena: conviértelo con Number() antes de sumar.']),
+  18: js('Esperar la respuesta', 'nombreDe(pedir) es async: espera pedir() y devuelve su propiedad nombre. Si falla, devuelve "desconocido".', 'async function nombreDe(pedir) {\n  \n}\n',
+    `prueba('Devuelve el nombre', await nombreDe(async () => ({ nombre: 'Ana' })) === 'Ana');\nprueba('Aguanta un fallo', await nombreDe(async () => { throw new Error('sin red'); }).catch(() => 'reventó') === 'desconocido');`,
+    ['const datos = await pedir();', 'Envuélvelo en try { } catch { }.']),
+  19: web('Proyecto: tu tarjeta de presentación', 'Junta todo: h1 con tu nombre, lista de habilidades, estilos propios y un botón que muestre u oculte la lista.', '<style>\n  \n</style>\n<h1></h1>\n<ul id="habilidades">\n</ul>\n<button id="ver">Mostrar u ocultar</button>\n<script>\n  \n</script>\n',
+    [['Tu nombre en el h1', "!!d.querySelector('h1')?.textContent.trim()"], ['Al menos tres habilidades', "d.querySelectorAll('#habilidades li').length >= 3"], ['Tiene estilos propios', "d.querySelector('style')?.textContent.trim().length > 10"], ['El botón oculta la lista', "(() => { const l = d.querySelector('#habilidades'); const v = () => getComputedStyle(l).display !== 'none' && getComputedStyle(l).visibility !== 'hidden' && !l.hidden; const a = v(); d.querySelector('#ver').click(); const b = v(); d.querySelector('#ver').click(); return a !== b && v() === a })()"]], ['lista.hidden = !lista.hidden'])
+};
+
+const RUBY = {
+  0: rb('Saluda', 'Guarda tu nombre en la variable nombre e imprime "Hola, " seguido del nombre.', '# tu código\n',
+    'prueba("Existe nombre con texto", (nombre.is_a?(String) && !nombre.empty? rescue false))\nprueba("Imprime el saludo", (salida.include?("Hola, #{nombre}") rescue false))', ['puts "Hola, #{nombre}"  la interpolación solo funciona con comillas dobles.']),
+  1: rb('Convertir', 'precio_texto es "25". Convierte a número, súmale 5 y guarda el resultado en total.', 'precio_texto = "25"\n',
+    'prueba("total vale 30", (total == 30 rescue false))', ['precio_texto.to_i']),
+  2: rb('Acceso', 'Define acceso(edad): devuelve "adulto" desde 18 y "menor" si no.', 'def acceso(edad)\n  \nend\n',
+    'prueba("18 es adulto", (acceso(18) == "adulto" rescue false))\nprueba("17 es menor", (acceso(17) == "menor" rescue false))', ['if edad >= 18 ... else ... end']),
+  3: rb('Contar hasta tres', 'Imprime 1, 2 y 3, uno por línea, con un bucle.', '',
+    'prueba("Imprime 1, 2, 3", salida.split == ["1", "2", "3"])\nprueba("Usa un bucle", !!(fuente =~ /while|until|for|times|upto|each/))', ['1.upto(3) { |i| puts i }']),
+  4: rb('Cuadrados', 'Con map, crea cuadrados a partir de numeros.', 'numeros = [1, 2, 3, 4]\n',
+    'prueba("cuadrados = [1, 4, 9, 16]", (cuadrados == [1, 4, 9, 16] rescue false))\nprueba("Usa map", fuente.include?("map"))', ['cuadrados = numeros.map { |n| n * n }']),
+  5: rb('Lista de compras', 'Agrega "té" al final de compras y guarda en primero el primer elemento.', 'compras = ["pan", "leche"]\n',
+    'prueba("Se agregó té", (compras == ["pan", "leche", "té"] rescue false))\nprueba("primero es pan", (primero == "pan" rescue false))', ['compras << "té"', 'compras.first']),
+  6: rb('Ficha', 'Crea un hash persona con los símbolos :nombre y :edad.', '',
+    'prueba("persona es un hash", (persona.is_a?(Hash) rescue false))\nprueba("Tiene :nombre", (persona[:nombre].is_a?(String) rescue false))\nprueba("Tiene :edad", (persona[:edad].is_a?(Integer) rescue false))', ['persona = { nombre: "Ana", edad: 20 }']),
+  7: rb('Tu propio bloque', 'Define dos_veces que ejecute el bloque recibido dos veces.', 'def dos_veces\n  \nend\n',
+    'prueba("El bloque corre dos veces", (x = 0; dos_veces { x += 1 }; x == 2 rescue false))', ['yield llama al bloque.']),
+  8: rb('Área', 'Define area(base, altura) que devuelva base por altura.', 'def area(base, altura)\n  \nend\n',
+    'prueba("area(3, 4) es 12", (area(3, 4) == 12 rescue false))\nprueba("area(5, 0) es 0", (area(5, 0) == 0 rescue false))', ['La última expresión se devuelve sola.']),
+  9: rb('Valores por defecto', 'saludar(nombre, saludo = "Hola") devuelve "Hola, Ana".', 'def saludar\n  \nend\n',
+    'prueba("Usa el saludo por defecto", (saludar("Ana") == "Hola, Ana" rescue false))\nprueba("Acepta otro saludo", (saludar("Ana", "Buenas") == "Buenas, Ana" rescue false))', ['def saludar(nombre, saludo = "Hola")']),
+  10: rb('Iniciales', 'iniciales("ana maria lopez") devuelve "AML".', 'def iniciales(texto)\n  \nend\n',
+    'prueba("AML", (iniciales("ana maria lopez") == "AML" rescue false))\nprueba("Una sola palabra", (iniciales("leo") == "L" rescue false))', ['texto.split.map { |p| p[0] }.join.upcase']),
+  11: rb('¿Es un código?', 'valido?(c) es verdadero solo para tres letras, un guion y cuatro números: ABC-1234.', 'def valido?(c)\n  \nend\n',
+    'prueba("ABC-1234 vale", (valido?("ABC-1234") == true rescue false))\nprueba("AB-1234 no", (valido?("AB-1234") == false rescue false))\nprueba("No acepta texto alrededor", (valido?("xABC-12345") == false rescue false))', ['\\A y \\z anclan el principio y el final.', '!!(c =~ /\\A...\\z/) o c.match?(...)']),
+  12: rb('División segura', 'dividir(a, b) devuelve a / b, y "error" si b es cero, usando rescue.', 'def dividir(a, b)\n  \nend\n',
+    'prueba("10 / 2", (dividir(10, 2) == 5 rescue false))\nprueba("Entre cero", (dividir(1, 0) == "error" rescue false))\nprueba("Usa rescue", fuente.include?("rescue"))', ['rescue ZeroDivisionError']),
+  13: rb('Una clase', 'Crea la clase Gato con initialize(nombre) y un método nombre.', '',
+    'prueba("Gato guarda su nombre", (Gato.new("Michi").nombre == "Michi" rescue false))', ['attr_reader :nombre', 'def initialize(nombre) @nombre = nombre end']),
+  14: rb('Contador', 'Clase Contador con subir y valor, empezando en 0.', '',
+    'prueba("Empieza en 0", (Contador.new.valor == 0 rescue false))\nprueba("Sube dos veces", (c = Contador.new; c.subir; c.subir; c.valor == 2 rescue false))', ['@valor = 0 en initialize.']),
+  15: rb('Heredar', 'Animal tiene hablar que devuelve "...". Perro hereda y devuelve "guau".', 'class Animal\n  def hablar\n    "..."\n  end\nend\n',
+    'prueba("Perro es un Animal", (Perro.new.is_a?(Animal) rescue false))\nprueba("Perro dice guau", (Perro.new.hablar == "guau" rescue false))', ['class Perro < Animal']),
+  16: rb('Método de clase', 'Temperatura.a_fahrenheit(c) convierte grados Celsius.', 'class Temperatura\n  \nend\n',
+    'prueba("0 °C son 32 °F", (Temperatura.a_fahrenheit(0) == 32 rescue false))\nprueba("100 °C son 212 °F", (Temperatura.a_fahrenheit(100) == 212 rescue false))', ['def self.a_fahrenheit(c)', 'c * 9.0 / 5 + 32']),
+  17: rb('Contar líneas', 'contar(texto) devuelve cuántas líneas no vacías tiene (como al leer un archivo).', 'def contar(texto)\n  \nend\n',
+    'prueba("Ignora vacías", (contar("a\\n\\nb\\n  \\nc") == 3 rescue false))\nprueba("Texto vacío", (contar("") == 0 rescue false))', ['texto.lines.count { |l| !l.strip.empty? }']),
+  18: rb('Lambda', 'Guarda en doble una lambda que multiplique por dos.', '',
+    'prueba("doble.call(4) es 8", (doble.call(4) == 8 rescue false))\nprueba("Es una lambda", (doble.lambda? rescue false))', ['doble = ->(x) { x * 2 }']),
+  19: rb('Examen: inventario', 'Dado un arreglo de hashes {nombre:, stock:}, agotados(lista) devuelve los nombres sin stock, ordenados.', 'def agotados(lista)\n  \nend\n',
+    'l = [{nombre: "té", stock: 0}, {nombre: "pan", stock: 3}, {nombre: "miel", stock: 0}]\nprueba("Devuelve miel y té", (agotados(l) == ["miel", "té"] rescue false))\nprueba("Lista vacía", (agotados([]) == [] rescue false))', ['select, map y sort, en ese orden.'])
+};
+
+const DB = {
+  0: sql('Mira la tabla', 'Muestra todo lo que hay en la tabla usuarios.', '-- tu consulta\n', 'SELECT * FROM usuarios', ['SELECT * significa todas las columnas.']),
+  4: sql('Solo dos columnas', 'Muestra el nombre y el email de todos los usuarios.', 'SELECT \nFROM usuarios;\n', 'SELECT nombre, email FROM usuarios', ['Separa las columnas con comas.']),
+  5: sql('Filtrar', 'Nombres de las personas de Madrid que sean mayores de edad.', 'SELECT nombre\nFROM usuarios\n', "SELECT nombre FROM usuarios WHERE ciudad = 'Madrid' AND edad >= 18", ['WHERE ciudad = \'Madrid\' AND ...']),
+  6: sql('Los tres más caros', 'Nombre y precio de los 3 productos más caros, del más caro al más barato.', 'SELECT nombre, precio\nFROM productos\n', 'SELECT nombre, precio FROM productos ORDER BY precio DESC LIMIT 3', ['ORDER BY ... DESC y luego LIMIT.']),
+  7: sql('Cuántos y cuánto', 'Devuelve en una fila: cuántos pedidos hay y la suma de sus totales.', 'SELECT \nFROM pedidos;\n', 'SELECT COUNT(*), SUM(total) FROM pedidos', ['COUNT(*) y SUM(total).']),
+  8: sql('Grupos', 'Por ciudad, cuántos usuarios hay. Solo las ciudades con más de uno.', 'SELECT ciudad, COUNT(*)\nFROM usuarios\n', 'SELECT ciudad, COUNT(*) FROM usuarios GROUP BY ciudad HAVING COUNT(*) > 1', ['GROUP BY ciudad y después HAVING.']),
+  9: sql('Cambiar sin romper', 'Sube a 30 el stock de la Sartén. Solo la Sartén.', '-- ¡cuidado con olvidar el WHERE!\n', "SELECT nombre, stock FROM productos", ['UPDATE productos SET stock = 30 WHERE nombre = \'Sartén\';'], { modifica: "UPDATE productos SET stock = 30 WHERE nombre = 'Sartén'" }),
+  10: sql('Relacionar', 'Crea una tabla resenas con id, producto_id (que referencie a productos) y texto.', 'CREATE TABLE resenas (\n  \n);\n', "SELECT name, pk FROM pragma_table_info('resenas') ORDER BY cid", ['FOREIGN KEY (producto_id) REFERENCES productos(id)'], { modifica: 'CREATE TABLE resenas (id INTEGER PRIMARY KEY, producto_id INTEGER REFERENCES productos(id), texto TEXT)', exige: ['references'] }),
+  11: sql('Unir tablas', 'Nombre de cada producto junto al nombre de su categoría. Incluye los que no tienen categoría.', 'SELECT p.nombre, c.nombre\nFROM productos p\n', 'SELECT p.nombre, c.nombre FROM productos p LEFT JOIN categorias c ON p.categoria_id = c.id', ['LEFT JOIN conserva todas las filas de la izquierda.']),
+  12: sql('Consulta dentro de otra', 'Nombre y precio de los productos más caros que el precio promedio.', 'SELECT nombre, precio\nFROM productos\nWHERE precio > (\n  \n);\n', 'SELECT nombre, precio FROM productos WHERE precio > (SELECT AVG(precio) FROM productos)', ['La consulta de dentro calcula el promedio.']),
+  13: sql('Un índice', 'Crea un índice llamado idx_email sobre usuarios(email).', '', "SELECT name, tbl_name FROM sqlite_master WHERE type = 'index' AND name = 'idx_email'", ['CREATE INDEX nombre ON tabla(columna);'], { modifica: 'CREATE INDEX idx_email ON usuarios(email)' }),
+  14: sql('Todo o nada', 'Pasa 100 de la cuenta 1 a la 2 dentro de una transacción.', 'BEGIN;\n\nCOMMIT;\n', 'SELECT id, saldo FROM cuentas ORDER BY id', ['Dos UPDATE entre BEGIN y COMMIT.'], { modifica: 'UPDATE cuentas SET saldo = saldo - 100 WHERE id = 1; UPDATE cuentas SET saldo = saldo + 100 WHERE id = 2', exige: ['begin', 'commit'] }),
+  15: sql('Separar para no repetir', 'Crea la tabla ciudades(id, nombre) e inserta Madrid y Lima.', '', 'SELECT nombre FROM ciudades ORDER BY nombre', ['CREATE TABLE y después INSERT INTO.'], { modifica: "CREATE TABLE ciudades (id INTEGER PRIMARY KEY, nombre TEXT); INSERT INTO ciudades (nombre) VALUES ('Madrid'), ('Lima')" }),
+  18: sql('Disparador', 'Crea un trigger que, al insertar un pedido, reste su cantidad al stock del producto.', 'CREATE TRIGGER bajar_stock\nAFTER INSERT ON pedidos\nBEGIN\n  \nEND;\n\nINSERT INTO pedidos (usuario_id, producto_id, cantidad, total) VALUES (1, 1, 2, 90);\n', 'SELECT stock FROM productos WHERE id = 1', ['UPDATE productos SET stock = stock - NEW.cantidad WHERE id = NEW.producto_id;'], { modifica: 'UPDATE productos SET stock = stock - 2 WHERE id = 1', exige: ['trigger'] }),
+  19: sql('Examen: quién gastó más', 'Nombre y gasto total de los 3 usuarios que más gastaron, de mayor a menor.', '', 'SELECT u.nombre, SUM(p.total) FROM usuarios u JOIN pedidos p ON p.usuario_id = u.id GROUP BY u.id ORDER BY SUM(p.total) DESC LIMIT 3', ['JOIN, GROUP BY, SUM, ORDER BY y LIMIT.'])
+};
+
+export const RETOS = { intro: INTRO, web: WEB, ruby: RUBY, database: DB };

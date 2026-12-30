@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-92 -33 184 40">
+<!-- basamento: zocalo de piedra; apoya en (0,0), 150 x 26 -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-piedra{fill:#4f5388}
+.f-piedra-sombra{fill:#282a54}
+.s-linea{stroke:#090819}
+.s-piedra-luz{stroke:#868cc2}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-piedra" d="M-75 -26L75 -26L85 0L-85 0Z"/>
+<path class="f-piedra-sombra" opacity=".7" d="M21 -26L75 -26L85 0L21 0Z"/>
+<path class="s-linea nf" stroke-width="1.2" opacity=".7" d="M-75 -26h150M-75 -26v8.7M-45 -26v8.7M-15 -26v8.7M15 -26v8.7M45 -26v8.7M-78 -17.3h156M-61 -17.3v8.7M-31 -17.3v8.7M-1 -17.3v8.7M29 -17.3v8.7M59 -17.3v8.7M-81 -8.7h162M-75 -8.7v8.7M-45 -8.7v8.7M-15 -8.7v8.7M15 -8.7v8.7M45 -8.7v8.7"/>
+<path class="s-piedra-luz nf" stroke-width="1.6" d="M-75 -25.5h150"/>
+</g>
+</svg>

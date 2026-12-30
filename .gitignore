@@ -1,5 +1,26 @@
-# Secrets
-# env.js se subirá sin la llave de Gemini
+# Nota: assets/js/env.js y assets/js/firebase-secondary.js están TRACKEADOS a propósito.
+# Son identificadores públicos de cliente Firebase (web), necesarios en runtime para
+# que la app funcione en GitHub Pages. No son credenciales secretas.
+
+# --- Secretos reales (NUNCA commiteados) ---
+wgcf-account.toml
+wgcf-profile.conf
+
+# --- Código huérfano / artefactos (fuera del repo, siguen en disco local) ---
+assets/js/chat-system.js
+assets/js/daily-challenges.js
+assets/js/image-compressor.js
+assets/js/setupMonaco.js
+assets/js/sync-arcade.js
+assets/js/welcome-modal.js
+assets/prism-tokyo.css
+redesigned-intro/
+redesigned-intro-terminal/
+test-coddy-*.png
+test-hex-*.png
+test-map-*.png
+sandbox_test.js
+test_pyodide.js
 
 # System
 .DS_Store

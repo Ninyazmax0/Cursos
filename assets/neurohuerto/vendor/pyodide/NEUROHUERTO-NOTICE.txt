@@ -1,0 +1,7 @@
+Neurohuerto bundles the Pyodide 314.0.8 runtime core and Python standard library.
+Upstream project: https://github.com/pyodide/pyodide
+Upstream package.json reports the Pyodide package license as MPL-2.0.
+The bundled Python runtime reports version 3.14.2 (WebAssembly / Emscripten).
+This compact distribution intentionally omits optional third-party package wheels.
+To add a package, add its compatible wheel and all transitive dependencies from the matching Pyodide 314.0.8 distribution, then update the import policy and tests.
+This notice does not replace Pyodide's license terms.

@@ -1,0 +1,72 @@
+/* =========================================================
+   Fondo Tokyo Night local - artwork del paquete Neon.
+   Las imagenes viven en assets/img/fondos. Se declaran aqui
+   (y en theme.css) con ruta absoluta: las variables CSS
+   resuelven sus url() contra el documento, no contra la hoja.
+   ========================================================= */
+
+:root {
+    --tn-base: #1a1b26;
+    --tn-deep: #16161e;
+
+    --bg-day: url('../img/fondos/dia-desktop.jpg');
+    --bg-night: url('../img/fondos/noche-desktop.jpg');
+}
+
+html:not(.dark) {
+    --tn-base: #eef1f8;
+    --tn-deep: #dfe4f2;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --bg-day: url('../img/fondos/dia-mobile.jpg');
+        --bg-night: url('../img/fondos/noche-mobile.jpg');
+    }
+}
+
+/* Respaldo: si el contenedor de fondo no existe o la imagen
+   tarda, el body nunca queda en negro plano. */
+body {
+    background-color: var(--tn-base);
+}
+
+.background-container {
+    background-color: transparent;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Velo sobre el artwork: oscurece arriba y abajo para que
+   la barra y el contenido respiren sin tapar la escena. */
+.background-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg,
+            rgba(11, 11, 22, 0.46) 0%,
+            rgba(11, 11, 22, 0.04) 28%,
+            rgba(11, 11, 22, 0.04) 60%,
+            rgba(11, 11, 22, 0.42) 100%),
+        radial-gradient(130% 95% at 50% 42%, transparent 55%, rgba(8, 8, 16, 0.32) 100%);
+}
+
+html:not(.dark) .background-container::after {
+    background:
+        linear-gradient(180deg,
+            rgba(248, 250, 252, 0.42) 0%,
+            rgba(248, 250, 252, 0.06) 30%,
+            rgba(238, 241, 248, 0.10) 62%,
+            rgba(223, 228, 242, 0.42) 100%),
+        radial-gradient(130% 95% at 50% 42%, transparent 55%, rgba(223, 228, 242, 0.28) 100%);
+}
+
+/* El fondo elegido por el usuario se aplica en linea con
+   !important desde background-manager.js y gana a todo. */
+.background-day,
+.background-night {
+    background-position: center center;
+}

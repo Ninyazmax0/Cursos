@@ -1,12 +1,21 @@
 /**
- * Background Manager - Sistema de fondo de pantalla local
- * Permite cambiar el fondo de pantalla de todas las páginas usando localStorage
- * No requiere Firebase, todo es local
+ * Background Manager - Sistema de fondo de pantalla
+ *
+ * El fondo por defecto es el artwork local Tokyo Night (assets/img/fondos),
+ * declarado en assets/css/theme.css: sin GIF externos ni peticiones de red.
+ * Si el usuario elige una imagen propia se guarda en localStorage y se valida
+ * antes de aplicarla; si la URL falla se vuelve al fondo local y se avisa.
  */
 
 const DEFAULT_BACKGROUNDS = {
-    dark: 'https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif',
-    light: 'https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif'
+    dark: null,
+    light: null
+};
+
+// Presets disponibles. El fondo local no necesita URL.
+const BACKGROUND_PRESETS = {
+    tokyo: null,
+    kurumi: 'https://i.pinimg.com/originals/3f/1f/27/3f1f274a2cc46f1cb6dc948b89410ea8.gif'
 };
 
 class BackgroundManager {
@@ -24,8 +33,6 @@ class BackgroundManager {
     }
 
     initializeCSSVariables() {
-        document.documentElement.style.setProperty('--bg-day', `url('${DEFAULT_BACKGROUNDS.light}')`);
-        document.documentElement.style.setProperty('--bg-night', `url('${DEFAULT_BACKGROUNDS.dark}')`);
         document.documentElement.style.setProperty('--bg-fallback', '#1a1b26');
     }
 
@@ -51,25 +58,66 @@ class BackgroundManager {
     applyBackground() {
         const bgDay = document.querySelector('.background-day');
         const bgNight = document.querySelector('.background-night');
+        const bgUrl = this.customBackground;
 
-        let bgUrl = this.customBackground || DEFAULT_BACKGROUNDS.dark;
-
-        if (bgDay) {
-            bgDay.style.backgroundImage = `url('${bgUrl}')`;
+        if (bgUrl) {
+            const cssValue = `url("${bgUrl}")`;
+            [bgDay, bgNight].forEach(el => {
+                if (el) el.style.setProperty('background-image', cssValue, 'important');
+            });
+            document.documentElement.style.setProperty('--bg-day', cssValue);
+            document.documentElement.style.setProperty('--bg-night', cssValue);
+        } else {
+            // Sin fondo propio mandan las variables de theme.css (artwork local)
+            [bgDay, bgNight].forEach(el => {
+                if (el) el.style.removeProperty('background-image');
+            });
+            document.documentElement.style.removeProperty('--bg-day');
+            document.documentElement.style.removeProperty('--bg-night');
         }
-        if (bgNight) {
-            bgNight.style.backgroundImage = `url('${bgUrl}')`;
-        }
-
-        document.documentElement.style.setProperty('--bg-day', `url('${bgUrl}')`);
-        document.documentElement.style.setProperty('--bg-night', `url('${bgUrl}')`);
     }
 
-    setCustomBackground(imageData) {
+    /**
+     * Comprueba que una URL de imagen cargue de verdad.
+     */
+    validateImage(url) {
+        return new Promise((resolve) => {
+            if (!url || typeof url !== 'string') {
+                resolve(false);
+                return;
+            }
+            const img = new Image();
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+            img.src = url;
+        });
+    }
+
+    notify(message, type = 'warning') {
+        if (typeof window.showGlobalToast === 'function') {
+            window.showGlobalToast('Fondo', message, type);
+        } else {
+            console.warn('[background-manager]', message);
+        }
+    }
+
+    async setCustomBackground(imageData) {
+        if (!imageData) {
+            this.removeCustomBackground();
+            return false;
+        }
+
+        const valid = await this.validateImage(imageData);
+        if (!valid) {
+            this.notify('Esa imagen no se pudo cargar. Se mantiene el fondo actual.', 'error');
+            return false;
+        }
+
         this.customBackground = imageData;
         this.applyBackground();
         this.applyToAllPages();
         this.saveSettings();
+        return true;
     }
 
     removeCustomBackground() {
@@ -115,3 +163,4 @@ const backgroundManager = new BackgroundManager();
 window.BackgroundManager = BackgroundManager;
 window.backgroundManager = backgroundManager;
 window.DEFAULT_BACKGROUNDS = DEFAULT_BACKGROUNDS;
+window.BACKGROUND_PRESETS = BACKGROUND_PRESETS;

@@ -1,10 +1,10 @@
-const courseData = [
+window.courseData = [
     {
         "title": "Nivel 1: Fundamentos de Ruby",
         "lesson": [
             {
                 "title": "Bienvenido a Ruby",
-                "dialogo": "<p>Ruby fue creado por Yukihiro Matsumoto con una filosofía clara: el程序员的 felicidad primero. A diferencia de otros lenguajes, Ruby busca que escribir código sea agradable y natural.</p><p>Para mostrar texto en la pantalla usamos <code>puts</code>, que imprime y automáticamente añade un salto de línea.</p>",
+                "dialogo": "<p>Ruby fue creado por Yukihiro Matsumoto con una filosofía clara: primero, la felicidad de quien programa. A diferencia de otros lenguajes, Ruby busca que escribir código sea agradable y natural.</p><p>Para mostrar texto en la pantalla usamos <code>puts</code>, que imprime y automáticamente añade un salto de línea.</p>",
                 "codigo": "puts \"¡Hola,bienvenido a Ruby!\"\nprint \"Este texto no salta línea...\"\nprint \" ...pero este sí\"\nputs \"Ahora sí saltamos\"",
                 "tourSteps": [
                     { "text": "puts muestra el texto y automáticamente añade un salto de línea al final.", "line": 1 },
@@ -521,15 +521,15 @@ const courseData = [
             }
         ],
         "quiz": [
-            { "type": "multiple-choice", "question": "/\\d/匹配:", "options": ["Dígito", "Letra", "Todo", "Nada"], "answer": "Dígito" },
-            { "type": "multiple-choice", "question": "/\\w/匹配:", "options": ["Palabra", "Todo", "Número", "Espacio"], "answer": "Palabra" },
-            { "type": "multiple-choice", "question": "/\\s/匹配:", "options": ["Espacio", "Todo", "Número", "Letra"], "answer": "Espacio" },
+            { "type": "multiple-choice", "question": "/\\d/ coincide con:", "options": ["Dígito", "Letra", "Todo", "Nada"], "answer": "Dígito" },
+            { "type": "multiple-choice", "question": "/\\w/ coincide con:", "options": ["Palabra", "Todo", "Número", "Espacio"], "answer": "Palabra" },
+            { "type": "multiple-choice", "question": "/\\s/ coincide con:", "options": ["Espacio", "Todo", "Número", "Letra"], "answer": "Espacio" },
             { "type": "multiple-choice", "question": "\"abc\" =~ /b/ = ?", "options": ["1", "0", "2", "nil"], "answer": "1" },
             { "type": "multiple-choice", "question": "(.+?) captura:", "options": ["Grupo 1+", "Todo", "Nada", "Error"], "answer": "Grupo 1+" },
             { "type": "multiple-choice", "question": "match devuelve:", "options": ["MatchData", "String", "nil", "Booleano"], "answer": "MatchData" },
             { "type": "multiple-choice", "question": "scan encuentra:", "options": ["Array", "Primero", "Último", "Nada"], "answer": "Array" },
             { "type": "multiple-choice", "question": "gsub con regex:", "options": ["Reemplaza todo", "Solo uno", "Nada", "Error"], "answer": "Reemplaza todo" },
-            { "type": "multiple-choice", "question": "[aeiou]匹配:", "options": ["Vocales", "Todas", "A e i o u", "Error"], "answer": "Vocales" },
+            { "type": "multiple-choice", "question": "[aeiou] coincide con:", "options": ["Vocales", "Todas", "A e i o u", "Error"], "answer": "Vocales" },
             { "type": "multiple-choice", "question": "^ inicia:", "options": ["Inicio", "Negación", "Fin", "Nada"], "answer": "Inicio" }
         ]
     },
@@ -688,8 +688,8 @@ const courseData = [
                 "dialogo": "<p>Los módulos son como clases que no se pueden instanciar. Se usan con include para agregar métodos.</p>",
                 "codigo": "module Volador\n  def volar\n    \"¡Estoy volando!\"\n  end\nend\n\nclass Ave\n  include Volador\nend\n\nputs Ave.new.volar",
                 "tourSteps": [
-                    "module agrupa métodos.",
-                    "include los agrega."
+                    { "text": "module agrupa métodos.", "line": 1 },
+                    { "text": "include los agrega.", "line": 8 }
                 ]
             }
         ],

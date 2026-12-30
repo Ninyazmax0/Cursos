@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-73 -110 146 115">
+<!-- muro: muro de jardin con ventana redonda; apoya en (0,0), 120 x 90 -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-muro{fill:#33274f}
+.s-muro-sombra{stroke:#1b1433}
+.f-luz-2{fill:#ff8b4d}
+.s-piedra-luz{stroke:#868cc2}
+.f-teja{fill:#23265a}
+.s-teja-sombra{stroke:#0f102c}
+.s-teja-luz{stroke:#4f569f}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-muro" d="M-60 -90v90h120v-90z"/>
+<path class="s-muro-sombra nf" stroke-width="1.4" d="M-60 -30h120M-60 -60h120M-60 0v-30M-12 0v-30M36 0v-30M-36 -30v-30M12 -30v-30M-60 -60v-30M-12 -60v-30M36 -60v-30"/>
+<path class="f-luz-2" d="M-24.3 -46.8a24.3 24.3 0 1 0 48.6 0a24.3 24.3 0 1 0 -48.6 0z"/>
+<path class="s-muro-sombra nf" stroke-width="2.2" d="M-24.3 -46.8h48.6M0 -71.1v48.6M-17 -63.8l34 34M17 -63.8l-34 34M-10.9 -46.8a10.9 10.9 0 1 0 21.9 0a10.9 10.9 0 1 0 -21.9 0z"/>
+<path class="s-piedra-luz nf" stroke-width="4" d="M-24.3 -46.8a24.3 24.3 0 1 0 48.6 0a24.3 24.3 0 1 0 -48.6 0z"/>
+<path class="f-teja" d="M-68 -105v17h136v-17z"/>
+<path class="s-teja-sombra nf" stroke-width="3" d="M-60 -102v13M-47 -102v13M-34 -102v13M-21 -102v13M-8 -102v13M5 -102v13M18 -102v13M31 -102v13M44 -102v13M57 -102v13"/>
+<path class="s-teja-luz nf" stroke-width="2" d="M-68 -105h136"/>
+</g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-230 -100 461 98">
+<!-- tejado-grande-remate: cumbrera dorada que corona el tejado -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-teja-sombra{fill:#0f102c}
+.s-oro{stroke:#f2c35c}
+.f-oro{fill:#f2c35c}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-teja-sombra" d="M-109 -72.3v9.3h218v-9.3z">
+</path>
+<path class="s-oro nf" stroke-width="1.6" d="M-109 -72.3H109">
+</path>
+<path class="f-oro" d="M-109 -64q-12.8 -2.6 -10.9 -19.2q1.3 7.7 9 9Z">
+</path>
+<path class="s-oro nf" stroke-width="4.5" d="M-197.4 -19.6q-16.8 -2.6 -16 -12.8">
+</path>
+<path class="f-oro" d="M109 -64q12.8 -2.6 10.9 -19.2q-1.3 7.7 -9 9Z">
+</path>
+<path class="s-oro nf" stroke-width="4.5" d="M197.4 -19.6q16.8 -2.6 16 -12.8">
+</path>
+</g>
+</svg>

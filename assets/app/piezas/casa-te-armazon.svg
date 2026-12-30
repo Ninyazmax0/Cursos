@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-183 -118 366 138">
+<!-- casa-te-armazon: pilares, vigas y tarima; el suelo en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-madera{fill:#6a3550}
+.f-madera-luz{fill:#a15668}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-madera" d="M-159 -104v106h8v-106zM-97 -104v106h8v-106zM-35 -104v106h8v-106zM27 -104v106h8v-106zM89 -104v106h8v-106zM151 -104v106h8v-106zM-163 -90v8h326v-8zM-169 -3v9h338v-9z"/>
+<path class="f-madera-luz" d="M-159 -104v106h2v-106zM-97 -104v106h2v-106zM-35 -104v106h2v-106zM27 -104v106h2v-106zM89 -104v106h2v-106zM151 -104v106h2v-106zM-169 -3v2.5h338v-2.5z"/>
+</g>
+</svg>

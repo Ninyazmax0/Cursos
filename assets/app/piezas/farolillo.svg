@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-34 -17 68 68">
+<!-- farolillo: farol pequeno de guirnalda; cuelga de (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-linea{fill:#090819}
+.s-torii-luz{stroke:#ff8570}
+.t-luz-2{stop-color:#ff8b4d}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<defs data-muestra="">
+<radialGradient id="g-halo"><stop offset="0" class="t-luz-2" stop-opacity="0.55"/><stop offset="0.55" class="t-luz-2" stop-opacity="0.16"/><stop offset="1" class="t-luz-2" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-farol" cx=".5" cy=".5" r=".58"><stop offset="0" stop-color="#fff6c8" stop-opacity="1"/><stop offset="0.34" stop-color="#ffc25c" stop-opacity="1"/><stop offset="0.68" stop-color="#f2643c" stop-opacity="1"/><stop offset="1" stop-color="#a3222f" stop-opacity="1"/></radialGradient>
+</defs>
+<g id="pieza">
+<circle cy="17" r="30" fill="url(#g-halo)"/>
+<path class="f-linea" d="M-5 3h10v5H-5ZM-5 26h10v4H-5Z"/>
+<ellipse cx="0" cy="17" rx="10" ry="11" fill="url(#g-farol)"/>
+<path d="M-9 12q9 3 18 0M-10 18q10 3 20 0M-8.500 23q8.500 3 17 0" fill="none" stroke="#7a1d24" stroke-width="1" opacity=".45"/>
+<path class="s-torii-luz nf" stroke-width="2" d="M0 30v7"/>
+</g>
+</svg>

@@ -163,10 +163,42 @@ export async function getUserTotalArcadiaXP() {
     }
 }
 
+/**
+ * Cuenta los niveles DISTINTOS superados (nota >= 6) agrupados por tipo de juego.
+ * La fuente de verdad son los registros de ArcadiaDB, no el progreso local.
+ */
+export async function getUserChallengeCounts(courseType = null) {
+    const counts = {};
+    try {
+        const userStr = localStorage.getItem('currentUser');
+        if (!userStr) return counts;
+        const user = JSON.parse(userStr);
+
+        const snapshot = await getDocs(query(collection(arcadiaDb, "challenge_runs")));
+        const levelsByType = {};
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            if (data.userId !== user.id) return;
+            if (courseType && data.course !== courseType) return;
+            if (typeof data.score !== 'number' || data.score < 6) return;
+            const type = data.gameType || 'unknown';
+            if (!levelsByType[type]) levelsByType[type] = new Set();
+            levelsByType[type].add(data.level);
+        });
+        Object.entries(levelsByType).forEach(([type, levels]) => {
+            counts[type] = levels.size;
+        });
+    } catch (e) {
+        console.error("❌ [ArcadiaDB] Error contando niveles superados:", e);
+    }
+    return counts;
+}
+
 // Opcional: Hacerlas globales para debug desde consola
 window.ArcadiaDB = {
     saveChallengeScore,
     getGlobalRanking,
     getUserChallengeProgress,
-    getUserTotalArcadiaXP
+    getUserTotalArcadiaXP,
+    getUserChallengeCounts
 };

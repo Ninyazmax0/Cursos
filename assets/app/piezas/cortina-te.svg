@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 16 62 46">
+<!-- cortina-te: cortina noren de la casa de te; el borde de arriba de la pared en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-torii{fill:#e2474d}
+.s-torii-sombra{stroke:#8c2240}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-torii" d="M-26 20h16l1.5 36q-9 5 -16 -1ZM-8 20h16l1.5 36q-9 5 -16 -1ZM10 20h16l1.5 36q-9 5 -16 -1Z"/>
+<path class="s-torii-sombra nf" stroke-width="1.6" d="M-26 20h16l1.5 36q-9 5 -16 -1ZM-8 20h16l1.5 36q-9 5 -16 -1ZM10 20h16l1.5 36q-9 5 -16 -1Z"/>
+<use href="emblema.svg#pieza" transform="translate(0 37) scale(1.35)" style="color:var(--a-nieve,#f1f2ff)"/>
+</g>
+</svg>

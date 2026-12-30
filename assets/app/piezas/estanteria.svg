@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 50 92">
+<!-- estanteria: ventana en arco llena de libros; esquina en (0,0), 42 x 84 -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-luz-2{fill:#ff8b4d}
+.f-luz{fill:#ffd27a}
+.s-madera{stroke:#6a3550}
+.f-torii{fill:#e2474d}
+.f-hoja-luz{fill:#45ad8c}
+.f-oro{fill:#f2c35c}
+.f-flor2{fill:#f58bbb}
+.f-nieve{fill:#f1f2ff}
+.f-madera-luz{fill:#a15668}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-luz-2" d="M0 84V21a21 21 0 0 1 42 0V84Z"/>
+<path class="f-luz" opacity=".8" d="M4.2 46.2a16.8 28.6 0 1 0 33.6 0a16.8 28.6 0 1 0 -33.6 0z"/>
+<path class="s-madera nf" stroke-width="2.4" d="M0 82h42"/>
+<path class="s-madera nf" stroke-width="2.4" d="M0 56.5h42"/>
+<path class="s-madera nf" stroke-width="2.4" d="M0 31.1h42"/>
+<path class="s-madera nf" stroke-width="3" d="M0 84V21a21 21 0 0 1 42 0V84Z"/>
+<path class="f-torii" d="M12.5 66.7v15.3h5.2v-15.3zM27.4 72v10h2.8v-10zM24.8 44.3v12.2h4.4v-12.2zM29.9 43.1v13.5h3.5v-13.5z"/>
+<path class="f-hoja-luz" d="M35.6 70.7v11.3h2.8v-11.3zM3 45.9v10.7h3v-10.7zM10.2 42.7v13.8h4v-13.8zM15.1 42.8v13.8h3.4v-13.8zM3 15.6v15.5h4.1v-15.5z"/>
+<path class="f-oro" d="M22.5 67.5v14.5h4.1v-14.5zM12.4 18.8v12.3h5.1v-12.3zM23.4 18.8v12.3h3.7v-12.3z"/>
+<path class="f-flor2" d="M18.6 65.7v16.3h3.1v-16.3zM6.8 41v15.5h2.6v-15.5zM19.2 44v12.5h4.7v-12.5zM7.9 19.9v11.2h3.7v-11.2zM28 17v14.1h4v-14.1zM32.8 18v13.1h5v-13.1z"/>
+<path class="f-nieve" d="M3 72.7v9.3h3.9v-9.3zM7.7 72.1v9.9h4.1v-9.9zM18.3 19.7v11.4h4.3v-11.4z"/>
+<path class="f-madera-luz" d="M31 68.9v13.1h3.8v-13.1zM34.3 46.5v10h5.4v-10z"/>
+</g>
+</svg>

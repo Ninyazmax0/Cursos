@@ -1,0 +1,77 @@
+/* Integración de Blockly Maze en la academia (Status Code 418 - Arcadia)
+   Paleta Tokyo Night. Este CSS se carga DESPUÉS de style.css del juego y
+   repinta la UI sin tocar el bundle compilado. */
+
+/* Quitar el select de idiomas: la academia solo usa español. */
+#languageMenu { display: none; }
+
+/* Ocultar el link a la home de Blockly Games; dejar solo el nombre del juego. */
+#header_cta a,
+h1 a { display: none; }
+
+/* Título del juego en la franja superior. */
+h1 {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #c0caf5;
+  text-transform: uppercase;
+}
+
+/* Dots de nivel: borde y texto con la paleta de la academia. */
+.level_dot {
+  border: 1px solid #414868;
+  background-color: transparent;
+}
+.level_dot:hover { background-color: #7aa2f7; }
+.level_number {
+  border: 1px solid #414868;
+  color: #a9b1d6;
+  background-color: transparent;
+}
+.level_number:hover { background-color: rgba(122, 162, 247, 0.25); color: #c0caf5; }
+/* Niveles ya resueltos: acento azul Tokyo Night. */
+.level_done {
+  background-color: #7aa2f7 !important;
+  color: #1a1b26 !important;
+  border-color: #7aa2f7;
+  font-weight: 700;
+}
+
+/* Botón principal ("Ejecutar el programa"): azul de la academia en vez del rojo
+   de Google. */
+button.primary {
+  border-color: #7aa2f7;
+  background-color: #3d59a1;
+  color: #ffffff;
+}
+button.primary:hover:not(:disabled) {
+  background-color: #7aa2f7;
+  box-shadow: 0 0 18px rgba(122, 162, 247, 0.35);
+}
+#runButton {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+/* Botones secundarios del juego (reset, enlaces de diálogo). */
+button.secondary {
+  border-color: #bb9af7;
+  background-color: #bb9af7;
+  color: #1a1b26;
+}
+
+/* Diálogos de victoria/ayuda: respetar el papel, sombra azulada sutil. */
+#dialog, #dialogBorder {
+  border: 1px solid #414868;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(122, 162, 247, 0.07);
+}
+#dialog button.primary { border-color: #7aa2f7; }
+
+/* Burbuja de capacidad de bloques: fondo oscuro de la academia. */
+#capacity {
+  background-color: rgba(61, 89, 161, 0.9);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(122, 162, 247, 0.25);
+}

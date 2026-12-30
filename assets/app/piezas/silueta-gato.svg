@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -50 52 54">
+<!-- silueta-gato: un gato a contraluz; apoya en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-muro-sombra{fill:#1b1433}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-muro-sombra" opacity=".82" d="M-12 0C-16 -26 -2 -24 -4 -36l2 -10l6 7h7l6 -7l1 12C24 -22 16 -8 14 0q16 -2 12 -18q12 18 -4 18Z"/>
+</g>
+</svg>

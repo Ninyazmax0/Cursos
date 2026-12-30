@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Movimiento: lo que respira solo, lo que reacciona y las celebraciones.
+   Se usan `translate`, `rotate` y `scale` para no pisar los `transform` de cada pieza.
+   :where() deja estas reglas flojas, así los :hover de cada vista siguen mandando.
+   ========================================================================== */
+.por-entrar { opacity: 0; }
+
+/* ---------- Lo que respira solo ---------- */
+/* En el camino de un curso hay cien linternas: allí solo se mece la que toca. */
+:where(:root[data-movimiento='si']) .linterna:not(.nodo .linterna),
+:where(:root[data-movimiento='si']) .nodo.actual .linterna { transform-origin: 50% 0; animation: mecer-suave 5s ease-in-out infinite; }
+:where(:root[data-movimiento='si']) :nth-child(2n) .linterna { animation-delay: -1.7s; }
+:where(:root[data-movimiento='si']) :nth-child(3n) .linterna { animation-delay: -3.3s; }
+
+:where(:root[data-movimiento='si']) .vacio > svg,
+:where(:root[data-movimiento='si']) .final > svg,
+:where(:root[data-movimiento='si']) .cargando svg { animation: respirar 3.2s ease-in-out infinite; }
+
+:where(:root[data-movimiento='si']) .estampa.obtenida .sello { animation: sello-vivo 6s ease-in-out infinite; }
+:where(:root[data-movimiento='si']) .estampa:nth-child(3n) .sello { animation-delay: 2s; }
+:where(:root[data-movimiento='si']) .estampa:nth-child(3n + 1) .sello { animation-delay: 4s; }
+
+:where(:root[data-movimiento='si']) .caseta .ico,
+:where(:root[data-movimiento='si']) .juego .ico { animation: respirar 3s ease-in-out infinite; }
+
+:where(:root[data-movimiento='si']) .barra > i {
+  background-image: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, .45) 50%, transparent 68%);
+  background-size: 260% 100%; animation: brillo 4.6s ease-in-out infinite;
+}
+:where(:root[data-movimiento='si']) .boton.farol,
+:where(:root[data-movimiento='si']) .boton.principal {
+  background-image: linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, .45) 50%, transparent 58%);
+  background-size: 260% 100%; animation: brillo 4.6s ease-in-out infinite;
+}
+
+/* Fuego y moneda de la cinta */
+:where(:root[data-movimiento='si']) .cinta .ficha.farol .ico { transform-origin: 50% 100%; animation: llama 1.3s ease-in-out infinite; }
+:where(:root[data-movimiento='si']) .cinta .ficha.oro .ico { animation: voltear 5s ease-in-out infinite; }
+
+/* ---------- Ahorro: lo que no se ve o no se mira, descansa ---------- */
+.escena-arte.viva-capas > svg { will-change: transform; } /* cada capa se repinta por su cuenta */
+.escena-arte.dormida *,
+.lugar:not(:hover):not(:focus-visible) .escena-arte *,
+.puestos .puesto:not(:hover):not(:focus-visible):not(.puesta) .retrato * { animation-play-state: paused !important; }
+
+:root[data-ligero] .escena-arte *, :root[data-ligero] .retrato *, :root[data-ligero] .linterna, :root[data-ligero] .linterna *,
+:root[data-ligero] .boton, :root[data-ligero] .barra > i, :root[data-ligero] .sello, :root[data-ligero] .cinta .ico,
+:root[data-ligero] .juego .ico, :root[data-ligero] .caseta .ico { animation-play-state: paused !important; }
+:root[data-ligero] .ambiente { display: none; }
+
+/* ---------- Encabezados ---------- */
+.cabecera h1::after {
+  content: ''; display: block; width: 132px; height: 6px; margin-top: 6px; border-radius: 9px;
+  background: linear-gradient(90deg, var(--sello), var(--farol) 55%, transparent); transform-origin: left;
+}
+:where(:root[data-movimiento='si']) .cabecera h1::after { animation: trazo .9s .3s cubic-bezier(.2, .8, .2, 1) backwards; }
+:where(:root[data-movimiento='si']) .cinta-titulo { animation: asomar .45s ease-out backwards; }
+
+:where(:root[data-movimiento='si']) .portada-texto > * { animation: asomar .75s cubic-bezier(.2, .9, .3, 1.2) backwards; }
+:where(:root[data-movimiento='si']) .portada-texto > :nth-child(2) { animation-delay: .14s; }
+:where(:root[data-movimiento='si']) .portada-texto > :nth-child(3) { animation-delay: .28s; }
+:where(:root[data-movimiento='si']) .portada-texto > :nth-child(4) { animation-delay: .42s; }
+
+/* ---------- Al tocar ---------- */
+.riel .paso .ico, .astro-icono { transition: scale .2s; }
+.juego, .estampa, .caseta { transition: translate .2s cubic-bezier(.2, .9, .3, 1.4), border-color .2s; }
+.juego:hover, .estampa:hover { translate: 0 -6px; }
+.puesto .retrato { transition: scale .25s cubic-bezier(.2, .9, .3, 1.5); }
+.puesto:hover .retrato { scale: 1.16; }
+:where(:root[data-movimiento='si']) .riel .paso:hover .ico { animation: menear .55s ease-in-out; }
+:where(:root[data-movimiento='si']) .riel .paso[aria-current] .ico { animation: aterrizar .6s cubic-bezier(.2, .9, .3, 1.5); }
+:root[data-movimiento='si'] .riel-marca:hover svg { animation: menear .6s ease-in-out 2; }
+
+/* ---------- Acertar y fallar ---------- */
+:root[data-movimiento='si'] .opcion.buena { animation: acierto .55s cubic-bezier(.2, .9, .3, 1.6); }
+:root[data-movimiento='si'] .opcion.mala { animation: temblar .28s 2; }
+:root[data-movimiento='si'] .final h3 { animation: estampar .7s .25s backwards; }
+
+/* ---------- Piezas sueltas que crea animar.js ---------- */
+.ambiente { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 40; transition: opacity .4s; }
+.ambiente i { position: absolute; left: var(--x); scale: var(--s); }
+.ambiente .flor { top: -24px; width: 13px; height: 10px; border-radius: 90% 0 90% 0; background: #ffaec6; opacity: .65; animation: caer-flor var(--t) linear var(--r) infinite; }
+.ambiente .luz { top: var(--y); width: 5px; height: 5px; border-radius: 50%; background: #ffe7a6; box-shadow: 0 0 10px 3px rgba(255, 208, 105, .6); animation: vagar var(--t) ease-in-out var(--r) infinite, titilar 2.7s ease-in-out var(--r) infinite; }
+:root[data-tema='dia'] .ambiente .luz { display: none; }
+:root[data-tema='dia'] .ambiente .flor { background: #f27ba0; }
+/* Donde se lee, el ambiente se aparta. */
+body[data-sala='leccion'] .ambiente, body[data-sala='desafio'] .ambiente,
+body[data-sala='taller'] .ambiente, body[data-sala='chat'] .ambiente { opacity: .25; }
+
+.chispa-fiesta, .farol-fiesta, .onda-toque, .suma-flotante { position: fixed; z-index: 95; pointer-events: none; }
+.chispa-fiesta { width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 50%; }
+.chispa-fiesta.petalo { width: 12px; height: 9px; border-radius: 90% 0 90% 0; }
+.chispa-fiesta.estrella { width: 13px; height: 13px; border-radius: 0; clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%); }
+.farol-fiesta {
+  bottom: -60px; width: 30px; height: 40px; border-radius: 46% / 40%;
+  background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(120, 30, 20, .28) 7px 8px), radial-gradient(circle at 50% 55%, #ffe9a8, #ff9e64 55%, #f7505c);
+  box-shadow: 0 0 26px 8px rgba(255, 158, 100, .45);
+}
+.farol-fiesta::before, .farol-fiesta::after { content: ''; position: absolute; left: 8px; width: 14px; height: 5px; border-radius: 2px; background: #3b2416; }
+.farol-fiesta::before { top: -3px; }
+.farol-fiesta::after { bottom: -3px; }
+.onda-toque { width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 2px solid var(--farol); background: color-mix(in srgb, var(--farol) 22%, transparent); }
+.suma-flotante { font: 900 1rem var(--f-titulo); color: var(--oro, #e0af68); text-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
+
+/* ---------- Puertas al entrar ---------- */
+html[data-puertas]::before, html[data-puertas]::after {
+  content: ''; position: fixed; top: 0; bottom: 0; width: 50.5%; z-index: 999;
+  background-color: #1b1c30;
+}
+html[data-puertas]::before {
+  left: 0; border-right: 6px solid #f7505c;
+  background-image: radial-gradient(circle at 100% 50%, #f7505c 0 62px, #ff9e64 63px 68px, transparent 69px),
+    repeating-linear-gradient(90deg, transparent 0 74px, rgba(255, 255, 255, .09) 74px 78px),
+    repeating-linear-gradient(0deg, transparent 0 96px, rgba(255, 255, 255, .09) 96px 100px);
+}
+html[data-puertas]::after {
+  right: 0; border-left: 6px solid #f7505c;
+  background-image: radial-gradient(circle at 0% 50%, #f7505c 0 62px, #ff9e64 63px 68px, transparent 69px),
+    repeating-linear-gradient(90deg, transparent 0 74px, rgba(255, 255, 255, .09) 74px 78px),
+    repeating-linear-gradient(0deg, transparent 0 96px, rgba(255, 255, 255, .09) 96px 100px);
+}
+html[data-puertas='cerrar']::before { animation: cerrar-izq .55s cubic-bezier(.6, 0, .25, 1) both; }
+html[data-puertas='cerrar']::after { animation: cerrar-der .55s cubic-bezier(.6, 0, .25, 1) both; }
+/* Cerradas mientras carga la app. Si algo fallara, se abren solas. */
+html[data-puertas='cerradas']::before { animation: abrir-izq .7s 6s cubic-bezier(.6, 0, .25, 1) forwards; }
+html[data-puertas='cerradas']::after { animation: abrir-der .7s 6s cubic-bezier(.6, 0, .25, 1) forwards; }
+html[data-puertas='abrir']::before { animation: abrir-izq .8s .12s cubic-bezier(.6, 0, .25, 1) forwards; }
+html[data-puertas='abrir']::after { animation: abrir-der .8s .12s cubic-bezier(.6, 0, .25, 1) forwards; }
+
+@keyframes mecer-suave { 0%, 100% { rotate: -3.5deg; } 50% { rotate: 3.5deg; } }
+@keyframes respirar { 50% { translate: 0 -6px; } }
+@keyframes sello-vivo { 0%, 80%, 100% { scale: 1; rotate: 0deg; } 87% { scale: 1.14; rotate: 9deg; } 93% { scale: .97; rotate: -3deg; } }
+@keyframes brillo { 0%, 55% { background-position: 150% 0; } 85%, 100% { background-position: -50% 0; } }
+@keyframes llama { 50% { scale: .92 1.2; rotate: 4deg; } }
+@keyframes voltear { 0%, 78%, 100% { scale: 1 1; } 86% { scale: .08 1; } 94% { scale: 1 1; } }
+@keyframes trazo { from { scale: 0 1; } }
+@keyframes asomar { from { opacity: 0; translate: -34px 0; } }
+@keyframes menear { 25% { rotate: -16deg; } 60% { rotate: 12deg; } }
+@keyframes aterrizar { from { translate: 0 -10px; scale: 1.4; } }
+@keyframes acierto { 45% { scale: 1.06; } }
+@keyframes caer-flor { to { translate: -13vw 108vh; rotate: 620deg; } }
+@keyframes vagar { 33% { translate: 46px -64px; } 66% { translate: -34px -28px; } }
+@keyframes titilar { 50% { opacity: .12; } }
+@keyframes cerrar-izq { from { translate: -101% 0; } }
+@keyframes cerrar-der { from { translate: 101% 0; } }
+@keyframes abrir-izq { to { translate: -101% 0; visibility: hidden; } }
+@keyframes abrir-der { to { translate: 101% 0; visibility: hidden; } }
+
+@media print { .por-entrar { opacity: 1 !important; } .ambiente { display: none; } }

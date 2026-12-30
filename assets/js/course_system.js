@@ -28,6 +28,17 @@ async function saveQuizScore(score, total, courseId, levelNumber) {
             console.error(' Error saving quiz history:', e);
         }
     }
+
+    // Logros derivados de completar un nivel: racha diaria, examen perfecto y secretos
+    try {
+        if (typeof window.checkStreakAchievement === 'function') window.checkStreakAchievement();
+        if (score === total && levelNumber >= 20 && typeof window.tryAwardQuizGenius === 'function') {
+            window.tryAwardQuizGenius();
+        }
+        if (typeof window.checkSecretUnlocks === 'function') window.checkSecretUnlocks();
+    } catch (e) {
+        console.error(' Error awarding level achievements:', e);
+    }
 }
 
 // ===== BOTÓN SIGUIENTE NIVEL =====
@@ -64,12 +75,12 @@ function showNextLevelButton(currentLevelIndex) {
         
         // Disparar logro de curso maestro al ver este boton 
         try {
-            if (window.COURSE_ID) {
+            if (typeof COURSE_ID !== 'undefined') {
                 import('./achievements.js').then(m => {
-                    if (window.COURSE_ID === 'python') m.checkAchievement('python_master');
-                    if (window.COURSE_ID === 'ruby') m.checkAchievement('ruby_master');
-                    if (window.COURSE_ID === 'web') m.checkAchievement('web_master');
-                    if (window.COURSE_ID === 'database') m.checkAchievement('db_master');
+                    if (COURSE_ID === 'python') m.checkAchievement('python_master');
+                    if (COURSE_ID === 'ruby') m.checkAchievement('ruby_master');
+                    if (COURSE_ID === 'web') m.checkAchievement('web_master');
+                    if (COURSE_ID === 'database') m.checkAchievement('db_master');
                 });
             }
         } catch(e){}
@@ -81,9 +92,9 @@ function showNextLevelButton(currentLevelIndex) {
             if (currentLevelIndex === 4) m.checkAchievement('novice_dev');
             if (currentLevelIndex === 9) m.checkAchievement('half_way');
             if (currentLevelIndex === 14) {
-                if (window.COURSE_ID === 'ruby') m.checkAchievement('ruby_expert');
-                if (window.COURSE_ID === 'web') m.checkAchievement('web_expert');
-                if (window.COURSE_ID === 'database') m.checkAchievement('db_expert');
+                if (typeof COURSE_ID !== 'undefined' && COURSE_ID === 'ruby') m.checkAchievement('ruby_expert');
+                if (typeof COURSE_ID !== 'undefined' && COURSE_ID === 'web') m.checkAchievement('web_expert');
+                if (typeof COURSE_ID !== 'undefined' && COURSE_ID === 'database') m.checkAchievement('db_expert');
             }
         });
     } catch(e){}
@@ -104,3 +115,10 @@ window.tryAwardSandboxExplorer = async function() {
         m.checkAchievement('sandbox_explorer');
     } catch(e){}
 };
+
+// Botón "Limpiar" de la consola de los cursos
+function clearConsole(containerId) {
+    const el = document.getElementById(containerId);
+    if (el) el.innerHTML = '';
+}
+window.clearConsole = clearConsole;

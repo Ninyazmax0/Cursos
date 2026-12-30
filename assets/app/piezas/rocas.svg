@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -48 213 56">
+<!-- rocas: grupo de cuatro piedras; apoya en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-piedra{fill:#4f5388}
+.f-piedra-luz{fill:#868cc2}
+.f-piedra-sombra{fill:#282a54}
+.s-linea{stroke:#090819}
+.f-hoja-luz{fill:#45ad8c}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-piedra" d="M-92.5 0L-83.7 -10.5L-76 -16.2L-68.7 -21.3L-61.3 -18.9L-52.1 -10L-45.2 0Z"/>
+<path class="f-piedra-luz" opacity=".6" d="M-83.7 -10.5L-76 -16.2L-68.7 -21.3L-72.6 -9.8L-79.2 -4.4Z"/>
+<path class="f-piedra-sombra" opacity=".8" d="M-68.7 -21.3L-61.3 -18.9L-52.1 -10L-45.2 0L-63.2 0L-67.9 -10.9Z"/>
+<path class="s-linea nf" stroke-width="1.8" opacity=".75" d="M-92.5 0L-83.7 -10.5L-76 -16.2L-68.7 -21.3L-61.3 -18.9L-52.1 -10L-45.2 0"/>
+<path class="f-hoja-luz" opacity=".75" d="M-83.1 -17.6a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0zM-79.7 -13.9a3.2 3.2 0 1 0 6.3 0a3.2 3.2 0 1 0 -6.3 0zM-69.6 -18.5a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0zM-76.3 -13.4a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0zM-72.9 -14.3a3 3 0 1 0 6.1 0a3 3 0 1 0 -6.1 0z"/>
+<path class="f-piedra" d="M-62 0L-52.2 -10.5L-48.7 -24.4L-39.3 -23.2L-30.2 -22.5L-24.1 -11.8L-15.8 0Z"/>
+<path class="f-piedra-luz" opacity=".6" d="M-52.2 -10.5L-48.7 -24.4L-39.3 -23.2L-42.6 -12.4L-49.1 -5.5Z"/>
+<path class="f-piedra-sombra" opacity=".8" d="M-39.3 -23.2L-30.2 -22.5L-24.1 -11.8L-15.8 0L-33.3 0L-38 -13.8Z"/>
+<path class="s-linea nf" stroke-width="1.8" opacity=".75" d="M-62 0L-52.2 -10.5L-48.7 -24.4L-39.3 -23.2L-30.2 -22.5L-24.1 -11.8L-15.8 0"/>
+<path class="f-hoja-luz" opacity=".75" d="M-43.1 -23.1a2 2 0 1 0 3.9 0a2 2 0 1 0 -3.9 0zM-53.7 -22.7a2.5 2.5 0 1 0 4.9 0a2.5 2.5 0 1 0 -4.9 0zM-38.5 -22.7a3.8 3.8 0 1 0 7.6 0a3.8 3.8 0 1 0 -7.6 0zM-49.5 -23.1a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0zM-42.3 -20.7a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0z"/>
+<path class="f-piedra" d="M-12.5 0L-2.9 -11.6L0.3 -24.5L5.2 -21L17.6 -19.4L23 -11.5L28.2 0Z"/>
+<path class="f-piedra-luz" opacity=".6" d="M-2.9 -11.6L0.3 -24.5L5.2 -21L4.6 -10.9L-1.1 -4.9Z"/>
+<path class="f-piedra-sombra" opacity=".8" d="M5.2 -21L17.6 -19.4L23 -11.5L28.2 0L12.7 0L8.7 -12.2Z"/>
+<path class="s-linea nf" stroke-width="1.8" opacity=".75" d="M-12.5 0L-2.9 -11.6L0.3 -24.5L5.2 -21L17.6 -19.4L23 -11.5L28.2 0"/>
+<path class="f-hoja-luz" opacity=".75" d="M-2.1 -18.4a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0zM-5.6 -16.9a2.3 2.3 0 1 0 4.7 0a2.3 2.3 0 1 0 -4.7 0zM2.9 -19.8a1.9 1.9 0 1 0 3.9 0a1.9 1.9 0 1 0 -3.9 0zM4.9 -16.8a2.1 2.1 0 1 0 4.1 0a2.1 2.1 0 1 0 -4.1 0zM3.9 -15.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z"/>
+<path class="f-piedra" d="M33.5 0L46.8 -23.3L60.4 -38.6L68.2 -39.9L78.1 -34.5L95 -18.7L104.9 0Z"/>
+<path class="f-piedra-luz" opacity=".6" d="M46.8 -23.3L60.4 -38.6L68.2 -39.9L63.5 -20L53.5 -8.9Z"/>
+<path class="f-piedra-sombra" opacity=".8" d="M68.2 -39.9L78.1 -34.5L95 -18.7L104.9 0L77.8 0L70.6 -22.2Z"/>
+<path class="s-linea nf" stroke-width="1.8" opacity=".75" d="M33.5 0L46.8 -23.3L60.4 -38.6L68.2 -39.9L78.1 -34.5L95 -18.7L104.9 0"/>
+<path class="f-hoja-luz" opacity=".75" d="M60.9 -36.4a2.1 2.1 0 1 0 4.3 0a2.1 2.1 0 1 0 -4.3 0zM49.9 -34.6a1.5 1.5 0 1 0 2.9 0a1.5 1.5 0 1 0 -2.9 0zM48.5 -31.7a2.3 2.3 0 1 0 4.7 0a2.3 2.3 0 1 0 -4.7 0zM69.6 -27.9a3.8 3.8 0 1 0 7.7 0a3.8 3.8 0 1 0 -7.7 0zM68.9 -34.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0z"/>
+</g>
+</svg>

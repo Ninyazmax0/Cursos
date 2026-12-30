@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es" class="dark academia-ui ac-page-arcadia-laberinto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laberinto de Lógica - Arcadia</title>
+<link rel="stylesheet" href="assets/css/tailwind.min.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --tokyo-bg: #1a1b26;
+        --tokyo-fg: #a9b1d6;
+        --tokyo-card: #24283b;
+        --tokyo-border: #414868;
+        --tokyo-blue: #7aa2f7;
+        --tokyo-cyan: #7dcfff;
+        --tokyo-magenta: #bb9af7;
+        --tokyo-green: #9ece6a;
+        --tokyo-red: #f7768e;
+        --tokyo-yellow: #e0af68;
+        --tokyo-orange: #ff9e64;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--tokyo-bg);
+        color: var(--tokyo-fg);
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .background-container {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+    }
+    .background-day, .background-night {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity .5s ease;
+    }
+    body:not(.dark) .background-day { opacity: 1; }
+    .dark .background-night { opacity: 1; }
+
+    /* Contenedor principal idéntico al patrón de la academia */
+    .content-box {
+        position: fixed;
+        inset: 1.5rem;
+        background: rgba(26, 27, 38, 0.92);
+        border: 1px solid rgba(122, 162, 247, 0.15);
+        border-radius: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        backdrop-filter: blur(24px) saturate(150%);
+        -webkit-backdrop-filter: blur(24px) saturate(150%);
+        box-shadow:
+            0 25px 80px rgba(0, 0, 0, 0.6),
+            0 0 80px rgba(122, 162, 247, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 1.5rem;
+        border-bottom: 1px solid rgba(187, 154, 247, 0.15);
+        background: rgba(36, 40, 59, 0.5);
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .head-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-width: 0;
+    }
+
+    .btn-secondary {
+        background: rgba(26, 27, 38, 0.8);
+        border: 1px solid rgba(122, 162, 247, 0.4);
+        color: var(--tokyo-blue);
+        padding: 0.5rem 1.25rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+    }
+    .btn-secondary:hover {
+        background: var(--tokyo-blue);
+        color: #1a1b26;
+        box-shadow: 0 0 20px rgba(122, 162, 247, 0.3);
+    }
+
+    .brand-badge {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.75rem;
+        background: linear-gradient(135deg, #bb9af7, #7aa2f7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1a1b26;
+        flex-shrink: 0;
+    }
+    h1 {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #fff;
+        white-space: nowrap;
+    }
+    h1 .accent { color: var(--tokyo-blue); }
+
+    /* Selector de niveles de la academia */
+    .levels { display: flex; align-items: center; gap: 0.45rem; }
+    .lvl-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        color: var(--tokyo-magenta);
+        margin-right: 0.25rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+    .level-node {
+        min-width: 2.1rem;
+        height: 2.1rem;
+        padding: 0 0.4rem;
+        border-radius: 0.6rem;
+        border: 1px solid var(--tokyo-border);
+        background: rgba(36, 40, 59, 0.8);
+        color: var(--tokyo-fg);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+    }
+    .level-node:hover { border-color: var(--tokyo-blue); color: #fff; }
+    .level-node.active {
+        background: var(--tokyo-blue);
+        border-color: var(--tokyo-blue);
+        color: #1a1b26;
+        box-shadow: 0 0 14px rgba(122, 162, 247, 0.35);
+    }
+    .level-node.done b { display: none; }
+    .level-node.done .done-icon { display: inline-flex; }
+    .level-node .done-icon { display: none; color: inherit; }
+    .level-node.done:not(.active) { color: var(--tokyo-green); border-color: rgba(158, 206, 106, 0.45); }
+
+    .theme-toggle {
+        width: 2.1rem;
+        height: 2.1rem;
+        border-radius: 0.6rem;
+        border: 1px solid var(--tokyo-border);
+        background: rgba(36, 40, 59, 0.8);
+        color: var(--tokyo-fg);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+        flex-shrink: 0;
+    }
+    .theme-toggle:hover { border-color: var(--tokyo-magenta); color: #fff; }
+
+    /* Franja informativa */
+    .info-bar {
+        display: flex;
+        align-items: center;
+        gap: 1.4rem;
+        padding: 0.55rem 1.5rem;
+        border-bottom: 1px solid rgba(122, 162, 247, 0.1);
+        background: rgba(26, 27, 38, 0.5);
+        font-size: 0.78rem;
+        flex-wrap: wrap;
+    }
+    .info-bar .item { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--tokyo-fg); }
+    .info-bar .item strong { color: var(--tokyo-blue); font-weight: 600; }
+    .info-bar .item .k {
+        font-family: 'JetBrains Mono', monospace;
+        background: rgba(122, 162, 247, 0.12);
+        border: 1px solid rgba(122, 162, 247, 0.25);
+        color: var(--tokyo-cyan);
+        padding: 0.1rem 0.55rem;
+        border-radius: 0.4rem;
+        font-size: 0.7rem;
+    }
+
+    /* Marco del juego */
+    .frame { flex: 1; padding: 0.9rem; display: flex; min-height: 0; }
+    .frame iframe {
+        flex: 1;
+        border: 1px solid rgba(122, 162, 247, 0.15);
+        border-radius: 0.9rem;
+        background: #fff;
+        box-shadow: 0 0 40px rgba(122, 162, 247, 0.04);
+    }
+
+    /* Tema claro: fondos claros como el resto de la academia */
+    body:not(.dark) .content-box { background: rgba(248, 250, 252, 0.92); border-color: rgba(65, 72, 104, 0.2); }
+    body:not(.dark) header { background: rgba(255, 255, 255, 0.6); border-color: rgba(187, 154, 247, 0.2); }
+    body:not(.dark) h1 { color: #24283b; }
+    body:not(.dark) .info-bar { background: rgba(255, 255, 255, 0.5); border-color: rgba(65, 72, 104, 0.12); }
+    body:not(.dark) .level-node { border-color: rgba(65, 72, 104, 0.3); background: rgba(255, 255, 255, 0.8); color: #414868; }
+    body:not(.dark) .info-bar .item strong { color: #3d59a1; }
+    body:not(.dark) .info-bar .item .k { color: #3d59a1; }
+</style>
+    <link rel="stylesheet" href="assets/css/tokyo-night-bg.css">
+
+
+    <!-- Arcadia Nocturne: sistema visual compartido -->
+    <link rel="stylesheet" href="assets/css/academia-ui.css">
+    <script src="assets/js/skeleton.js"></script>
+    <script src="assets/js/academia-shell.js"></script>
+  <link rel="stylesheet" href="assets/app/css/juegos.css">
+</head>
+<body class="dark">
+<div class="background-container">
+    <div class="background-day"></div>
+    <div class="background-night"></div>
+</div>
+
+<div class="content-box">
+    <header>
+        <div class="head-left">
+            <button class="btn-secondary" onclick="window.location.href='app.html#/arcade'">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                <span class="hidden sm:inline">Volver</span>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="brand-badge">
+                    <i data-lucide="blocks" class="w-5 h-5"></i>
+                </div>
+                <h1>Laberinto <span class="accent">de Lógica</span></h1>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="levels" id="levels"></div>
+            <button class="theme-toggle" id="theme-toggle" title="Cambiar tema">
+                <i data-lucide="moon" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="info-bar">
+        <span class="item"><i data-lucide="layers" class="w-3.5 h-3.5"></i> <strong>10 niveles</strong> de pura lógica</span>
+        <span class="item"><i data-lucide="repeat" class="w-3.5 h-3.5"></i> Los bucles entran en el <strong>nivel 5</strong></span>
+        <span class="item"><i data-lucide="puzzle" class="w-3.5 h-3.5"></i> Con <strong>bloques</strong> construyes, con <span class="k">JavaScript</span> confirmas</span>
+        <span class="item"><i data-lucide="target" class="w-3.5 h-3.5"></i> Guía al personaje hasta el ordenador sin chocar</span>
+    </div>
+
+    <div class="frame">
+        <iframe id="game" title="Laberinto de Logica"></iframe>
+    </div>
+</div>
+
+<script>
+"use strict";
+const BASE = 'blockly/maze.html?lang=es';
+const STORE = 'arcadia_maze_v1';
+let state = { level: 1 };
+
+const game = document.getElementById('game');
+const levelsEl = document.getElementById('levels');
+const lvlButtons = [];
+
+function readSolved() {
+    // El juego guarda el XML resuelto en localStorage["maze"+N] (mismo origen).
+    const solved = {};
+    for (let n = 1; n <= 10; n++) {
+        try { solved[n] = !!localStorage.getItem('maze' + n); } catch(e) { solved[n] = false; }
+    }
+    return solved;
+}
+
+function renderLevels() {
+    levelsEl.innerHTML = '';
+    lvlButtons.length = 0;
+    const solved = readSolved();
+    const label = document.createElement('span');
+    label.className = 'lvl-label';
+    label.textContent = 'NIVEL';
+    levelsEl.appendChild(label);
+    for (let n = 1; n <= 10; n++) {
+        const b = document.createElement('button');
+        b.className = 'level-node';
+        b.title = 'Nivel ' + n;
+        b.onclick = () => goLevel(n);
+        const num = document.createElement('b');
+        num.textContent = n;
+        const done = document.createElement('i');
+        done.className = 'done-icon lucide';
+        done.setAttribute('data-lucide', 'check');
+        b.appendChild(done);
+        b.appendChild(num);
+        if (solved[n]) b.classList.add('done');
+        if (n === state.level) b.classList.add('active');
+        levelsEl.appendChild(b);
+        lvlButtons.push(b);
+    }
+    lucide.createIcons();
+}
+
+function refreshLevels() {
+    const solved = readSolved();
+    lvlButtons.forEach((b, i) => {
+        const n = i + 1;
+        b.classList.toggle('done', !!solved[n]);
+        b.classList.toggle('active', n === state.level);
+    });
+}
+
+function goLevel(n) {
+    state.level = n;
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){}
+    refreshLevels();
+    loadGame(n);
+}
+
+function loadGame(n) {
+    game.src = BASE + '&level=' + n;
+}
+
+// El botón "siguiente" del juego navega en su iframe; sincronizamos el marcador
+// leyendo el localStorage cada pocos segundos.
+setInterval(() => {
+    refreshLevels();
+}, 2000);
+
+// Tema heredado de la academia.
+document.body.classList.remove('dark');
+document.body.classList.add(localStorage.getItem('theme') === 'light' ? '' : 'dark');
+const toggle = document.getElementById('theme-toggle');
+const setMoon = (light) => {
+    toggle.innerHTML = '';
+    const i = document.createElement('i');
+    i.setAttribute('data-lucide', light ? 'sun' : 'moon');
+    i.className = 'w-4 h-4';
+    toggle.appendChild(i);
+    lucide.createIcons();
+};
+toggle.onclick = () => {
+    const light = document.body.classList.toggle('dark') === false;
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch(e){}
+    setMoon(light);
+    refreshLevels();
+};
+
+try {
+    const raw = localStorage.getItem(STORE);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+} catch(e){}
+renderLevels();
+setMoon(document.body.classList.contains('dark') === false);
+loadGame(state.level || 1);
+</script>
+</body>
+</html>

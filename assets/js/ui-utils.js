@@ -50,19 +50,31 @@ export function showGlobalToast(title, message, type = 'info') {
         backdrop-blur-md text-white flex gap-4 transform translate-y-20 opacity-0 
         transition-all duration-500 pointer-events-auto
     `;
-    
-    toast.innerHTML = `
-        <div class="${style.iconColor} shrink-0">
-            <i data-lucide="${style.icon}" class="w-6 h-6"></i>
-        </div>
-        <div>
-            <h4 class="font-bold text-sm mb-1">${title}</h4>
-            <p class="text-xs text-gray-300 leading-relaxed">${message}</p>
-        </div>
-        <button class="ml-auto text-gray-400 hover:text-white transition-colors" onclick="this.parentElement.remove()">
-            <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-    `;
+
+    // Construir contenido con textContent para prevenir XSS
+    const iconWrapper = document.createElement('div');
+    iconWrapper.className = `${style.iconColor} shrink-0`;
+    iconWrapper.innerHTML = `<i data-lucide="${style.icon}" class="w-6 h-6"></i>`;
+
+    const content = document.createElement('div');
+    const titleEl = document.createElement('h4');
+    titleEl.className = 'font-bold text-sm mb-1';
+    titleEl.textContent = title ?? '';
+    const messageEl = document.createElement('p');
+    messageEl.className = 'text-xs text-gray-300 leading-relaxed';
+    messageEl.textContent = message ?? '';
+    content.appendChild(titleEl);
+    content.appendChild(messageEl);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'ml-auto text-gray-400 hover:text-white transition-colors';
+    closeBtn.setAttribute('aria-label', 'Cerrar');
+    closeBtn.innerHTML = '<i data-lucide="x" class="w-4 h-4"></i>';
+    closeBtn.addEventListener('click', () => toast.remove());
+
+    toast.appendChild(iconWrapper);
+    toast.appendChild(content);
+    toast.appendChild(closeBtn);
 
     container.appendChild(toast);
     

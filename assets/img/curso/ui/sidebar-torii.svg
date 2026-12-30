@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 208" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sbSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1134" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#3a1e6e" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#8a3fa0"/>
+    </linearGradient>
+    <radialGradient id="sbMoonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9bf" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffe9bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sbBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2282"/>
+      <stop offset="1" stop-color="#1c0d34"/>
+    </linearGradient>
+    <linearGradient id="sbPillar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a124c"/>
+      <stop offset="1" stop-color="#140927"/>
+    </linearGradient>
+    <filter id="sbBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="sbSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <rect width="416" height="208" fill="url(#sbSky)"/>
+
+  <g fill="#f6d7ff" opacity="0.7">
+    <circle cx="58" cy="40" r="1.2"/>
+    <circle cx="96" cy="24" r="1"/>
+    <circle cx="142" cy="52" r="1.1"/>
+    <circle cx="298" cy="30" r="1.1"/>
+    <circle cx="346" cy="48" r="1"/>
+    <circle cx="376" cy="22" r="1.2"/>
+    <circle cx="252" cy="18" r="0.9"/>
+  </g>
+
+  <circle cx="318" cy="64" r="64" fill="url(#sbMoonGlow)"/>
+  <circle cx="318" cy="64" r="30" fill="#ffe6b8"/>
+
+  <ellipse cx="208" cy="168" rx="150" ry="44" fill="#d85bb4" opacity="0.3" filter="url(#sbBlur)"/>
+
+  <path d="M0 176 Q52 150 108 170 Q160 146 208 162 Q262 142 312 168 Q364 150 416 176 L416 208 L0 208 Z" fill="#1a0c33" opacity="0.95"/>
+
+  <g>
+    <path d="M100 52 Q208 32 316 52 L308 68 Q208 50 108 68 Z" fill="url(#sbBeam)"/>
+    <path d="M100 52 Q208 32 316 52" fill="none" stroke="#f0a8ff" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+    <path d="M116 73 Q208 57 300 73 L296 84 Q208 69 120 84 Z" fill="#24113f"/>
+    <path d="M116 73 Q208 57 300 73" fill="none" stroke="#c784ff" stroke-opacity="0.4" stroke-width="1.4" stroke-linecap="round"/>
+    <rect x="198" y="72" width="20" height="40" rx="3" fill="#1e0d38"/>
+    <rect x="130" y="104" width="156" height="12" rx="4" fill="#23113f"/>
+    <rect x="130" y="104" width="156" height="12" rx="4" fill="none" stroke="#c784ff" stroke-opacity="0.3" stroke-width="1"/>
+    <path d="M144 78 L162 78 L172 188 L154 188 Z" fill="url(#sbPillar)"/>
+    <path d="M272 78 L254 78 L244 188 L262 188 Z" fill="url(#sbPillar)"/>
+    <path d="M146 80 L160 80 L169 184 L156 184 Z" fill="#5a2c9c" opacity="0.28"/>
+    <path d="M270 80 L256 80 L247 184 L260 184 Z" fill="#5a2c9c" opacity="0.28"/>
+    <rect x="146" y="180" width="34" height="12" rx="5" fill="#150a29"/>
+    <rect x="236" y="180" width="34" height="12" rx="5" fill="#150a29"/>
+  </g>
+
+  <g>
+    <path d="M0 208 L0 168 Q34 148 72 166 Q112 150 146 180 L152 208 Z" fill="#190b31"/>
+    <path d="M416 208 L416 166 Q382 146 346 166 Q306 150 272 182 L266 208 Z" fill="#190b31"/>
+  </g>
+
+  <g>
+    <path d="M0 92 Q44 86 86 60" fill="none" stroke="#31174f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M60 74 Q76 66 88 52" fill="none" stroke="#31174f" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#f78fc4">
+      <circle cx="24" cy="88" r="7"/>
+      <circle cx="48" cy="80" r="9"/>
+      <circle cx="76" cy="64" r="8"/>
+      <circle cx="92" cy="50" r="6"/>
+      <circle cx="60" cy="60" r="5" opacity="0.85"/>
+    </g>
+    <g fill="#ffd9ec" opacity="0.8">
+      <circle cx="48" cy="80" r="2"/>
+      <circle cx="76" cy="64" r="2"/>
+      <circle cx="24" cy="88" r="1.6"/>
+    </g>
+    <path d="M416 100 Q376 92 340 68" fill="none" stroke="#31174f" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#f78fc4">
+      <circle cx="392" cy="96" r="7"/>
+      <circle cx="366" cy="86" r="8"/>
+      <circle cx="344" cy="70" r="7"/>
+      <circle cx="326" cy="58" r="5" opacity="0.85"/>
+    </g>
+    <g fill="#ffd9ec" opacity="0.8">
+      <circle cx="392" cy="96" r="1.6"/>
+      <circle cx="366" cy="86" r="2"/>
+    </g>
+  </g>
+
+  <g fill="#f78fc4" opacity="0.8">
+    <ellipse cx="112" cy="112" rx="4" ry="2.4" transform="rotate(-24 112 112)"/>
+    <ellipse cx="292" cy="126" rx="4" ry="2.4" transform="rotate(22 292 126)"/>
+    <ellipse cx="182" cy="148" rx="3.4" ry="2" transform="rotate(-18 182 148)"/>
+    <ellipse cx="238" cy="140" rx="3.4" ry="2" transform="rotate(30 238 140)"/>
+  </g>
+
+  <g>
+    <circle cx="46" cy="172" r="10" fill="#ffb86c" opacity="0.45" filter="url(#sbSoft)"/>
+    <circle cx="46" cy="172" r="3.4" fill="#ffd9a0"/>
+    <circle cx="370" cy="160" r="9" fill="#ffb86c" opacity="0.4" filter="url(#sbSoft)"/>
+    <circle cx="370" cy="160" r="3" fill="#ffd9a0"/>
+  </g>
+</svg>

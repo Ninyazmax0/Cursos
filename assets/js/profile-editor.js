@@ -1,281 +1,302 @@
 // ========================================
 // EDITOR DE PERFILES - Profile Editing System
 // ========================================
-// Sistema para editar bio, tags y redes sociales de usuarios
+// Sistema para editar bio, tags, avatar y redes sociales de usuarios
 
 import { db } from './firebase-config.js';
-import { doc, updateDoc, getDoc } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js';
+import { doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js';
+import { uploadToFirebaseStorage } from './firebase-storage.js';
+import { showGlobalToast } from './ui-utils.js';
+
+// Escapado HTML para prevenir XSS (texto de usuario insertado en el DOM)
+function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str ?? '';
+    return div.innerHTML;
+}
+
+function fallbackAvatar(name) {
+    return 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name || 'Estudiante') + '&background=1a1b26&color=c0caf5';
+}
+
+let currentTags = [];
+let uploadedAvatarDataUrl = null;
+let originalAvatarSrc = '';
 
 // Mostrar modal de edición
-export function openEditProfileModal(userData) {
+export async function openEditProfileModal(userData) {
+    let user = { ...(userData || {}) };
+
+    // Refrescar desde Firestore para no editar datos viejos de localStorage
+    if (user.id) {
+        try {
+            const snap = await getDoc(doc(db, 'users', user.id));
+            if (snap.exists()) user = { ...user, ...snap.data(), id: snap.id };
+        } catch (error) {
+            console.warn('No se pudo refrescar el perfil desde Firestore:', error);
+        }
+    }
+
+    document.getElementById('edit-profile-modal')?.remove();
+    uploadedAvatarDataUrl = null;
+    currentTags = Array.isArray(user.tags) ? user.tags.slice(0, 5) : [];
+    originalAvatarSrc = user.avatar || fallbackAvatar(user.name);
+
+    const socialFields = [
+        { key: 'github', icon: 'github', label: 'GitHub', ph: 'usuario' },
+        { key: 'instagram', icon: 'instagram', label: 'Instagram', ph: '@usuario' },
+        { key: 'twitter', icon: 'twitter', label: 'Twitter / X', ph: '@usuario' },
+        { key: 'linkedin', icon: 'linkedin', label: 'LinkedIn', ph: 'usuario' },
+        { key: 'website', icon: 'link', label: 'Sitio web', ph: 'https://…' }
+    ];
+
     const modalHTML = `
-        <div id="edit-profile-modal" class="fixed inset-0 bg-[#0f1016]/80 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-            <div class="bg-[#1a1b26]/90 border border-[#414868] rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative">
-                
-                <!-- Header with Glass Effect -->
-                <div class="sticky top-0 z-10 bg-[#1a1b26]/95 backdrop-blur-xl border-b border-[#414868] p-6 flex justify-between items-center">
-                    <h2 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
-                        Editar Identidad
-                    </h2>
-                    <button onclick="closeEditProfileModal()" class="p-2 hover:bg-white/5 rounded-full text-gray-400 hover:text-white transition-colors">
-                        <i data-lucide="x" class="w-6 h-6"></i>
-                    </button>
-                </div>
-                
-                <form id="edit-profile-form" class="p-8 space-y-8">
-                    <!-- Bio Section -->
-                    <div class="space-y-2">
-                        <label class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Tu Historia (Bio)</label>
-                        <div class="relative group">
-                            <textarea
-                                id="edit-bio"
-                                maxlength="200"
-                                rows="3"
-                                class="w-full px-5 py-4 bg-[#24283b] border border-[#414868] rounded-xl text-gray-200 resize-none focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all placeholder-gray-600"
-                                placeholder="Escribe algo legendario..."
-                            >${userData.bio || ''}</textarea>
-                            <div class="absolute bottom-3 right-3 text-xs text-gray-500 font-mono bg-[#1a1b26] px-2 py-1 rounded ml-auto">
-                                <span id="bio-count">0</span>/200
-                            </div>
-                        </div>
+        <div id="edit-profile-modal" class="pf-modal" role="dialog" aria-modal="true" aria-labelledby="pf-edit-title">
+            <div class="pf-modal-panel">
+                <header class="pf-modal-head">
+                    <div>
+                        <p class="pf-kicker">Archivo / identidad</p>
+                        <h2 id="pf-edit-title">Editar perfil</h2>
+                        <p class="pf-modal-sub">Tu historia, tus habilidades, tu avatar y tus enlaces.</p>
                     </div>
-                    
-                    <!-- Tags Section -->
-                    <div class="space-y-2">
-                        <div class="flex justify-between items-end">
-                            <label class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Etiquetas</label>
-                            <span class="text-xs text-gray-500">Máx. 5 habilidades</span>
+                    <button type="button" class="pf-icon-btn" onclick="closeEditProfileModal()" aria-label="Cerrar">
+                        <i data-lucide="x"></i>
+                    </button>
+                </header>
+
+                <form id="edit-profile-form" class="pf-modal-body" novalidate>
+                    <section class="pf-field">
+                        <div class="pf-field-head">
+                            <label for="edit-bio">Tu historia</label>
+                            <span><span id="bio-count">0</span>/200</span>
                         </div>
-                        
-                        <div class="bg-[#24283b] border border-[#414868] rounded-xl p-4 transition-all focus-within:border-purple-500/50">
-                            <div id="tags-container" class="flex flex-wrap gap-2 mb-3 min-h-[32px]">
-                                <!-- Dynamic Tags Injected Here -->
-                            </div>
-                            <div class="flex gap-2">
+                        <textarea
+                            id="edit-bio"
+                            maxlength="200"
+                            rows="3"
+                            class="pf-textarea"
+                            placeholder="Escribe algo que te represente…"
+                        >${escapeHtml(user.bio || '')}</textarea>
+                    </section>
+
+                    <section class="pf-field">
+                        <div class="pf-field-head">
+                            <label for="new-tag-input">Habilidades</label>
+                            <span>Máx. 5</span>
+                        </div>
+                        <div class="pf-tag-editor">
+                            <div id="tags-container" class="pf-tags"></div>
+                            <div class="pf-tag-row">
                                 <input
                                     type="text"
                                     id="new-tag-input"
                                     maxlength="20"
-                                    class="flex-1 bg-transparent border-none text-gray-200 placeholder-gray-600 focus:ring-0 p-0"
-                                    placeholder="Agrega una skill (ej. React, Python)..."
+                                    class="pf-input"
+                                    placeholder="Escribe una habilidad y pulsa Enter…"
+                                    autocomplete="off"
                                 >
-                                <button type="button" onclick="addTag()" class="text-purple-400 hover:text-purple-300 transition-colors font-medium text-sm">
-                                    + AGREGAR
-                                </button>
+                                <button type="button" onclick="addTag()" class="pf-mini-btn">Añadir</button>
                             </div>
                         </div>
-                    </div>
-                    
-                    <!-- Visual Identity -->
-                    <div class="space-y-4">
-                        <label class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Identidad Visual</label>
-                        
-                        <!-- Avatar Selection -->
-                        <div class="bg-[#24283b] p-4 rounded-xl border border-[#414868]">
-                            <label class="text-xs text-gray-500 mb-2 block">Seleccionar Avatar</label>
-                            <div class="flex gap-2 overflow-x-auto pb-2 mb-3" id="avatar-selector">
-                                <!-- Injected via JS -->
+                    </section>
+
+                    <section class="pf-field">
+                        <div class="pf-field-head">
+                            <span>Avatar</span>
+                            <span>JPG, PNG o WebP</span>
+                        </div>
+                        <div class="pf-avatar-editor">
+                            <div class="pf-avatar-current">
+                                <img id="avatar-current" src="${escapeHtml(originalAvatarSrc)}" alt="Avatar actual">
                             </div>
-                            
-                            <div class="space-y-3">
-                                <!-- Subir imagen desde dispositivo -->
-                                <div class="flex items-center gap-2">
-                                    <label for="avatar-upload" class="cursor-pointer px-3 py-2 bg-accent/20 hover:bg-accent/30 text-accent rounded-lg text-sm font-medium flex items-center gap-2 transition-colors">
-                                        <i data-lucide="upload" class="w-4 h-4"></i>
+                            <div class="pf-avatar-controls">
+                                <div class="pf-upload-row">
+                                    <label for="avatar-upload" class="pf-file-btn">
+                                        <i data-lucide="upload"></i>
                                         Subir imagen
                                     </label>
                                     <input type="file" id="avatar-upload" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
-                                    <span id="upload-status" class="text-xs text-gray-500"></span>
+                                    <span id="upload-status" class="pf-upload-status"></span>
                                 </div>
-                                
-                                <!-- Preview de imagen subida -->
-                                <div id="avatar-preview-container" class="hidden items-center gap-3 p-2 bg-[#1a1b26] rounded-lg">
-                                    <img id="avatar-preview" class="w-12 h-12 rounded-full object-cover border-2 border-accent">
-                                    <div class="flex-1">
-                                        <p class="text-xs text-gray-400">Vista previa</p>
-                                        <button type="button" onclick="clearAvatarUpload()" class="text-xs text-red-400 hover:text-red-300">Eliminar</button>
-                                    </div>
+
+                                <div id="avatar-preview-container" class="pf-upload-preview hidden">
+                                    <img id="avatar-preview" alt="Vista previa">
+                                    <span>Nueva imagen lista para guardar</span>
+                                    <button type="button" onclick="clearAvatarUpload()" class="pf-link-btn">Quitar</button>
                                 </div>
-                                
-                                <!-- URL manual -->
-                                <div class="flex items-center gap-2">
-                                    <span class="text-xs text-gray-500 whitespace-nowrap">O URL propia:</span>
-                                    <input
-                                        type="url"
-                                        id="edit-avatar-url"
-                                        value="${userData.avatar && userData.avatar.startsWith('http') ? userData.avatar : ''}"
-                                        class="w-full bg-transparent border-none text-sm text-gray-300 placeholder-gray-600 focus:ring-0 p-0"
-                                        placeholder="https://..."
-                                    >
-                                </div>
+
+                                <div id="avatar-selector" class="pf-avatar-options"></div>
+
+                                <input
+                                    type="url"
+                                    id="edit-avatar-url"
+                                    class="pf-input"
+                                    value="${escapeHtml(user.avatar && user.avatar.startsWith('http') ? user.avatar : '')}"
+                                    placeholder="O pega una URL: https://…"
+                                    autocomplete="off"
+                                >
                             </div>
                         </div>
+                    </section>
 
-                        <div class="p-3 bg-purple-500/10 border border-purple-500/30 rounded-xl flex items-center justify-between">
-                            <span class="text-xs text-purple-300">Los marcos se cambian desde el botón "Mis Marcos" en tu perfil.</span>
-                            <i data-lucide="info" class="w-4 h-4 text-purple-400"></i>
+                    <section class="pf-field">
+                        <div class="pf-field-head">
+                            <span>Redes sociales</span>
+                            <span>Opcional</span>
                         </div>
-                    </div>
-
-                    <!-- Social Grid -->
-                    <div class="space-y-4">
-                        <label class="text-sm font-semibold text-gray-300 uppercase tracking-wider">Conexiones (Social)</label>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            ${Object.entries({
-                                github: 'github',
-                                instagram: 'instagram',
-                                twitter: 'twitter',
-                                linkedin: 'linkedin',
-                                website: 'link'
-                            }).map(([key, icon]) => `
-                                <div class="flex items-center gap-3 bg-[#24283b] p-3 rounded-lg border border-[#414868] focus-within:border-blue-500/50 transition-colors group">
-                                    <i data-lucide="${icon}" class="w-5 h-5 text-gray-500 group-focus-within:text-blue-400"></i>
-                                    <input
-                                        type="text"
-                                        id="edit-${key}"
-                                        value="${userData.socialLinks?.[key] || ''}"
-                                        class="w-full bg-transparent border-none text-sm text-gray-300 focus:ring-0 p-0 placeholder-gray-600"
-                                        placeholder="${key}"
-                                    >
+                        <div class="pf-social-editor">
+                            ${socialFields.map(({ key, icon, label, ph }) => `
+                                <div class="pf-social-row">
+                                    <span class="pf-social-row-icon"><i data-lucide="${icon}"></i></span>
+                                    <div class="pf-social-row-body">
+                                        <label for="edit-${key}">${label}</label>
+                                        <input
+                                            type="text"
+                                            id="edit-${key}"
+                                            value="${escapeHtml(user.socialLinks?.[key] || '')}"
+                                            placeholder="${ph}"
+                                            autocomplete="off"
+                                        >
+                                    </div>
                                 </div>
                             `).join('')}
                         </div>
-                    </div>
-                    
-                    <!-- Footer Actions -->
-                    <div class="flex gap-4 pt-6 mt-8 border-t border-[#414868]">
-                        <button
-                            type="button"
-                            onclick="closeEditProfileModal()"
-                            class="px-6 py-3 rounded-xl font-bold text-gray-400 hover:text-white hover:bg-white/5 transition-all text-sm"
-                        >
-                            CANCELAR
-                        </button>
-                        <button
-                            type="submit"
-                            class="flex-1 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-bold hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:scale-[1.02] transition-all text-sm tracking-wide"
-                        >
-                            GUARDAR CAMBIOS
-                        </button>
-                    </div>
+                    </section>
+
+                    <input type="hidden" id="edit-frame-input" value="${escapeHtml(user.equippedAura || 'aura-none')}">
+                    <p id="edit-profile-error" class="pf-form-error hidden" role="alert"></p>
                 </form>
+
+                <footer class="pf-modal-foot">
+                    <button type="button" class="pf-btn pf-btn-ghost" onclick="closeEditProfileModal()">Cancelar</button>
+                    <button type="submit" form="edit-profile-form" id="save-profile-btn" class="pf-btn pf-btn-primary">
+                        Guardar cambios
+                    </button>
+                </footer>
             </div>
         </div>
     `;
-    
-    // Populate Avatar Selector
-    import('./predefined-profiles.js').then(({ PREDEFINED_AVATARS, PROFILE_AURAS }) => {
-        // Avatars
-        const avatarSelector = document.getElementById('avatar-selector');
-        if(avatarSelector) {
-            avatarSelector.innerHTML = PREDEFINED_AVATARS.map(av => `
-                <img src="${av.url}" title="${av.name}" onclick="selectAvatar('${av.url}')" 
-                     class="w-10 h-10 rounded-full cursor-pointer hover:scale-110 transition-transform border-2 border-transparent hover:border-purple-500">
-            `).join('');
-            
-            window.selectAvatar = (url) => {
-                document.getElementById('edit-avatar-url').value = url;
-            };
-        }
-
-        // Auras/Frames
-        const frameSelector = document.getElementById('frame-selector');
-        if (frameSelector && PROFILE_AURAS) {
-            // Solo mostrar marcos que el usuario POSEE
-            const inventory = userData.inventory?.auras || [];
-            
-            frameSelector.innerHTML = PROFILE_AURAS.map(aura => {
-                const isOwned = inventory.includes(aura.id) || aura.price === 0; // 0 price are usually achievements/defaults
-                if (!isOwned && aura.id !== 'aura-none') return '';
-
-                if(aura.id === 'aura-none') {
-                     return `
-                        <div onclick="selectFrame('${aura.id}')" 
-                             class="group relative w-16 h-16 rounded-xl border border-gray-700 hover:border-purple-500 cursor-pointer flex flex-col items-center justify-center gap-1 transition-all ${userData.equippedAura === aura.id ? 'ring-2 ring-purple-500 bg-purple-500/20' : ''}"
-                             id="frame-option-${aura.id}">
-                            <i data-lucide="ban" class="w-6 h-6 text-gray-500"></i>
-                            <span class="text-[10px] text-gray-400">Sin Marco</span>
-                        </div>`;
-                }
-                return `
-                <div onclick="selectFrame('${aura.id}')" 
-                     class="group relative w-16 h-16 rounded-xl border border-gray-700 hover:border-purple-500 cursor-pointer flex flex-col items-center justify-center gap-1 transition-all ${userData.equippedAura === aura.id ? 'ring-2 ring-purple-500 bg-purple-500/20' : ''}"
-                     id="frame-option-${aura.id}">
-                    <div class="w-8 h-8 rounded-full border-2 border-gray-500 flex items-center justify-center overflow-hidden avatar-aura-container ${aura.cssClass}">
-                        <div class="w-4 h-4 bg-gray-600 rounded-full"></div>
-                    </div>
-                    <span class="text-[10px] text-gray-400 group-hover:text-white truncate max-w-full px-1">${aura.name}</span>
-                </div>
-            `}).join('');
-
-            // Helper for frames
-            window.selectFrame = (id) => {
-                // Update Hidden Input for saving
-                const input = document.getElementById('edit-frame-input');
-                if(input) input.value = id;
-
-                // Visual Feedback
-                document.querySelectorAll('[id^="frame-option-"]').forEach(el => {
-                    el.classList.remove('ring-2', 'ring-purple-500', 'bg-purple-500/20');
-                });
-                const selected = document.getElementById(`frame-option-${id}`);
-                if(selected) selected.classList.add('ring-2', 'ring-purple-500', 'bg-purple-500/20');
-            };
-        }
-    });
 
     document.body.insertAdjacentHTML('beforeend', modalHTML);
 
-    
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    // Avatares predefinidos (si el proyecto los define)
+    import('./predefined-profiles.js').then(({ PREDEFINED_AVATARS }) => {
+        const avatarSelector = document.getElementById('avatar-selector');
+        if (!avatarSelector || !Array.isArray(PREDEFINED_AVATARS) || PREDEFINED_AVATARS.length === 0) return;
+
+        avatarSelector.innerHTML = PREDEFINED_AVATARS.map(av => `
+            <img src="${escapeHtml(av.url)}" alt="${escapeHtml(av.name)}" title="${escapeHtml(av.name)}" data-avatar-url="${escapeHtml(av.url)}">
+        `).join('');
+
+        avatarSelector.querySelectorAll('img[data-avatar-url]').forEach(img => {
+            img.addEventListener('click', () => {
+                const url = img.getAttribute('data-avatar-url');
+                const urlInput = document.getElementById('edit-avatar-url');
+                const current = document.getElementById('avatar-current');
+                if (urlInput) urlInput.value = url;
+                if (current) current.src = url;
+                uploadedAvatarDataUrl = null;
+            });
+        });
+    }).catch(() => {});
+
     // Contador de bio
     const bioTextarea = document.getElementById('edit-bio');
     const bioCount = document.getElementById('bio-count');
-    bioCount.textContent = bioTextarea.value.length;
-    bioTextarea.addEventListener('input', () => {
-        bioCount.textContent = bioTextarea.value.length;
-    });
-    
-    // Form submit
-    document.getElementById('edit-profile-form').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        await saveProfileChanges(userData.id);
-    });
-    
-    // Re-init lucide icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
+    if (bioTextarea && bioCount) {
+        const syncCount = () => { bioCount.textContent = bioTextarea.value.length; };
+        syncCount();
+        bioTextarea.addEventListener('input', syncCount);
+    }
+
+    // Vista previa al cambiar la URL
+    const urlInput = document.getElementById('edit-avatar-url');
+    if (urlInput) {
+        urlInput.addEventListener('input', () => {
+            const value = urlInput.value.trim();
+            const current = document.getElementById('avatar-current');
+            if (!value) {
+                if (current) current.src = originalAvatarSrc;
+                uploadedAvatarDataUrl = null;
+                return;
+            }
+            if (current && /^https?:\/\//i.test(value)) current.src = value;
+        });
+    }
+
+    // Enter en el campo de etiquetas: añadir, no enviar el formulario
+    const tagInput = document.getElementById('new-tag-input');
+    if (tagInput) {
+        tagInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                window.addTag();
+            }
+        });
+    }
+
+    renderTags();
+
+    // Enviar formulario
+    const form = document.getElementById('edit-profile-form');
+    if (form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await saveProfileChanges(user.id);
+        });
+    }
+
+    // Cerrar con Escape o clic en el fondo
+    const modal = document.getElementById('edit-profile-modal');
+    if (modal) {
+        const onKey = (e) => {
+            if (e.key === 'Escape') closeEditProfileModal();
+        };
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeEditProfileModal();
+        });
+        document.addEventListener('keydown', onKey);
+        modal._pfKeyHandler = onKey;
     }
 }
 
 // Cerrar modal
-window.closeEditProfileModal = function() {
+window.closeEditProfileModal = function () {
     const modal = document.getElementById('edit-profile-modal');
-    if (modal) modal.remove();
+    if (modal) {
+        if (modal._pfKeyHandler) document.removeEventListener('keydown', modal._pfKeyHandler);
+        modal.remove();
+    }
+    uploadedAvatarDataUrl = null;
 };
 
 // Agregar tag
-let currentTags = [];
-window.addTag = function() {
+window.addTag = function () {
     const input = document.getElementById('new-tag-input');
-    const tag = input.value.trim();
-    
+    if (!input) return;
+
+    const tag = input.value.trim().replace(/\s+/g, ' ').slice(0, 20);
     if (!tag) return;
+
     if (currentTags.length >= 5) {
-        alert('Máximo 5 etiquetas permitidas');
+        showGlobalToast('Límite alcanzado', 'Puedes tener como máximo 5 etiquetas.', 'warning');
         return;
     }
-    if (currentTags.includes(tag)) {
-        alert('Esta etiqueta ya existe');
+    if (currentTags.some(t => t.toLowerCase() === tag.toLowerCase())) {
+        showGlobalToast('Etiqueta repetida', 'Esa etiqueta ya está en tu perfil.', 'warning');
         return;
     }
-    
+
     currentTags.push(tag);
     input.value = '';
+    input.focus();
     renderTags();
 };
 
 // Remover tag
-window.removeTag = function(tag) {
+window.removeTag = function (tag) {
     currentTags = currentTags.filter(t => t !== tag);
     renderTags();
 };
@@ -283,40 +304,62 @@ window.removeTag = function(tag) {
 // Renderizar tags
 export function renderTags() {
     const container = document.getElementById('tags-container');
-    if (!container) return console.warn('Tags container not found');
+    if (!container) return;
 
-    container.innerHTML = currentTags.map(tag => `
-        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-sm flex items-center gap-2">
-            ${tag}
-            <button type="button" onclick="removeTag('${tag}')" class="hover:text-red-400">
-                <i data-lucide="x" class="w-3 h-3"></i>
-            </button>
-        </span>
-    `).join('');
+    container.innerHTML = '';
 
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
+    currentTags.forEach(tag => {
+        const chip = document.createElement('span');
+        chip.className = 'pf-tag pf-tag-editable';
+
+        const label = document.createElement('span');
+        label.textContent = tag;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pf-tag-remove';
+        btn.setAttribute('aria-label', `Eliminar etiqueta ${tag}`);
+        btn.innerHTML = '<i data-lucide="x"></i>';
+        btn.addEventListener('click', () => window.removeTag(tag));
+
+        chip.appendChild(label);
+        chip.appendChild(btn);
+        container.appendChild(chip);
+    });
+
+    if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
 // Guardar cambios
 export async function saveProfileChanges(userId) {
-    const bio = document.getElementById('edit-bio').value.trim();
-    let avatarUrl = document.getElementById('edit-avatar-url').value.trim();
-    const github = document.getElementById('edit-github').value.trim();
-    const instagram = document.getElementById('edit-instagram').value.trim();
-    const twitter = document.getElementById('edit-twitter').value.trim();
-    const linkedin = document.getElementById('edit-linkedin').value.trim();
-    const website = document.getElementById('edit-website').value.trim();
-    
-    // Si subió imagen, usar ese URL
-    if (uploadedAvatarDataUrl) {
-        avatarUrl = uploadedAvatarDataUrl;
-    }
-    
+    const bioEl = document.getElementById('edit-bio');
+    if (!bioEl) return;
+
+    const saveBtn = document.getElementById('save-profile-btn');
+    const errorEl = document.getElementById('edit-profile-error');
+    const originalBtnHTML = saveBtn ? saveBtn.innerHTML : '';
+
+    const setError = (message) => {
+        if (!errorEl) return;
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+    };
+    const clearError = () => errorEl?.classList.add('hidden');
+
+    const bio = bioEl.value.trim();
+    let avatarUrl = (document.getElementById('edit-avatar-url')?.value || '').trim();
+    const github = (document.getElementById('edit-github')?.value || '').trim();
+    const instagram = (document.getElementById('edit-instagram')?.value || '').trim();
+    const twitter = (document.getElementById('edit-twitter')?.value || '').trim();
+    const linkedin = (document.getElementById('edit-linkedin')?.value || '').trim();
+    const website = (document.getElementById('edit-website')?.value || '').trim();
+
+    // Si subió imagen, usar la versión comprimida
+    if (uploadedAvatarDataUrl) avatarUrl = uploadedAvatarDataUrl;
+
     const updatedData = {
         bio,
-        tags: currentTags,
+        tags: [...currentTags],
         socialLinks: {
             github,
             instagram,
@@ -324,37 +367,52 @@ export async function saveProfileChanges(userId) {
             linkedin,
             website
         },
-        equippedAura: document.getElementById('edit-frame-input')?.value || 'aura-none',
-        // Si hay URL de avatar manual o subida, actualizar
-        ...(avatarUrl ? { avatar: avatarUrl } : {})
+        equippedAura: document.getElementById('edit-frame-input')?.value || 'aura-none'
     };
-    
+    if (avatarUrl) updatedData.avatar = avatarUrl;
+
+    clearError();
+    if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<span class="pf-spinner"></span> Guardando…';
+    }
+
     try {
-        // Actualizar Firebase
-        const userRef = doc(db, 'users', userId);
-        await updateDoc(userRef, updatedData);
-        
-        // Actualizar localStorage
-        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        // merge: true evita fallar si el documento aún no existe y no pisa campos ajenos
+        await setDoc(doc(db, 'users', userId), updatedData, { merge: true });
+
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
         if (currentUser && currentUser.id === userId) {
             Object.assign(currentUser, updatedData);
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
         }
-        
-        console.log('✅ Perfil actualizado');
+
+        // Logro: perfil actualizado (no debe bloquear el guardado)
+        try {
+            const { checkAchievement } = await import('./achievements.js');
+            await checkAchievement('profile_updated');
+        } catch (error) {
+            console.warn('No se pudo comprobar el logro profile_updated:', error);
+        }
+
+        showGlobalToast('Perfil actualizado', 'Tus cambios se guardaron correctamente.', 'success');
         closeEditProfileModal();
-        
-        // Recargar página para ver cambios
-        window.location.reload();
+        setTimeout(() => window.location.reload(), 650);
     } catch (error) {
         console.error('Error al guardar perfil:', error);
-        alert('Error al guardar cambios. Intenta de nuevo.');
+        setError('No se pudo guardar. Revisa tu conexión e intenta de nuevo.');
+        showGlobalToast('Error al guardar', 'No se pudo actualizar tu perfil.', 'error');
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = originalBtnHTML;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
     }
 }
 
-// Inicializar tags del modal
+// Compatibilidad con llamadas antiguas
 export function initializeModalTags(tags) {
-    currentTags = tags || [];
+    currentTags = Array.isArray(tags) ? tags.slice(0, 5) : [];
     renderTags();
 }
 
@@ -362,49 +420,63 @@ export function initializeModalTags(tags) {
 // SUBIR IMAGEN DE PERFIL
 // ========================================
 
-let uploadedAvatarDataUrl = null;
-
-window.handleAvatarUpload = function(event) {
+window.handleAvatarUpload = async function (event) {
     const file = event.target.files[0];
     if (!file) return;
-    
-    // Validar tipo de archivo
+
+    const status = document.getElementById('upload-status');
+    const setStatus = (text, cls = '') => {
+        if (!status) return;
+        status.textContent = text;
+        status.className = 'pf-upload-status' + (cls ? ' ' + cls : '');
+    };
+
     if (!file.type.startsWith('image/')) {
-        alert('Por favor selecciona una imagen válida.');
+        setStatus('Formato no válido', 'is-error');
+        showGlobalToast('Archivo no válido', 'Selecciona una imagen JPG, PNG o WebP.', 'warning');
+        event.target.value = '';
         return;
     }
-    
-    // Validar tamaño (max 2MB)
-    if (file.size > 2 * 1024 * 1024) {
-        alert('La imagen debe ser menor a 2MB.');
+
+    if (file.size > 8 * 1024 * 1024) {
+        setStatus('Imagen demasiado grande', 'is-error');
+        showGlobalToast('Imagen demasiado grande', 'El máximo es 8 MB.', 'warning');
+        event.target.value = '';
         return;
     }
-    
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        uploadedAvatarDataUrl = e.target.result;
-        
-        // Mostrar preview
+
+    try {
+        setStatus('Optimizando…');
+        const base64 = await uploadToFirebaseStorage(file);
+        uploadedAvatarDataUrl = base64;
+
         const preview = document.getElementById('avatar-preview');
         const previewContainer = document.getElementById('avatar-preview-container');
-        const status = document.getElementById('upload-status');
-        
-        if (preview && previewContainer) {
-            preview.src = uploadedAvatarDataUrl;
-            previewContainer.classList.remove('hidden');
-            previewContainer.classList.add('flex');
-            status.textContent = '✓ Imagen seleccionada';
-            status.className = 'text-xs text-green-400';
-        }
-    };
-    
-    reader.readAsDataURL(file);
+        const current = document.getElementById('avatar-current');
+
+        if (preview) preview.src = base64;
+        if (current) current.src = base64;
+        if (previewContainer) previewContainer.classList.remove('hidden');
+        setStatus('Imagen lista', 'is-ok');
+    } catch (error) {
+        console.error('Error procesando avatar:', error);
+        setStatus('No se pudo procesar', 'is-error');
+        showGlobalToast('Error', 'No se pudo procesar la imagen. Prueba con otra.', 'error');
+        event.target.value = '';
+    }
 };
 
-window.clearAvatarUpload = function() {
+window.clearAvatarUpload = function () {
     uploadedAvatarDataUrl = null;
-    document.getElementById('avatar-upload').value = '';
-    document.getElementById('avatar-preview-container').classList.add('hidden');
-    document.getElementById('avatar-preview-container').classList.remove('flex');
-    document.getElementById('upload-status').textContent = '';
+    const input = document.getElementById('avatar-upload');
+    if (input) input.value = '';
+    const previewContainer = document.getElementById('avatar-preview-container');
+    if (previewContainer) previewContainer.classList.add('hidden');
+    const status = document.getElementById('upload-status');
+    if (status) {
+        status.textContent = '';
+        status.className = 'pf-upload-status';
+    }
+    const current = document.getElementById('avatar-current');
+    if (current) current.src = originalAvatarSrc;
 };

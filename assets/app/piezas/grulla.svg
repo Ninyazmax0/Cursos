@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -110 204 148">
+<!-- grulla: grulla en vuelo hacia la derecha -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<g transform="translate(0 0) scale(1 1)">
+<g>
+<path d="M-4-6C-14-34-30-52-54-66C-30-64-8-50 16-10Z" fill="#c9ccea" stroke="#1a1430" stroke-width="1.600"/>
+<path d="M-44 -58Q-49 -65.7 -64 -72Q-61 -61 -53 -52ZM-44 -58Q-45.7 -69 -58 -78Q-58 -64 -53 -52ZM-44 -58Q-41.3 -70.1 -50 -80Q-54 -65 -53 -52Z" fill="#1c1a33"/>
+<path d="M-30 6L-70 16L-92 18M-28 10L-66 24L-86 30" fill="none" stroke="#2a2440" stroke-width="2" stroke-linecap="round"/>
+<path d="M-34 0C-28-14 4-16 22-8C36-6 46-22 62-26C68-30 76-28 76-23C76-18 70-18 66-17C54-12 48 6 26 10C6 16-24 12-34 0Z" fill="#fdfcff" stroke="#1a1430" stroke-width="1.800"/>
+<path d="M24 6C40 4 50-12 62-20C54-6 46 4 30 9Z" fill="#2a2440"/>
+<path d="M75-24L96-20L75-20Z" fill="#e8bd6f" stroke="#1a1430" stroke-width="1"/>
+<path d="M62-27Q68-33 74-27Q68-27 62-27Z" fill="#e0344a"/>
+<circle cx="69" cy="-23.500" r="1.800" fill="#14102a"/>
+<path d="M-30-2C-46-6-58 0-66 6C-52 6-42 8-30 6Z" fill="#1c1a33"/>
+<path d="M-12-4C-16-36-10-62 4-86C10-64 22-44 24-8C14 2-2 4-12-4Z" fill="#fdfcff" stroke="#1a1430" stroke-width="1.800" stroke-linejoin="round"/>
+<path d="M2 -72Q4.699999999999999 -88.5 -4 -102Q-8 -83 -7 -66ZM2 -72Q11.3 -88.5 8 -102Q-2 -83 -7 -66ZM2 -72Q16.8 -84.1 18 -94Q3 -79 -7 -66ZM2 -72Q20.1 -78.6 24 -84Q6 -74 -7 -66Z" fill="#1c1a33"/>
+<path d="M-6-8C-6-26-2-44 4-60M4-8C6-24 8-38 8-52M14-8C16-20 16-30 14-40" fill="none" stroke="#b9bde0" stroke-width="1.500" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -122 30 35">
+<!-- torii-placa: placa con la tetera -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-teja-sombra{fill:#0f102c}
+.s-oro{stroke:#f2c35c}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-teja-sombra" d="M-11 -118v26.5h22v-26.5z">
+</path>
+<path class="s-oro nf" stroke-width="1.8" d="M-8 -115v20.5h16v-20.5z">
+</path>
+<use href="emblema.svg#pieza" transform="translate(0 -104.8) scale(0.56)" style="color:var(--a-oro-luz,#ffeaab)"/>
+</g>
+</svg>

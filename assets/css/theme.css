@@ -12,9 +12,19 @@
     --font-sans: 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* Background images - set by background-manager.js */
-    --bg-day: url('https://i.pinimg.com/originals/71/f1/b9/71f1b924a56150104ec16828f2d31b7f.gif');
-    --bg-night: url('https://i.pinimg.com/originals/4c/23/98/4c2398e6be397bb08b5cb70b2192d730.gif');
+    /* Background images - set by background-manager.js
+       Por defecto, artwork local Tokyo Night (día y noche).
+       background-manager.js sobrescribe estas variables si el usuario elige un fondo propio. */
+    --bg-day: url('../img/fondos/dia-desktop.jpg');
+    --bg-night: url('../img/fondos/noche-desktop.jpg');
+    --bg-fallback: #1a1b26;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --bg-day: url('../img/fondos/dia-mobile.jpg');
+        --bg-night: url('../img/fondos/noche-mobile.jpg');
+    }
 }
 
 body {
@@ -79,13 +89,21 @@ html:not(.dark) .background-night { opacity: 0; }
 /* Toast Container Position */
 #toast-container {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: 22px;
+    left: 280px;
+    right: auto;
     z-index: 9999;
     display: flex;
     flex-direction: column;
     gap: 10px;
     pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    #toast-container {
+        left: 16px;
+        bottom: 16px;
+    }
 }
 
 /* UI Elements */

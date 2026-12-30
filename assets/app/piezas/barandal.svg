@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-112 -24 224 32">
+<!-- barandal: apoya en (0,0), 200 de ancho y 12 de alto -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.s-torii-sombra{stroke:#8c2240}
+.s-torii{stroke:#e2474d}
+.s-torii-luz{stroke:#ff8570}
+.f-oro{fill:#f2c35c}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="s-torii-sombra nf" stroke-width="2.4" d="M-100 0v-12M-83.3 0v-12M-66.7 0v-12M-50 0v-12M-33.3 0v-12M-16.7 0v-12M0 0v-12M16.7 0v-12M33.3 0v-12M50 0v-12M66.7 0v-12M83.3 0v-12M100 0v-12"/>
+<path class="s-torii nf" stroke-width="3.2" d="M-104 -12H104M-100 -5h200M-100 0h200"/>
+<path class="s-torii-luz nf" stroke-width="1" d="M-104 -13.4H104"/>
+<path class="f-oro" d="M-102.4 -14a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM-52.4 -14a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM-2.4 -14a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM47.6 -14a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0zM97.6 -14a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0z"/>
+</g>
+</svg>

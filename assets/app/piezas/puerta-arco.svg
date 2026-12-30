@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-27 -85 54 89">
+<!-- puerta-arco: puerta de la biblioteca; apoya en (0,0) -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-luz{fill:#ffd27a}
+.s-muro-sombra{stroke:#1b1433}
+.s-oro{stroke:#f2c35c}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-luz" d="M-23 0V-58a23 23 0 0 1 46 0V0Z"/>
+<path class="s-muro-sombra nf" stroke-width="2" d="M0 0v-80M-23 -34h46M-23 -58h46"/>
+<path class="s-oro nf" stroke-width="3" d="M-23 0V-58a23 23 0 0 1 46 0V0Z"/>
+</g>
+</svg>

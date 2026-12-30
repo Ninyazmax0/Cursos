@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 38 48">
+<!-- ventana-apagada: sin luz; mismo tamano que la encendida -->
+<style data-muestra="">/* colores de noche, solo para verla suelta: dentro de una escena manda la escena */
+.f-hueco{fill:#241f47}
+.s-muro-sombra{stroke:#1b1433}
+.s-madera{stroke:#6a3550}
+.nf{fill:none}
+path{stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="pieza">
+<path class="f-hueco" d="M0 0v40h30v-40z"/>
+<path class="s-muro-sombra nf" stroke-width="1" d="M7.5 0v40M15 0v40M22.5 0v40M0 10h30M0 20h30M0 30h30"/>
+<path class="s-madera nf" stroke-width="2.2" d="M0 0v40h30v-40z"/>
+</g>
+</svg>
