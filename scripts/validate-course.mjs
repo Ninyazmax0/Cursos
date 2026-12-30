@@ -3,8 +3,13 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { ALL_LEVELS, TRACKS } from '../assets/js/curso/course-model.js';
 
-const EXPECTED_TRACKS = 5;
+const EXPECTED_TRACKS = 6;
 const EXPECTED_LEVELS_PER_TRACK = 20;
+// La ruta de proyectos es corta y no tiene pruebas situacionales.
+const PROJECT_TRACK = 'P';
+const PROJECT_LEVELS = 5;
+const EXPECTED_TOTAL = (EXPECTED_TRACKS - 1) * EXPECTED_LEVELS_PER_TRACK + PROJECT_LEVELS;
+const sizeOf = (track) => (track.id === PROJECT_TRACK ? PROJECT_LEVELS : EXPECTED_LEVELS_PER_TRACK);
 const EXAM_POSITIONS = [10, 20];
 
 const onlyTrack = (process.argv.find(arg => arg.startsWith('--track=')) || '').split('=')[1];
@@ -86,16 +91,16 @@ function checkLevel(level, track) {
 
 if (!trackFilter) {
   if (TRACKS.length !== EXPECTED_TRACKS) fail(`Se esperaban ${EXPECTED_TRACKS} rutas y hay ${TRACKS.length}`);
-  if (ALL_LEVELS.length !== EXPECTED_TRACKS * EXPECTED_LEVELS_PER_TRACK) {
-    fail(`Se esperaban ${EXPECTED_TRACKS * EXPECTED_LEVELS_PER_TRACK} niveles y hay ${ALL_LEVELS.length}`);
+  if (ALL_LEVELS.length !== EXPECTED_TOTAL) {
+    fail(`Se esperaban ${EXPECTED_TOTAL} niveles y hay ${ALL_LEVELS.length}`);
   }
 }
 
 const ids = new Set();
 for (const track of TRACKS) {
   if (trackFilter && track.id.toUpperCase() !== trackFilter) continue;
-  if (track.levels.length !== EXPECTED_LEVELS_PER_TRACK) {
-    fail(`Ruta ${track.id}: tiene ${track.levels.length} niveles y debería tener ${EXPECTED_LEVELS_PER_TRACK}`);
+  if (track.levels.length !== sizeOf(track)) {
+    fail(`Ruta ${track.id}: tiene ${track.levels.length} niveles y debería tener ${sizeOf(track)}`);
   }
   track.levels.forEach(level => {
     if (ids.has(level.id)) fail(`Id duplicado: ${level.id}`);
@@ -108,7 +113,7 @@ const examCount = trackFilter
   ? TRACKS.filter(t => t.id.toUpperCase() === trackFilter).flatMap(t => t.levels).filter(level => level.isExam).length
   : ALL_LEVELS.filter(level => level.isExam).length;
 if (!trackFilter && examCount !== 10) fail(`Se esperaban 10 pruebas situacionales y hay ${examCount}`);
-if (trackFilter && examCount !== 2) fail(`La ruta ${trackFilter} debería tener 2 pruebas situacionales y tiene ${examCount}`);
+if (trackFilter && trackFilter !== PROJECT_TRACK && examCount !== 2) fail(`La ruta ${trackFilter} debería tener 2 pruebas situacionales y tiene ${examCount}`);
 
 notes.push(`Rutas: ${TRACKS.map(t => `${t.id}(${t.levels.length})`).join(' ')}`);
 notes.push(`Niveles totales: ${ALL_LEVELS.length}`);

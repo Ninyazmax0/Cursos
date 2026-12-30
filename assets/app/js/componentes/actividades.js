@@ -7,6 +7,8 @@ import { bloqueCodigo, resaltar } from './resaltar.js';
 import { crearEditor } from './editor.js';
 import { montarRayos, admiteRayos, primerSelect, cajaError, tablaHtml } from './rayosx.js';
 import { ejecutar, preparar } from '../ejecutores/index.js';
+import { explicarFallo } from './lectura.js';
+import { montarEscenario, tarjetaLlevar } from './escenario.js';
 import { ejecutarSql, nuevaBase } from '../ejecutores/sql.js';
 import { destello, temblor } from '../animar.js';
 
@@ -254,7 +256,8 @@ export function caza(el, nivel, { alLograr }) {
         if (caso) break;
       }
     }
-    if (!vigente || !el.isConnected) return;
+    // No se mira si ya está en la página: al entrar directo, la vista se pone un instante después.
+    if (!vigente) return;
     if (!caso) {
       el.innerHTML = `<div class="vacio">${chai('contento')}<p>Esta vez la IA no logró equivocarse. Paso superado.</p></div>`;
       alLograr();
@@ -301,6 +304,7 @@ export function hazlo(el, nivel, { alLograr }) {
   el.innerHTML = `<div class="actividad-cabeza"><h3>${esc(reto.title || reto.titulo)}</h3>
       ${examen ? `<div class="nota info"><p>${esc(examen.scenario)}</p></div><h4>Criterios</h4><ul>${(examen.criteria || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>${examen.restrictions?.length ? `<h4>Restricciones</h4><ul>${[].concat(examen.restrictions).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}` : `<p>${esc(enunciado)}</p>`}
     </div>
+    ${nivel.escena ? '<div class="zona-escenario"></div>' : ''}
     <div class="taller-reto"><div class="zona-editor"></div></div>
     <div class="fila">
       <button type="button" class="boton principal" data-comprobar>${icono('ok')} Comprobar <kbd>Ctrl ↵</kbd></button>
@@ -311,7 +315,8 @@ export function hazlo(el, nivel, { alLograr }) {
     <div class="pistas"></div>
     ${lenguaje === 'html' ? '<div><h4>Vista previa</h4><iframe class="vista-previa" sandbox="allow-scripts" title="Vista previa de tu página"></iframe></div>' : ''}
     ${lenguaje === 'sql' ? '<details class="plegable"><summary>Ver las tablas de práctica</summary><div class="muestra-bd"></div></details>' : ''}
-    <div class="resultado" aria-live="polite"></div>`;
+    <div class="resultado" aria-live="polite"></div>
+    <div class="zona-llevar"></div>`;
 
   let guardado = null;
   try { guardado = localStorage.getItem(llave); } catch { /* sin almacenamiento */ }
@@ -321,6 +326,7 @@ export function hazlo(el, nivel, { alLograr }) {
     alCambiar: (v) => { try { localStorage.setItem(llave, v); } catch { /* lleno */ } previa(); }
   });
   const resultado = $('.resultado', el);
+  if (nivel.escena) montarEscenario($('.zona-escenario', el), nivel.escena, editor);
   if (lenguaje === 'python' || lenguaje === 'ruby') preparar(lenguaje);
   if (lenguaje === 'sql') pintarBase($('.muestra-bd', el));
 
@@ -340,8 +346,10 @@ export function hazlo(el, nivel, { alLograr }) {
       ${salida ? `<div><h4>Pantalla</h4><pre class="consola">${esc(salida)}</pre></div>` : ''}
       ${pruebas.length ? `<ul class="pruebas">${pruebas.map((p) => `<li class="${p.ok ? 'ok' : 'no'}">${icono(p.ok ? 'ok' : 'cerrar')}<div><b>${esc(p.label)}</b>${!p.ok && p.detail ? `<span>${esc(p.detail)}</span>` : ''}</div></li>`).join('')}</ul>` : ''}
       ${bien ? `<div class="nota bien celebrar">${chai('contento')}<p><b>Todas las pruebas pasan.</b> Ahora lo difícil: ¿podrías explicarle a alguien por qué funciona?</p></div>` : ''}`;
-    if (bien) alLograr();
-    else if (error || pruebas.some((p) => !p.ok)) resultado.classList.add('temblar');
+    if (bien) {
+      alLograr();
+      if (nivel.llevar) tarjetaLlevar($('.zona-llevar', el), nivel.llevar, editor.valor);
+    } else if (error || pruebas.some((p) => !p.ok)) resultado.classList.add('temblar');
     setTimeout(() => resultado.classList.remove('temblar'), 600);
   }
 
@@ -415,6 +423,10 @@ export function hazlo(el, nivel, { alLograr }) {
         const r = await ejecutar(lenguaje, editor.valor, opciones);
         editor.marcar(r.error?.linea ? { [r.error.linea]: 'mala' } : {});
         mostrarPruebas(r.pruebas || [], r.salida || (soloEjecutar && !r.error ? '(el programa no imprimió nada)' : ''), r.error);
+        // Si algo falló en Python, Lumen intenta explicar qué (y se calla si no lo sabe).
+        if (lenguaje === 'python' && (r.error || r.pruebas?.some((p) => !p.ok))) {
+          explicarFallo(resultado, { codigo: editor.valor, resultado: r, editor, ...opciones });
+        }
       }
     } catch (e) {
       resultado.innerHTML = cajaError({ nombre: 'No se pudo ejecutar', mensaje: e.message, explicacion: 'Revisa tu conexión e inténtalo otra vez.' });

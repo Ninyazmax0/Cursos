@@ -255,7 +255,7 @@ export async function revisarLogros() {
   // auras que se ganan por terminar un curso
   const porCurso = { web: 'aura-course-web', python: 'aura-course-py', ruby: 'aura-course-ruby', database: 'aura-course-db', intro: 'aura-course-logic' };
   const nuevas = Object.entries(porCurso)
-    .filter(([c, a]) => progreso(u, c).completedLevels.length >= cursoPorId(c).niveles - (c === 'python' ? 80 : 0) && !(u.inventory?.auras || []).includes(a))
+    .filter(([c, a]) => progreso(u, c).completedLevels.length >= (c === 'python' ? 20 : cursoPorId(c).niveles) && !(u.inventory?.auras || []).includes(a))
     .map(([, a]) => a);
   if (nuevas.length) await guardar({ inventory: { ...u.inventory, auras: [...(u.inventory?.auras || []), ...nuevas] } });
 }

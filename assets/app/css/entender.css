@@ -1,0 +1,134 @@
+/* Lo que ayuda a entender: la voz de Lumen en cada ficha, el antes y despues,
+   el lector de errores, el escenario de los proyectos y la tarjeta para llevarselos. */
+
+/* ---------- Lumen comenta la ficha ---------- */
+.voz-lumen { display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 14px; max-width: 76ch; }
+.voz-lumen img { flex: none; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: 50% 0; border: 2px solid var(--oro); background: var(--tinta); }
+.voz-lumen p { position: relative; margin: 0; padding: 9px 13px; min-width: 0; font-size: .9rem; background: color-mix(in srgb, var(--sello) 9%, var(--indigo)); border: 1px solid color-mix(in srgb, var(--sello) 40%, var(--borde)); border-radius: 4px 14px 14px 14px; }
+.voz-lumen b { display: block; font: 800 .7rem var(--f-titulo); letter-spacing: .08em; color: var(--sello); }
+
+/* ---------- Antes y despues ---------- */
+.antes-despues { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; margin: 12px 0; }
+.antes-despues figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.antes-despues figcaption { font-size: .78rem; font-weight: 800; color: var(--tenue); }
+.antes-despues .consola { flex: 1; white-space: pre; overflow-x: auto; }
+.antes-despues .despues .consola { border-color: color-mix(in srgb, var(--bambu) 55%, var(--borde)); }
+.antes-despues > .flecha, .escenario .lados > .flecha { align-self: center; color: var(--oro); }
+.antes-despues > .flecha svg, .escenario .lados > .flecha svg { width: 22px; height: 22px; stroke-width: 2.5; }
+@media (max-width: 640px) {
+  .antes-despues { grid-template-columns: minmax(0, 1fr); }
+  .antes-despues > .flecha { justify-self: center; transform: rotate(90deg); }
+}
+
+/* ---------- El lector ---------- */
+.lector { display: flex; gap: 14px; align-items: flex-start; margin-top: 12px; padding: 14px 16px; min-width: 0; border: 1px solid color-mix(in srgb, var(--glicina) 55%, var(--borde)); border-radius: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--glicina) 14%, var(--indigo)), var(--indigo) 70%); animation: lector-llega .35s ease-out; }
+.lector > img { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 0; border: 2px solid var(--oro); background: var(--tinta); }
+.lector-texto { flex: 1; min-width: 0; }
+.lector h4 { color: var(--glicina); font-family: var(--f-titulo); letter-spacing: .06em; }
+.lector h5 { margin: 0 0 2px; font-size: 1.02rem; }
+.lector article + article { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borde); }
+.lector p { margin: 0 0 8px; max-width: 70ch; overflow-wrap: break-word; }
+.lector .comprobado { display: flex; gap: 8px; align-items: flex-start; font-size: .82rem; color: var(--bambu); }
+.lector .comprobado svg { flex: none; width: 17px; height: 17px; stroke-width: 3; }
+.lector.esperando { align-items: center; }
+.lector.esperando p { margin: 0; color: var(--tenue); }
+@keyframes lector-llega { from { opacity: 0; translate: 0 10px; } }
+@media (max-width: 640px) { .lector > img { width: 46px; height: 46px; } .lector { gap: 10px; padding: 12px; } }
+
+/* ---------- El escenario ---------- */
+.escenario { display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 1px solid var(--borde); border-radius: 16px; background: var(--tinta); min-width: 0; }
+.escenario header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.escenario header > div { flex: 1 1 240px; min-width: 0; }
+.escenario header h4 { color: var(--oro); font-family: var(--f-titulo); letter-spacing: .06em; font-size: .92rem; }
+.escenario header p { margin: 0; font-size: .86rem; }
+.escenario .lados { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: start; }
+.escenario figure { margin: 0; min-width: 0; padding: 10px 12px; border: 1px solid var(--borde); border-radius: var(--r); background: var(--indigo); }
+.escenario figcaption { font-size: .78rem; font-weight: 800; color: var(--tenue); margin-bottom: 6px; }
+.arbol { list-style: none; margin: 0; padding: 0; font: 500 .8rem/1.5 var(--f-codigo); }
+.arbol li { padding-left: calc(var(--n) * 17px); animation: rama .3s ease-out backwards; animation-delay: calc(var(--i, 0) * 35ms); }
+.arbol li > div, .arbol summary { display: flex; align-items: center; gap: 7px; padding: 2px 0; min-width: 0; }
+.arbol summary { cursor: pointer; list-style: none; }
+.arbol summary::-webkit-details-marker { display: none; }
+.arbol summary span { text-decoration: underline dotted; text-underline-offset: 3px; }
+.arbol span { min-width: 0; overflow-wrap: anywhere; }
+.arbol svg { flex: none; width: 16px; height: 16px; }
+.arbol svg .c { fill: color-mix(in srgb, var(--oro) 78%, var(--tinta)); stroke: var(--oro); stroke-width: 1; }
+.arbol svg .h { fill: color-mix(in srgb, var(--azul) 22%, transparent); stroke: var(--azul); stroke-width: 1.4; }
+.arbol svg .p { fill: none; stroke: var(--azul); stroke-width: 1.4; }
+.arbol pre { margin: 2px 0 6px 23px; padding: 7px 9px; max-height: 170px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tinta); border: 1px solid var(--borde); border-radius: 8px; font-size: .74rem; }
+.arbol .marca { flex: none; font: 800 .62rem/1.6 var(--f-titulo); font-style: normal; padding: 0 6px; border-radius: 99px; border: 1px solid currentColor; color: var(--jade); }
+.arbol .nuevo .marca, .arbol .copia .marca { color: var(--bambu); }
+.arbol .cambiado .marca { color: var(--oro); }
+.arbol .fue { opacity: .5; }
+.arbol .fue > div > span, .arbol .fue summary > span { text-decoration: line-through; }
+.arbol .fue .marca { color: var(--tenue); }
+.arbol .vacia { color: var(--tenue); }
+@keyframes rama { from { opacity: 0; translate: -8px 0; } }
+@media (max-width: 640px) {
+  .escenario .lados { grid-template-columns: minmax(0, 1fr); }
+  .escenario .lados > .flecha { justify-self: center; transform: rotate(90deg); }
+}
+
+/* ---------- Llevarselo ---------- */
+.zona-llevar:empty { display: none; }
+.llevar { padding: 16px; border: 2px solid var(--oro); border-radius: 16px; background: color-mix(in srgb, var(--oro) 7%, var(--indigo)); animation: lector-llega .4s ease-out; min-width: 0; }
+.llevar h4 { display: flex; align-items: center; gap: 9px; color: var(--oro); font-family: var(--f-titulo); font-size: 1rem; }
+.llevar h4 svg { width: 20px; height: 20px; }
+.llevar ol { padding-left: 1.3em; }
+.llevar .codigo { max-height: 380px; }
+
+:root[data-movimiento='no'] :is(.lector, .llevar, .arbol li) { animation: none; }
+
+/* ---------- La lección que se toca: una idea por vez ---------- */
+.toca-modo { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.toca { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.toca-pasos { display: flex; flex-wrap: wrap; gap: 6px; }
+.toca-pasos button { flex: 1 1 34px; max-width: 58px; height: 34px; cursor: pointer; font: 800 .8rem var(--f-codigo); color: var(--tenue); background: var(--indigo); border: 1px solid var(--borde); border-radius: 8px; }
+.toca-pasos button.hecha { color: var(--bambu); border-color: color-mix(in srgb, var(--bambu) 60%, var(--borde)); background: color-mix(in srgb, var(--bambu) 14%, var(--indigo)); }
+.toca-pasos button[aria-selected='true'] { color: var(--papel); border-color: var(--tono, var(--azul)); box-shadow: inset 0 -3px 0 var(--tono, var(--azul)); }
+.toca-escena { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.toca-hoja { display: flex; flex-direction: column; gap: 12px; }
+.toca-hoja > * { min-width: 0; margin: 0; }
+.toca-hoja h3 { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; }
+.toca-idea { font-size: 1.06rem; max-width: 62ch; overflow-wrap: break-word; }
+.toca-pedido { --verbo: var(--azul); display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--verbo) 45%, var(--borde)); border-left: 5px solid var(--verbo); border-radius: var(--r); background: color-mix(in srgb, var(--verbo) 10%, transparent); }
+.toca-pedido p { margin: 0; min-width: 0; padding-top: 2px; overflow-wrap: anywhere; }
+.toca-pedido .verbo { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font: 800 .74rem var(--f-titulo); letter-spacing: .08em; text-transform: uppercase; color: var(--sobre-acento); background: var(--verbo); }
+.toca-pedido .verbo svg { width: 15px; height: 15px; }
+[data-verbo='toca'] .toca-pedido { --verbo: var(--jade); }
+[data-verbo='modifica'] .toca-pedido { --verbo: var(--azul); }
+[data-verbo='escribe'] .toca-pedido { --verbo: var(--glicina); }
+[data-verbo='rompe'] .toca-pedido { --verbo: var(--sello); }
+[data-verbo='arregla'] .toca-pedido { --verbo: var(--oro); }
+[data-verbo='elige'] .toca-pedido { --verbo: var(--bambu); }
+.toca-opciones { display: flex; flex-direction: column; gap: 8px; }
+.toca-opciones .boton { justify-content: flex-start; text-align: left; white-space: normal; height: auto; }
+.toca-opciones .boton.acierto { border-color: var(--bambu); background: color-mix(in srgb, var(--bambu) 20%, var(--indigo)); }
+.toca-opciones .boton.fallo { border-color: var(--sello); background: color-mix(in srgb, var(--sello) 16%, var(--indigo)); opacity: .75; }
+.toca-banco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.toca-banco:has(.toca-vista) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.toca-vista { height: auto; min-height: 150px; }
+.toca-salida:empty, .toca-eco:empty, .toca-rayos:empty { display: none; }
+.toca-salida { display: flex; flex-direction: column; gap: 8px; }
+.toca-salida .cargando { padding: 10px; }
+.toca-salida .cargando svg { width: 60px; height: 60px; }
+.toca-eco { display: flex; gap: 8px; align-items: flex-start; padding: 10px 13px; font-weight: 700; border-radius: var(--r); border: 1px solid var(--borde); }
+.toca-eco > span { min-width: 0; overflow-wrap: anywhere; }
+.toca-eco svg { flex: none; width: 18px; height: 18px; stroke-width: 3; margin-top: 2px; }
+.toca-eco.bien { border-color: color-mix(in srgb, var(--bambu) 55%, var(--borde)); background: color-mix(in srgb, var(--bambu) 12%, transparent); }
+.toca-eco.mal { border-color: color-mix(in srgb, var(--oro) 55%, var(--borde)); background: color-mix(in srgb, var(--oro) 10%, transparent); }
+.toca-mas { margin-bottom: 0; }
+.toca-mas > div { min-width: 0; }
+.toca-pie { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 720px) {
+  .toca-banco:has(.toca-vista) { grid-template-columns: minmax(0, 1fr); }
+  .toca-pedido { flex-direction: column; gap: 8px; }
+  .toca-modo { justify-content: flex-start; }
+}
+/* En la lección que se toca, Lumen ocupa menos para que el código quede a la vista. */
+.leccion:has(.toca) .lumen-ventana { width: 96px; height: 96px; }
+.leccion:has(.toca) .lumen-globo { padding: 9px 14px; font-size: .92rem; }
+.toca + .toca-modo { margin: 12px 0 0; }
+.toca-eco { scroll-margin-bottom: 96px; }
+/* Mientras hay ideas, manda «Siguiente idea»; las pestañas de arriba sirven para saltar. */
+.leccion:has(.toca) #seguir { display: none; }

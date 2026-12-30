@@ -97,7 +97,7 @@ function pintarCinta(titulo) {
     const dia = document.documentElement.dataset.tema !== 'dia';
     if (dia) document.documentElement.dataset.tema = 'dia'; else delete document.documentElement.dataset.tema;
     localStorage.setItem('theme', dia ? 'light' : 'dark');
-    pintarCinta(titulo);
+    pintarCinta(actualTitulo || titulo);
   };
   $('#salir').onclick = salir;
   $('#movimiento').onclick = alternar;

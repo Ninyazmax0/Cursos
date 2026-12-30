@@ -4,6 +4,7 @@ import { icono } from '../arte/iconos.js';
 import { chai } from '../arte/chai.js';
 import { crearEditor } from '../componentes/editor.js';
 import { cajaError, tablaHtml, admiteRayos } from '../componentes/rayosx.js';
+import { explicarFallo } from '../componentes/lectura.js';
 import { ejecutar, preparar, estaListo } from '../ejecutores/index.js';
 import { ejecutarSql, nuevaBase } from '../ejecutores/sql.js';
 import { otorgar } from '../dominio/juego.js';
@@ -90,6 +91,7 @@ export async function montar(el, ctx) {
       if (!vivo || cual !== lenguaje) return;
       salida.innerHTML = `<h4>Pantalla</h4><pre class="consola">${esc(r.salida) || '<span class="tenue">(nada: ¿olvidaste mostrar algo?)</span>'}</pre>${r.error ? cajaError(r.error) : ''}`;
       if (r.error?.linea) editor.marcar({ [r.error.linea]: 'mala' });
+      if (cual === 'python' && r.error) explicarFallo(salida, { codigo, resultado: r, editor });
     } catch (e) {
       console.error(e);
       salida.innerHTML = `<div class="vacio">${chai('triste')}<p>${esc(e.message || 'No se pudo ejecutar. Revisa tu conexión.')}</p></div>`;

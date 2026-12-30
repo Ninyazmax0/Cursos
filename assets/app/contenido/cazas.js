@@ -67,7 +67,64 @@ export const CAZAS = {
     'FROM usuarios',
     'GROUP BY ciudad',
     'HAVING COUNT(*) > 0;'
-  ], 4, 'HAVING COUNT(*) > 1;', 'Ningún grupo puede tener cero filas, así que con > 0 entran todas las ciudades.')
+  ], 4, 'HAVING COUNT(*) > 1;', 'Ningún grupo puede tener cero filas, así que con > 0 entran todas las ciudades.'),
+
+  // Ruta P: los errores que hacen perder archivos de verdad.
+  'python:P-01': caza('python', 'Ordena mis fotos en una carpeta aparte.', [
+    'from pathlib import Path',
+    '',
+    'carpeta = Path("descargas")',
+    'fotos = carpeta / "imagenes"',
+    'fotos.mkdir(exist_ok=True)',
+    '',
+    'for archivo in list(carpeta.iterdir()):',
+    '    if archivo.suffix == ".jpg":',
+    '        archivo.rename(fotos / archivo.name)'
+  ], 8, 'if archivo.suffix.lower() == ".jpg":', 'Muchos celulares y cámaras guardan «.JPG», en mayúsculas: esas fotos se quedarían sin mover.'),
+
+  'python:P-02': caza('python', 'Haz un reporte con el total de mis gastos.', [
+    'import csv',
+    '',
+    'with open("gastos.csv", encoding="utf-8") as archivo:',
+    '    montos = [float(fila["monto"]) for fila in csv.DictReader(archivo)]',
+    '',
+    'with open("gastos.csv", "w", encoding="utf-8") as salida:',
+    '    salida.write(f"total: {sum(montos):.2f}")'
+  ], 6, 'with open("reporte.txt", "w", encoding="utf-8") as salida:', '«w» vacía el archivo antes de escribir. Con ese nombre, el reporte reemplaza todos tus gastos y los pierdes.'),
+
+  'python:P-03': caza('python', 'Borra las fotos repetidas.', [
+    'from pathlib import Path',
+    '',
+    'vistos = set()',
+    'for foto in sorted(Path("fotos").iterdir()):',
+    '    marca = foto.stat().st_size',
+    '    if marca in vistos:',
+    '        foto.unlink()',
+    '    else:',
+    '        vistos.add(marca)'
+  ], 5, 'marca = hashlib.sha256(foto.read_bytes()).hexdigest()', 'Dos fotos distintas pueden pesar lo mismo. Comparando tamaños borrarías, sin vuelta atrás, fotos que no estaban repetidas.'),
+
+  'python:P-04': caza('python', 'Agrega una entrada a mi diario.', [
+    'import json',
+    'from pathlib import Path',
+    '',
+    'def anotar(texto):',
+    '    diario = Path("diario.json")',
+    '    entradas = []',
+    '    entradas.append(texto)',
+    '    diario.write_text(json.dumps(entradas), encoding="utf-8")'
+  ], 6, 'entradas = json.loads(diario.read_text(encoding="utf-8")) if diario.exists() else []', 'Empieza siempre con la lista vacía y escribe encima: cada entrada nueva borra todo lo anotado antes.'),
+
+  'python:P-05': caza('python', 'Haz un respaldo de mis tareas.', [
+    'import shutil',
+    'from pathlib import Path',
+    '',
+    'respaldo = Path("respaldo")',
+    'respaldo.mkdir(exist_ok=True)',
+    'for tarea in Path("tareas").glob("*.txt"):',
+    '    if not (respaldo / tarea.name).exists():',
+    '        shutil.copy2(tarea, respaldo / tarea.name)'
+  ], 7, 'if not (respaldo / tarea.name).exists() or tarea.read_bytes() != (respaldo / tarea.name).read_bytes():', 'Solo copia lo que falta. Si editas una tarea, el respaldo se queda con la versión vieja y no te enteras.')
 };
 
 // Niveles cuyos ejemplos no dan un resultado que se pueda predecir (leen archivos que no existen,

@@ -12,6 +12,7 @@ const MOMENTOS = {
   caza: ['nerviosa', 'Esto lo escribió una IA y suena muy segura... pero una línea no hace lo que promete. Encuéntrala.'],
   hazlo: ['habla', 'Te toca. Escribe, ejecuta, rómpelo y arréglalo: así es como de verdad se aprende.'],
   quiz: ['neutral', 'Última parada. Responde con lo que entendiste, no con lo que te suene de memoria.'],
+  toca: ['explica', 'Cambia algo y mira qué pasa. Romperlo no cuesta nada: «Como estaba» lo devuelve.'],
   logro: ['victoria', '¡Eso es! Ya puedes explicarlo, y eso vale mucho más que copiarlo.'],
   encendido: ['corazones', '¡Linterna encendida! De verdad, qué orgullo.'],
   casi: ['duda', 'Casi. Mira las que fallaste: cada una te dice por qué. Volver a intentarlo no quita nada.']
@@ -44,10 +45,10 @@ export function lumen(el, inicial = 'saludo') {
     <figure class="lumen-ventana"><span class="lumen-cara"><img alt="" width="200" height="200"></span>${marco()}</figure>
     <div class="lumen-globo"><strong>Lumen</strong><p role="status"></p></div></aside>`;
   const img = el.querySelector('img'), texto = el.querySelector('p'), caja = el.querySelector('.lumen');
-  const decir = (momento) => {
+  const decir = (momento, propia) => {
     const [pose, frase] = MOMENTOS[momento] || MOMENTOS.saludo;
     img.src = `assets/img/curso/${POSES[pose]}.png`;
-    texto.textContent = frase;
+    texto.textContent = propia || frase;
     caja.classList.remove('habla');
     void caja.offsetWidth;
     caja.classList.add('habla');

@@ -6,6 +6,9 @@ let listo = null;
 
 const PRELUDIO = `
 import builtins as _builtins
+import hashlib as _hashlib
+import shutil as _shutil
+from pathlib import Path as _Path
 import contextlib as _ctx
 import importlib as _importlib
 import os as _os
@@ -66,6 +69,9 @@ def _describe(error):
     linea = marcos[-1].lineno if marcos else getattr(error, "lineno", None)
     return {"nombre": nombre, "mensaje": str(error), "linea": linea, "explicacion": _EXPLICA.get(nombre, "Lee el mensaje y revisa la línea marcada.")}
 
+# Tope de lineas y segundos por ejecucion. El lector lo baja mientras prueba sus sospechas.
+_TOPE = [200000, 7.0]
+
 def _correr(codigo, entradas_json, pruebas, preparar, limpiar):
     inicio = _time.monotonic()
     contador = [0]
@@ -76,7 +82,7 @@ def _correr(codigo, entradas_json, pruebas, preparar, limpiar):
     def vigilar(frame, evento, arg):
         if evento == "line" and frame.f_code.co_filename in ("<programa>", "<pruebas>", "<preparacion>"):
             contador[0] += 1
-            if contador[0] > 200000 or _time.monotonic() - inicio > 7:
+            if contador[0] > _TOPE[0] or _time.monotonic() - inicio > _TOPE[1]:
                 raise TimeoutError("El programa no terminaba.")
         return vigilar
 
@@ -117,6 +123,77 @@ def _correr(codigo, entradas_json, pruebas, preparar, limpiar):
                 pass
             _olvidar(estado)
     return _json.dumps({"salida": salida.getvalue()[:20000], "error": fallo, "pruebas": resultados}, ensure_ascii=False, default=str)
+
+# El lector explica un fallo. Si algo suyo se rompe se calla: nunca suma un error al del alumno.
+_LECTOR = {}
+
+def _leer(codigo, entradas_json, pruebas, preparar, limpiar, resultado_json):
+    def correr(otro):
+        return _json.loads(_correr(otro, entradas_json, pruebas, preparar, limpiar))
+    antes = list(_TOPE)
+    _TOPE[:] = [60000, 1.5]
+    try:
+        halla = _LECTOR["leer"](codigo, _json.loads(resultado_json), pruebas, correr)
+    except Exception:
+        halla = []
+    finally:
+        _TOPE[:] = antes
+    return _json.dumps(halla, ensure_ascii=False)
+
+# Foto de una carpeta de practica: que hay, donde y con que contenido.
+def _foto(carpeta):
+    base = _Path(carpeta)
+    filas = []
+    if not base.exists():
+        return filas
+    for p in sorted(base.rglob("*"), key=lambda x: x.as_posix().lower()):
+        ruta = p.relative_to(base).as_posix()
+        if p.is_dir():
+            filas.append({"ruta": ruta, "carpeta": True})
+        else:
+            datos = p.read_bytes()
+            texto = datos[:600].decode("utf-8", "replace") if p.suffix.lower() in (".txt", ".csv", ".json", ".md") else ""
+            filas.append({"ruta": ruta, "carpeta": False, "bytes": len(datos), "huella": _hashlib.sha256(datos).hexdigest()[:16], "texto": texto})
+        if len(filas) >= 80:
+            break
+    return filas
+
+# Monta la carpeta, la fotografia, corre el programa del alumno y la vuelve a fotografiar.
+def _escena(codigo, preparar, demo, carpeta):
+    inicio = _time.monotonic()
+    contador = [0]
+    salida = _io.StringIO()
+    antes, despues, fallo = [], None, None
+
+    def vigilar(frame, evento, arg):
+        if evento == "line" and frame.f_code.co_filename in ("<programa>", "<demo>"):
+            contador[0] += 1
+            if contador[0] > _TOPE[0] or _time.monotonic() - inicio > _TOPE[1]:
+                raise TimeoutError("El programa no terminaba.")
+        return vigilar
+
+    estado = _recordar()
+    with _ctx.redirect_stdout(salida), _ctx.redirect_stderr(salida):
+        try:
+            _shutil.rmtree(carpeta, ignore_errors=True)
+            exec(compile(preparar, "<preparacion>", "exec"), _nuevo_entorno("__preparacion__", [], salida))
+            antes = _foto(carpeta)
+            if codigo.strip():
+                ns = _nuevo_entorno("__main__", [], salida)
+                _sys.settrace(vigilar)
+                exec(compile(codigo, "<programa>", "exec"), ns)
+                exec(compile(demo, "<demo>", "exec"), ns)
+                _sys.settrace(None)
+                despues = _foto(carpeta)
+        except BaseException as error:
+            _sys.settrace(None)
+            fallo = _describe(error)
+            despues = _foto(carpeta)
+        finally:
+            _sys.settrace(None)
+            _shutil.rmtree(carpeta, ignore_errors=True)
+            _olvidar(estado)
+    return _json.dumps({"antes": antes, "despues": despues, "error": fallo, "salida": salida.getvalue()[:8000]}, ensure_ascii=False)
 
 def _corto(v):
     try:
@@ -181,6 +258,16 @@ def _trazar(codigo, entradas_json):
     return _json.dumps({"pasos": pasos, "error": fallo, "salida": salida.getvalue()[:20000], "cortado": cortado[0]}, ensure_ascii=False, default=str)
 `;
 
+// El lector vive en su propio archivo .py y solo se trae la primera vez que hace falta.
+let lector = null;
+function cargarLector(py) {
+  lector ||= fetch(new URL('./lector.py', import.meta.url))
+    .then((r) => { if (!r.ok) throw new Error('No se pudo cargar el lector.'); return r.text(); })
+    .then((fuente) => { py.globals.set('_LECTOR_FUENTE', fuente); py.runPython('exec(_LECTOR_FUENTE, _LECTOR)'); })
+    .catch((e) => { lector = null; throw e; });
+  return lector;
+}
+
 function preparar() {
   listo ||= (async () => {
     const { loadPyodide } = await import(BASE + 'pyodide.mjs');
@@ -193,16 +280,19 @@ function preparar() {
 }
 
 self.onmessage = async ({ data }) => {
-  const { id, accion, codigo = '', entradas = [], pruebas = '', preparacion = '', limpieza = '' } = data;
+  const { id, accion, codigo = '', entradas = [], pruebas = '', preparacion = '', limpieza = '', resultado = null, demo = '', carpeta = '' } = data;
   try {
     const py = await preparar();
     if (accion === 'preparar') { self.postMessage({ id, ok: true, resultado: {} }); return; }
+    if (accion === 'leer') await cargarLector(py);
     self.postMessage({ id, fase: 'corriendo' });
-    const fn = py.globals.get(accion === 'trazar' ? '_trazar' : '_correr');
+    const fn = py.globals.get({ trazar: '_trazar', leer: '_leer', escena: '_escena' }[accion] || '_correr');
     try {
-      const crudo = accion === 'trazar'
-        ? fn(codigo, JSON.stringify(entradas))
-        : fn(codigo, JSON.stringify(entradas), pruebas, preparacion, limpieza);
+      let crudo;
+      if (accion === 'trazar') crudo = fn(codigo, JSON.stringify(entradas));
+      else if (accion === 'leer') crudo = fn(codigo, JSON.stringify(entradas), pruebas, preparacion, limpieza, JSON.stringify(resultado));
+      else if (accion === 'escena') crudo = fn(codigo, preparacion, demo, carpeta);
+      else crudo = fn(codigo, JSON.stringify(entradas), pruebas, preparacion, limpieza);
       self.postMessage({ id, ok: true, resultado: JSON.parse(crudo) });
     } finally { fn.destroy?.(); }
   } catch (e) {

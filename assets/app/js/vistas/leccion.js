@@ -8,6 +8,8 @@ import { montarRayos, admiteRayos } from '../componentes/rayosx.js';
 import * as act from '../componentes/actividades.js';
 import { enlaceNivel } from '../componentes/mundo.js';
 import { lumen } from '../componentes/lumen.js';
+import { montarToca, todoTocado } from '../componentes/toca.js';
+import { cargarToca } from '../../contenido/toca/formato.js';
 import { destello, fiesta } from '../animar.js';
 
 const NOMBRES = {
@@ -15,20 +17,42 @@ const NOMBRES = {
   caza: ['Caza el error', 'bicho'], hazlo: ['Hazlo', 'codigo'], quiz: ['Demuestra', 'diana']
 };
 
-function fichaHtml(f, i) {
-  return `<article class="hoja ficha-leccion">
-    <h3><span class="numero">${i + 1}</span>${esc(f.titulo)}</h3>
+// El diagrama puede ser un dibujo de texto o un par "antes y despues".
+function diagramaHtml(d) {
+  if (!d) return '';
+  if (typeof d === 'string') return `<pre class="consola diagrama">${esc(d)}</pre>`;
+  const lado = (x, clase) => `<figure class="${clase}"><figcaption>${esc(x.etiqueta || '')}</figcaption><pre class="consola">${esc(x.codigo || '')}</pre></figure>`;
+  return `<div class="antes-despues">${lado(d.antes || {}, 'antes')}<span class="flecha" aria-hidden="true">${icono('siguiente')}</span>${lado(d.despues || {}, 'despues')}</div>`;
+}
+
+// Lumen comenta cada ficha con su propia frase, sin repetir lo que ya dice la tarjeta.
+const GESTOS = ['lumen-explica', 'lumen-presenta', 'lumen', 'lumen-neutral'];
+const vozHtml = (voz, i) => (voz
+  ? `<aside class="voz-lumen"><img src="assets/img/curso/${GESTOS[i % GESTOS.length]}.png" alt="" width="46" height="46" loading="lazy"><p><b>Lumen</b> ${esc(voz)}</p></aside>`
+  : '');
+
+// La explicacion de siempre: entera en la vista «todo seguido», plegada en la corta.
+function explicacionHtml(f, i, conVoz = true) {
+  return `${conVoz ? vozHtml(f.voz, i) : ''}
     <div class="prosa">${limpiarHtml(f.html)}</div>
-    ${f.diagrama ? `<pre class="consola diagrama">${esc(f.diagrama)}</pre>` : ''}
+    ${diagramaHtml(f.diagrama)}
     ${f.clave ? `<div class="nota info"><p>${esc(f.clave)}</p></div>` : ''}
     ${f.codigo ? `<div class="ejemplo" data-ficha="${i}">
       <div class="ejemplo-codigo">${bloqueCodigo(f.codigo, f.lenguaje)}
         <div class="fila">${admiteRayos(f.lenguaje, f.codigo) ? `<button type="button" class="boton mini principal" data-rayos="${i}">${icono('rayo')} Rayos X</button>` : ''}
         <button type="button" class="boton mini plano" data-copiar="${i}">${icono('copiar')} Copiar</button></div></div>
       ${f.pasos.length ? `<ol class="guia">${f.pasos.map((p, k) => `<li><button type="button" data-linea="${p.linea}" data-k="${k}"><span>${limpiarHtml(p.texto)}</span></button></li>`).join('')}</ol>` : ''}
-    </div><div class="zona-rayos" id="rayos-${i}"></div>` : ''}
-  </article>`;
+    </div><div class="zona-rayos" id="rayos-${i}"></div>` : ''}`;
 }
+
+const fichaHtml = (f, i) => `<article class="hoja ficha-leccion">
+    <h3><span class="numero">${i + 1}</span>${esc(f.titulo)}</h3>
+    ${explicacionHtml(f, i)}
+  </article>`;
+
+const MODO = 'sc418:lecciones';
+const leerModo = () => { try { return localStorage.getItem(MODO); } catch { return null; } };
+const guardarModo = (v) => { try { localStorage.setItem(MODO, v); } catch { /* sin almacenamiento */ } };
 
 export async function montar(el, ctx) {
   const [cursoId, nivelId] = ctx.args;
@@ -45,6 +69,9 @@ export async function montar(el, ctx) {
   }
 
   const pasos = act.pasosDeNivel(nivel);
+  const corta = await cargarToca(curso.id, nivel);
+  if (!ctx.vigente()) return;
+  let seguido = leerModo() === 'seguido';
   const limpiezas = [];
   let limpiarPaso = null;
   let paso = pasos.includes(ctx.consulta.get('paso')) ? ctx.consulta.get('paso') : 'aprende';
@@ -73,22 +100,22 @@ export async function montar(el, ctx) {
 
   function marcas() {
     const h = pasosHechos(yo(), nivel);
-    $$('[data-paso]', el).forEach((b) => b.classList.toggle('hecho', h.has(b.dataset.paso) || (b.dataset.paso === 'quiz' && nivelHecho(yo(), nivel))));
+    $$('[data-paso]', el).forEach((b) => b.classList.toggle('hecho', h.has(b.dataset.paso) || (b.dataset.paso === 'quiz' && nivelHecho(yo(), nivel))
+      || (b.dataset.paso === 'aprende' && Boolean(corta) && todoTocado(nivel, corta.length))));
+  }
+
+  function loQueSigue() {
+    const k = pasos.indexOf(paso);
+    if (k < pasos.length - 1) return { texto: NOMBRES[pasos[k + 1]][0], icono: 'siguiente', ir: () => { abrir(pasos[k + 1]); $('.estaciones', el).scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+    if (siguiente && nivelAbierto(yo(), siguiente)) return { texto: 'Siguiente nivel', icono: 'siguiente', ir: () => ctx.ir(enlaceNivel(siguiente)) };
+    return { texto: 'Volver al camino', icono: 'mapa', ir: () => ctx.ir(`#/curso/${curso.id}`) };
   }
 
   function botonSeguir() {
     const b = $('#seguir', el);
-    const k = pasos.indexOf(paso);
-    if (k < pasos.length - 1) {
-      b.innerHTML = `${NOMBRES[pasos[k + 1]][0]} ${icono('siguiente')}`;
-      b.onclick = () => abrir(pasos[k + 1]);
-    } else if (siguiente && nivelAbierto(yo(), siguiente)) {
-      b.innerHTML = `Siguiente nivel ${icono('siguiente')}`;
-      b.onclick = () => ctx.ir(enlaceNivel(siguiente));
-    } else {
-      b.innerHTML = `Volver al camino ${icono('mapa')}`;
-      b.onclick = () => ctx.ir(`#/curso/${curso.id}`);
-    }
+    const que = loQueSigue();
+    b.innerHTML = `${que.texto} ${icono(que.icono)}`;
+    b.onclick = que.ir;
   }
 
   const lograr = (cual) => async () => {
@@ -102,7 +129,7 @@ export async function montar(el, ctx) {
 
   function abrir(cual) {
     paso = cual;
-    guia?.decir(cual);
+    guia?.decir(cual === 'aprende' && corta && !seguido ? 'toca' : cual);
     try { limpiarPaso?.(); } catch { /* nada */ }
     limpiarPaso = null;
     limpiezas.splice(0).forEach((f) => f());
@@ -113,7 +140,19 @@ export async function montar(el, ctx) {
     cuerpo.appendChild(caja);
     const todos = pasos.filter((p) => p !== 'aprende' && p !== 'quiz');
 
-    if (cual === 'aprende') {
+    if (cual === 'aprende' && corta) {
+      caja.insertAdjacentHTML('afterend', `<div class="toca-modo"><button type="button" class="boton mini plano" data-modo>${icono(seguido ? 'codigo' : 'libro')} ${seguido ? 'Volver a una idea por vez' : 'Ver todo seguido (como antes)'}</button></div>`);
+    }
+    if (cual === 'aprende' && corta && !seguido) {
+      caja.className = 'toca entra';
+      const fin = loQueSigue();
+      limpiarPaso = montarToca(caja, nivel, corta, {
+        explicacion: (k) => (nivel.fichas[k] ? explicacionHtml(nivel.fichas[k], k, !guia) : ''),
+        alMostrar: (k) => guia?.decir('toca', nivel.fichas[k]?.voz),
+        alTerminar: () => { marcas(); guia?.decir('logro'); },
+        seguir: fin
+      });
+    } else if (cual === 'aprende') {
       caja.innerHTML = nivel.fichas.length ? nivel.fichas.map(fichaHtml).join('') : `<div class="hoja vacio">${chai('guino')}<p>Este nivel va directo a la práctica.</p></div>`;
     } else if (cual === 'quiz') {
       act.quiz(caja, nivel, {
@@ -146,6 +185,12 @@ export async function montar(el, ctx) {
   }
 
   cuerpo.addEventListener('click', (e) => {
+    if (e.target.closest('[data-modo]')) {
+      seguido = !seguido;
+      guardarModo(seguido ? 'seguido' : 'corta');
+      abrir('aprende');
+      return;
+    }
     const r = e.target.closest('[data-rayos]');
     const c = e.target.closest('[data-copiar]');
     const g = e.target.closest('.guia button');

@@ -27,8 +27,28 @@ module Academia
       { nombre: e.class.to_s, mensaje: e.message.lines.first.to_s.strip, linea: linea && linea.to_i, explicacion: EXPLICA[e.class.to_s] || 'Lee el mensaje y revisa esa línea.' }
     end
 
-    def entorno
-      Object.new.instance_eval { binding }
+    NUCLEO = [Object, String, Integer, Float, Array, Hash, Symbol, Range]
+    PROPIO = ['(programa)', '(pruebas)']
+
+    def metodos(k) = k.instance_methods(false) + k.private_instance_methods(false)
+
+    # Cada ejecucion corre en el nivel superior, como un archivo de verdad (asi class String
+    # amplia el String real). Al terminar se quita lo que definio, para empezar limpio.
+    def aislado
+      constantes = Object.constants
+      antes = NUCLEO.map { |k| metodos(k) }
+      yield TOPLEVEL_BINDING.eval('binding')
+    ensure
+      (Object.constants - constantes).each do |c|
+        Object.send(:remove_const, c) if PROPIO.include?(Object.const_source_location(c)&.first)
+      end
+      NUCLEO.zip(antes).each do |k, previos|
+        (metodos(k) - previos).each do |m|
+          k.send(:remove_method, m) if PROPIO.include?(k.instance_method(m).source_location&.first)
+        end
+      end
+      main = TOPLEVEL_BINDING.receiver
+      main.instance_variables.each { |v| main.remove_instance_variable(v) }
     end
 
     def correr(codigo, pruebas)
@@ -36,8 +56,7 @@ module Academia
       antes, $stdout = $stdout, salida
       self.resultados = []
       error = nil
-      b = entorno
-      begin
+      aislado do |b|
         eval(codigo, b, '(programa)')
         unless pruebas.strip.empty?
           b.local_variable_set(:salida, salida.string.dup)
@@ -67,7 +86,6 @@ module Academia
         raise Corte if pasos.size >= 600
       end
       ultima = nil
-      b = entorno
       rastro = TracePoint.new(:line, :call, :return) do |t|
         next unless t.path == '(programa)'
         case t.event
@@ -78,7 +96,7 @@ module Academia
           foto.call(t.lineno, t.binding, 'linea')
         end
       end
-      begin
+      aislado do |b|
         rastro.enable
         eval(codigo, b, '(programa)')
         rastro.disable

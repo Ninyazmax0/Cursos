@@ -63,3 +63,6 @@ export const estaListo = (l) => Boolean(motores.get(l)?.listo);
 export const preparar = (l) => pedir(l, 'preparar').catch(() => {});
 export const ejecutar = (l, codigo, opciones = {}) => pedir(l, 'correr', { codigo, ...opciones });
 export const trazar = (l, codigo, opciones = {}) => pedir(l, 'trazar', { codigo, ...opciones });
+// Solo Python: explicar un fallo, y ensayar un programa sobre una carpeta de practica.
+export const leerFallo = (codigo, opciones) => pedir('python', 'leer', { codigo, ...opciones });
+export const ensayar = (codigo, opciones) => pedir('python', 'escena', { codigo, ...opciones });

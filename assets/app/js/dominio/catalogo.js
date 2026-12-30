@@ -9,8 +9,8 @@ export const CURSOS = [
     resumen: 'Qué hace la IA cuando te escribe código, dónde se equivoca y cómo revisarla.' },
   { id: 'web', nombre: 'HTML, CSS y JavaScript', corto: 'Web', lugar: 'La Calle de los Letreros', escena: 'web', icono: 'globo', color: '--cian', llave: 'webProgress', niveles: 20,
     resumen: 'Cómo está hecha una página, cómo se viste y cómo reacciona.' },
-  { id: 'python', nombre: 'Python', corto: 'Python', lugar: 'El Jardín de la Serpiente', escena: 'python', icono: 'serpiente', color: '--jade', llave: 'pythonProgress', niveles: 100,
-    resumen: 'Veinte niveles de base y cuatro rutas: automatizar, datos, web e ingeniería.' },
+  { id: 'python', nombre: 'Python', corto: 'Python', lugar: 'El Jardín de la Serpiente', escena: 'python', icono: 'serpiente', color: '--jade', llave: 'pythonProgress', niveles: 105,
+    resumen: 'Veinte niveles de base, cinco proyectos de verdad y cuatro rutas: automatizar, datos, web e ingeniería.' },
   { id: 'ruby', nombre: 'Ruby', corto: 'Ruby', lugar: 'La Mina de los Rubíes', escena: 'ruby', icono: 'gema', color: '--sello', llave: 'rubyProgress', niveles: 20,
     resumen: 'Un lenguaje que se lee casi como una frase. Bloques, clases y estilo.' },
   { id: 'database', nombre: 'Bases de datos y SQL', corto: 'SQL', lugar: 'El Gran Archivo', escena: 'sql', icono: 'base', color: '--oro', llave: 'databaseProgress', niveles: 20,
@@ -38,6 +38,7 @@ const ficha = (curso) => (c) => ({
   codigo: c.codigo || '',
   diagrama: c.diagrama || '',
   clave: c.clave || '',
+  voz: c.voz || '',
   lenguaje: c.codigo ? lenguajeDe(curso, c.codigo) : '',
   pasos: (c.tourSteps || []).map((p) => ({ texto: p.text, linea: p.line }))
 });
@@ -97,13 +98,20 @@ const CARGADORES = {
     return { secciones: secciones([['Entender antes de confiar', niveles.slice(0, 5)], ['Revisar como alguien que sabe', niveles.slice(5)]]), practica: [] };
   },
   python: async () => {
-    const { TRACKS } = await import('../../../js/curso/tracks/index.js');
+    const [{ TRACKS }, { VOZ_LINES }] = await Promise.all([
+      import('../../../js/curso/tracks/index.js'),
+      import('../../../js/curso/voz-data.js')
+    ]);
     const lista = TRACKS.map((ruta, r) => {
-      const niveles = ruta.levels.map((l, i) => nivelDe('python', l, i, {
+      // Lumen tiene una frase propia para cada ficha, en el mismo orden.
+      const conVoz = (l) => ({ ...l, lesson: l.lesson.map((c, k) => ({ ...c, voz: VOZ_LINES[l.id]?.[k] || c.voz || '' })) });
+      const niveles = ruta.levels.map((l, i) => nivelDe('python', conVoz(l), i, {
         id: r === 0 ? String(i + 1) : l.id,
         ruta: r === 0 ? null : l.id,
         reto: l.challenge || null,
-        examen: l.isExam ? l.exam : null
+        examen: l.isExam ? l.exam : null,
+        escena: l.escena || null,
+        llevar: l.llevar || null
       }));
       return [ruta.title, niveles, { independiente: true, descripcion: ruta.tagline, clave: ruta.id }];
     });

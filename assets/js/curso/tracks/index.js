@@ -11,6 +11,7 @@ import { TRACK_A_LEVELS } from './track-a-automatizacion.js';
 import { TRACK_B_LEVELS } from './track-b-datos.js';
 import { TRACK_C_LEVELS } from './track-c-web.js';
 import { TRACK_D_LEVELS } from './track-d-ingenieria.js';
+import { TRACK_P_LEVELS } from './proyectos.js';
 
 export const CORE_TRACK_ID = 'core';
 
@@ -22,6 +23,14 @@ const TRACK_META = [
     tagline: 'Las 20 bases de Python: variables, funciones, datos, errores y clases.',
     accent: '#7dcfff',
     badge: 'Base'
+  },
+  {
+    id: 'P',
+    title: 'Ruta P · Proyectos de verdad',
+    shortTitle: 'Proyectos',
+    tagline: 'Cinco programas que puedes usar en tu computadora. Primero se entienden, después te los llevas.',
+    accent: '#ff9e64',
+    badge: 'Ruta P'
   },
   {
     id: 'A',
@@ -111,6 +120,7 @@ function buildTrack(trackId, levels) {
 
 export const TRACKS = [
   buildTrack(CORE_TRACK_ID, buildCoreLevels()),
+  buildTrack('P', TRACK_P_LEVELS),
   buildTrack('A', TRACK_A_LEVELS),
   buildTrack('B', TRACK_B_LEVELS),
   buildTrack('C', TRACK_C_LEVELS),
